@@ -37,7 +37,7 @@ const nf=m=>m.aulas.filter((_,i)=>feitas[m.id+'-'+(i+1)]).length;
 function menuAulas(){const m=atual.m;$('fmenu').innerHTML=m.aulas.map((y,i)=>`<a href="#fundamentos-${m.id}-${i+1}" ${i===atual.i?'aria-current="step"':''}>${i+1}. ${y[0]}${feitas[m.id+'-'+(i+1)]?'<span>Feita</span>':''}</a>`).join('');}
 function aula(id){atual=AULAS.find(a=>a.id===id||a.m.id===id)||AULAS.find(a=>!feitas[a.id])||AULAS[0];const {m,x}=atual,n=AULAS.indexOf(atual),tot=AULAS.filter(a=>feitas[a.id]).length,e=escolha[atual.id];
 $('fprog').textContent=`${tot} de ${AULAS.length} aulas concluídas neste navegador.`;
-if(x[6]){$('faula').innerHTML=fundo(atual,AULAS[n-1],AULAS[n+1])}menuAulas();
+if(x[6]){$('faula').innerHTML=fundo(atual,AULAS[n-1],AULAS[n+1]);carrega()}menuAulas();
 if(x[6])return;const p=AULAS[n-1],s2=AULAS[n+1];
 $('faula').innerHTML=`<p class="small"><a href="#fundamentos">Todas as aulas</a>, módulo ${m.nome}</p><h2>${x[0]}</h2><div>${x[1]}</div><div class="check"><h3>${x[2]}</h3><div class="ops">${x[3].map((o,i)=>`<button type="button" data-o="${i}" class="${e===undefined?'':i===x[4]&&e===x[4]?'ok':i===e?'no':''}">${o}</button>`).join('')}</div><p role="status">${e===undefined?'':e===x[4]?'<b>Certo.</b> '+x[5]:'Ainda não. Releia a aula e tente outra opção.'}</p></div><div class="row pe">${p?`<a class="btn" href="#fundamentos-${p.id}">Aula anterior</a>`:'<span></span>'}${s2?`<a class="btn main" href="#fundamentos-${s2.id}">Próxima aula</a>`:'<a class="btn main" href="#simulacoes">Ir para as simulações</a>'}</div>`}
 $('faula').onclick=e=>{if(atual.x[6])return clicaFundo(e);const b=e.target.closest('[data-o]');if(!b)return;const i=+b.dataset.o;escolha[atual.id]=i;if(i===atual.x[4]){feitas[atual.id]=1;saveT()}aula(atual.id);$('faula').querySelector(`[data-o="${i}"]`).focus({preventScroll:true})};
@@ -52,6 +52,8 @@ $('pacotes').onclick=e=>{const b=e.target.closest('button');if(!b)return;pac=+b.
 $('pacotes').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pac=(pac+d+PACOTES.length)%PACOTES.length;captura(true);$('pacotes').children[pac].focus()}};
 captura();
 
+// aulas com explicação completa em conteudo/aulas/<id>.md. As demais mostram o texto que está no arquivo do módulo
+const COMTEXTO=['seguranca','redes'].flatMap(m=>[1,2,3,4].map(n=>m+'-'+n));
 /* aulas aprofundadas: evidência com passos, exercícios com retorno e avaliação */
 let pratica=le('caderno-pratica')||{},tenta={},passoEx=0,idEx='',prova={},fechada=false;
 const evid=(ev,de,ate)=>{if(ev.hex){const h=ev.hex.match(/../g);return `<div class="evid hexa">${h.map((x,i)=>`${i%16?'':`<i>${String(i).padStart(3,'0')}</i>`}<code class="${i>=de&&i<=ate?'on':''}">${x}</code>`).join('')}</div>`}
@@ -72,7 +74,7 @@ function fundo(a,ant,seg){const D=a.x[6],id=a.id;if(idEx!==id){idEx=id;passoEx=0
 const cab=`<p class="small"><a href="#fundamentos">Todos os módulos</a>, ${a.m.nome}, ${D.av?'avaliação':`aula ${a.i+1} de ${a.m.aulas.length-1}`}</p><h2>${a.x[0]}</h2><dl class="ficha"><div><dt>Ao terminar, você consegue</dt><dd>${D.obj}</dd></div><div><dt>Antes de começar</dt><dd>${D.antes}</dd></div><div><dt>Tempo de estudo</dt><dd>Cerca de ${D.tempo}</dd></div></dl>`;
 const pe=`<div class="row pe">${ant?`<a class="btn" href="#fundamentos-${ant.id}">Aula anterior</a>`:'<span></span>'}${seg?`<a class="btn" href="#fundamentos-${seg.id}">${seg.x[6]&&seg.x[6].av?'Ir para a avaliação':D.av?'Próximo módulo: '+seg.m.nome:'Próxima aula'}</a>`:''}</div>`;
 if(D.av){const n=fechada?D.qs.filter(certaAv).length:0;return `${cab}${fechada?`<div class="resultado" id="avres" tabindex="-1"><b>${n} de ${D.qs.length}</b><p>${n===D.qs.length?'Você acertou tudo. Compare agora o seu parecer com o modelo.':n>=6?'Módulo concluído. Reveja os pontos marcados abaixo.':'Ainda não. O módulo conta como concluído a partir de 6 acertos. Cada erro abaixo aponta a aula que ajuda.'}</p></div>`:''}${provaHTML(D)}<p class="small apoie">Este caderno é gratuito. Se ele ajudou você, <a href="#doar">apoie o projeto</a>.</p>${pe}`}
-return `${cab}<div class="texto">${a.x[1]}</div><section class="bloco"><h2>Exemplo resolvido</h2><h3>${D.ex.t}</h3><p>${D.ex.d}</p><div id="exemplo">${exemplo(D.ex)}</div><p class="small">${D.nota}</p></section>
+return `${cab}${COMTEXTO.includes(id)?longo('aulas/'+id):`<div class="texto">${a.x[1]}</div>`}<section class="bloco"><h2>Exemplo resolvido</h2><h3>${D.ex.t}</h3><p>${D.ex.d}</p><div id="exemplo">${exemplo(D.ex)}</div><p class="small">${D.nota}</p></section>
 <section class="bloco"><h2>Agora você</h2><p class="small" id="andam">${andamento(a)}</p><div id="exes">${D.pr.map(exerc).join('')}</div></section><section class="bloco"><h2>Para ir à fonte</h2><ul>${D.fontes.map(f=>`<li>${fora(f[1],f[0])}</li>`).join('')}</ul></section>${pe}`}
 function resolve(i,v,ok){const id=atual.id,D=atual.x[6];(tenta[id]=tenta[id]||{})[i]=v;if(ok){(pratica[id]=pratica[id]||{})[i]=1;guarda('caderno-pratica',pratica);if(Object.keys(pratica[id]).length===D.pr.length&&!feitas[id]){feitas[id]=1;saveT();menuAulas()}}
 $('exes').children[i].outerHTML=exerc(D.pr[i],i);$('andam').textContent=andamento(atual)}
