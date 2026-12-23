@@ -123,7 +123,7 @@ $('bn').textContent=r.length?`${r.length} ${r.length===1?'resultado':'resultados
 $('br').innerHTML=r.slice(0,30).map(x=>`<a href="#${x.h}"><span class="r-${x.c}">${x.k}</span>${esc(x.n)}</a>`).join('')}
 const abrir=()=>{$('busca').showModal();$('bq').value='';buscar();$('bq').focus()};
 $('abrebusca').onclick=abrir;$('bq').oninput=buscar;
-$('bq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('br').querySelector('a')?.click()}};
+$('bq').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();$('busca').close()}if(e.key==='Enter'){e.preventDefault();$('br').querySelector('a')?.click()}};
 $('busca').onclick=e=>{if(e.target===$('busca')||e.target.closest('#br a'))$('busca').close()};
 addEventListener('keydown',e=>{if($('busca').open||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if((e.key==='/'&&!e.ctrlKey&&!e.metaKey)||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();abrir()}});
 
