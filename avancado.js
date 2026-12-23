@@ -37,9 +37,9 @@ partes:[
 {id:"wifihandshake",nome:"aircrack-ng em uma captura de laboratório",tempo:"",resumo:"Testar a senha de uma rede sua, a partir do arquivo."}
 ]},
 {id:"exp",nome:"7. Exploração",resumo:"Transformar uma falha conhecida em acesso, em alvo autorizado.",aulas:[
-{id:"expmsf",nome:"Metasploit: estrutura e um exploit no laboratório",tempo:"",resumo:"Módulos, opções e o que acontece de verdade.",pronta:0},
-{id:"expbusca",nome:"Achar e ler um exploit com segurança",tempo:"",resumo:"searchsploit, CVE e por que ler o código antes de rodar.",pronta:0},
-{id:"exppos",nome:"Depois do acesso, e como a defesa vê",tempo:"",resumo:"O que o atacante procura e o rastro que deixa.",pronta:0}
+{id:"expbusca",nome:"Encontrar o exploit certo: CVE e searchsploit",tempo:"",resumo:"Da versão do serviço à falha pública conhecida."},
+{id:"expmsf",nome:"Metasploit: do exploit ao acesso",tempo:"",resumo:"Estrutura, opções e um acesso real no laboratório."},
+{id:"exppos",nome:"Depois do acesso: pós-exploração com responsabilidade",tempo:"",resumo:"O que se faz, o que não se faz, e como a defesa vê."}
 ]},
 {id:"peric",nome:"8. Forense e engenharia reversa",resumo:"Ler o que um arquivo, uma memória ou um programa escondem.",aulas:[
 {id:"forarquivo",nome:"Esconderijos em arquivos: file, binwalk, exiftool",tempo:"",resumo:"O que há dentro de um arquivo além do que ele aparenta.",pronta:0},
