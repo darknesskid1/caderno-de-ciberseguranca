@@ -18,7 +18,8 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `captura.js` | Captura de rede do aquecimento, na página Estudar |
 | `comece.js` | Socorro e caminho Proteger-se: emergências, mensagens, temas, tarefas e palavras |
 | `ia.js` | Página Voz e vídeo falsos (`#ia`): caso interativo, três telas, folha de combinado, casos reais e estudos |
-| `fundamentos.js` | Módulos e aulas curtas |
+| `fundamentos.js` | Início da trilha. Os módulos entram pelos arquivos seguintes |
+| `base.js` | Módulo Segurança da informação, no mesmo formato de `redes.js` |
 | `redes.js` | Módulo Redes no formato aprofundado: mecanismo, exemplo resolvido, exercícios com retorno, fontes e avaliação |
 | `linux.js` | Módulo Linux, no mesmo formato |
 | `cripto.js` | Módulo Criptografia, no mesmo formato. Usa `laboratorio/assinatura/` |
