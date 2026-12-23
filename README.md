@@ -15,6 +15,7 @@ Estático, sem etapa de build, cadastro, cookie ou requisição a terceiros. Par
 | `casos.js` | Simulações |
 | `manual.js` | Técnicas |
 | `consulta.js` | Tabelas |
+| `imagens/` | Logo, ícones e capa para redes sociais |
 | `config.js` | Chave Pix e link de apoio. Vazio = seção oculta |
 | `fontes/` | Archivo, Atkinson Hyperlegible Next e Martian Mono, com as licenças |
 
