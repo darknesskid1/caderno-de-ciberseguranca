@@ -1,0 +1,83 @@
+2026-12-23T17:37:14 web01 sshd[16]: Server listening on 0.0.0.0 port 22.
+2026-12-23T17:37:14 web01 sshd[26]: Accepted password for paula from 192.168.10.23 port 56500 ssh2
+2026-12-23T17:37:14 web01 sshd[26]: pam_unix(sshd:session): session opened for user paula(uid=1001) by paula(uid=0)
+2026-12-23T17:37:15 web01 sshd[39]: Received disconnect from 192.168.10.23 port 56500:11: disconnected by user
+2026-12-23T17:37:15 web01 sshd[39]: Disconnected from user paula 192.168.10.23 port 56500
+2026-12-23T17:37:15 web01 sshd[26]: pam_unix(sshd:session): session closed for user paula
+2026-12-23T17:37:15 web01 sshd[52]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.23  user=marcos
+2026-12-23T17:37:17 web01 sshd[52]: Failed password for marcos from 192.168.10.23 port 56502 ssh2
+2026-12-23T17:37:19 web01 sshd[52]: Connection closed by authenticating user marcos 192.168.10.23 port 56502 [preauth]
+2026-12-23T17:37:19 web01 sshd[89]: Accepted password for marcos from 192.168.10.23 port 56504 ssh2
+2026-12-23T17:37:19 web01 sshd[89]: pam_unix(sshd:session): session opened for user marcos(uid=1002) by marcos(uid=0)
+2026-12-23T17:37:19 web01 sshd[101]: Received disconnect from 192.168.10.23 port 56504:11: disconnected by user
+2026-12-23T17:37:19 web01 sshd[101]: Disconnected from user marcos 192.168.10.23 port 56504
+2026-12-23T17:37:19 web01 sshd[89]: pam_unix(sshd:session): session closed for user marcos
+2026-12-23T17:37:22 web01 sshd[135]: Invalid user admin from 192.168.10.40 port 46964
+2026-12-23T17:37:22 web01 sshd[135]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-23T17:37:22 web01 sshd[135]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40 
+2026-12-23T17:37:23 web01 sshd[141]: Invalid user admin from 192.168.10.40 port 46966
+2026-12-23T17:37:23 web01 sshd[141]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-23T17:37:23 web01 sshd[141]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40 
+2026-12-23T17:37:23 web01 sshd[148]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40  user=root
+2026-12-23T17:37:24 web01 sshd[155]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40  user=root
+2026-12-23T17:37:24 web01 sshd[162]: Invalid user teste from 192.168.10.40 port 46992
+2026-12-23T17:37:24 web01 sshd[162]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-23T17:37:24 web01 sshd[162]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40 
+2026-12-23T17:37:24 web01 sshd[135]: Failed password for invalid user admin from 192.168.10.40 port 46964 ssh2
+2026-12-23T17:37:25 web01 sshd[141]: Failed password for invalid user admin from 192.168.10.40 port 46966 ssh2
+2026-12-23T17:37:25 web01 sshd[169]: Invalid user teste from 192.168.10.40 port 47002
+2026-12-23T17:37:25 web01 sshd[169]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-23T17:37:25 web01 sshd[169]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40 
+2026-12-23T17:37:25 web01 sshd[148]: Failed password for root from 192.168.10.40 port 46972 ssh2
+2026-12-23T17:37:25 web01 sshd[148]: Connection closed by authenticating user root 192.168.10.40 port 46972 [preauth]
+2026-12-23T17:37:25 web01 sshd[176]: Invalid user oracle from 192.168.10.40 port 47014
+2026-12-23T17:37:25 web01 sshd[176]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-23T17:37:25 web01 sshd[176]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40 
+2026-12-23T17:37:26 web01 sshd[135]: Connection closed by invalid user admin 192.168.10.40 port 46964 [preauth]
+2026-12-23T17:37:26 web01 sshd[183]: Invalid user oracle from 192.168.10.40 port 47018
+2026-12-23T17:37:26 web01 sshd[183]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-23T17:37:26 web01 sshd[183]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40 
+2026-12-23T17:37:26 web01 sshd[155]: Failed password for root from 192.168.10.40 port 46976 ssh2
+2026-12-23T17:37:26 web01 sshd[169]: Failed password for invalid user teste from 192.168.10.40 port 47002 ssh2
+2026-12-23T17:37:26 web01 sshd[141]: Connection closed by invalid user admin 192.168.10.40 port 46966 [preauth]
+2026-12-23T17:37:26 web01 sshd[190]: Invalid user suporte from 192.168.10.40 port 47020
+2026-12-23T17:37:26 web01 sshd[190]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-23T17:37:26 web01 sshd[190]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40 
+2026-12-23T17:37:26 web01 sshd[162]: Failed password for invalid user teste from 192.168.10.40 port 46992 ssh2
+2026-12-23T17:37:26 web01 sshd[169]: Connection closed by invalid user teste 192.168.10.40 port 47002 [preauth]
+2026-12-23T17:37:26 web01 sshd[176]: Failed password for invalid user oracle from 192.168.10.40 port 47014 ssh2
+2026-12-23T17:37:27 web01 sshd[197]: Invalid user suporte from 192.168.10.40 port 47026
+2026-12-23T17:37:27 web01 sshd[197]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-23T17:37:27 web01 sshd[197]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40 
+2026-12-23T17:37:27 web01 sshd[176]: Connection closed by invalid user oracle 192.168.10.40 port 47014 [preauth]
+2026-12-23T17:37:27 web01 sshd[204]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40  user=paula
+2026-12-23T17:37:27 web01 sshd[162]: Connection closed by invalid user teste 192.168.10.40 port 46992 [preauth]
+2026-12-23T17:37:27 web01 sshd[183]: Failed password for invalid user oracle from 192.168.10.40 port 47018 ssh2
+2026-12-23T17:37:28 web01 sshd[183]: Connection closed by invalid user oracle 192.168.10.40 port 47018 [preauth]
+2026-12-23T17:37:28 web01 sshd[155]: Connection closed by authenticating user root 192.168.10.40 port 46976 [preauth]
+2026-12-23T17:37:28 web01 sshd[211]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40  user=paula
+2026-12-23T17:37:28 web01 sshd[190]: Failed password for invalid user suporte from 192.168.10.40 port 47020 ssh2
+2026-12-23T17:37:28 web01 sshd[217]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40  user=marcos
+2026-12-23T17:37:29 web01 sshd[190]: Connection closed by invalid user suporte 192.168.10.40 port 47020 [preauth]
+2026-12-23T17:37:29 web01 sshd[224]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40  user=marcos
+2026-12-23T17:37:29 web01 sshd[197]: Failed password for invalid user suporte from 192.168.10.40 port 47026 ssh2
+2026-12-23T17:37:29 web01 sshd[231]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40  user=copia
+2026-12-23T17:37:30 web01 sshd[204]: Failed password for paula from 192.168.10.40 port 47034 ssh2
+2026-12-23T17:37:30 web01 sshd[238]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.40  user=copia
+2026-12-23T17:37:30 web01 sshd[211]: Failed password for paula from 192.168.10.40 port 47046 ssh2
+2026-12-23T17:37:31 web01 sshd[217]: Failed password for marcos from 192.168.10.40 port 47060 ssh2
+2026-12-23T17:37:31 web01 sshd[204]: Connection closed by authenticating user paula 192.168.10.40 port 47034 [preauth]
+2026-12-23T17:37:31 web01 sshd[211]: Connection closed by authenticating user paula 192.168.10.40 port 47046 [preauth]
+2026-12-23T17:37:32 web01 sshd[197]: Connection closed by invalid user suporte 192.168.10.40 port 47026 [preauth]
+2026-12-23T17:37:32 web01 sshd[224]: Failed password for marcos from 192.168.10.40 port 47062 ssh2
+2026-12-23T17:37:32 web01 sshd[217]: Connection closed by authenticating user marcos 192.168.10.40 port 47060 [preauth]
+2026-12-23T17:37:32 web01 sshd[231]: Failed password for copia from 192.168.10.40 port 47076 ssh2
+2026-12-23T17:37:32 web01 sshd[224]: Connection closed by authenticating user marcos 192.168.10.40 port 47062 [preauth]
+2026-12-23T17:37:33 web01 sshd[238]: Failed password for copia from 192.168.10.40 port 47078 ssh2
+2026-12-23T17:37:33 web01 sshd[270]: Accepted password for copia from 192.168.10.40 port 37344 ssh2
+2026-12-23T17:37:33 web01 sshd[270]: pam_unix(sshd:session): session opened for user copia(uid=1003) by copia(uid=0)
+2026-12-23T17:37:33 web01 sshd[231]: Connection closed by authenticating user copia 192.168.10.40 port 47076 [preauth]
+2026-12-23T17:37:34 web01 sshd[238]: Connection closed by authenticating user copia 192.168.10.40 port 47078 [preauth]
+2026-12-23T17:37:34 web01 sshd[282]: Received disconnect from 192.168.10.40 port 37344:11: disconnected by user
+2026-12-23T17:37:34 web01 sshd[282]: Disconnected from user copia 192.168.10.40 port 37344
+2026-12-23T17:37:34 web01 sshd[270]: pam_unix(sshd:session): session closed for user copia

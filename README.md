@@ -20,8 +20,9 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `ia.js` | Página Voz e vídeo falsos (`#ia`): caso interativo, três telas, folha de combinado, casos reais e estudos |
 | `fundamentos.js` | Módulos e aulas curtas |
 | `redes.js` | Módulo Redes no formato aprofundado: mecanismo, exemplo resolvido, exercícios com retorno, fontes e avaliação |
+| `linux.js` | Módulo Linux, no mesmo formato |
 | `modelos.js` | Módulo Segurança de IA, no mesmo formato |
-| `laboratorio/` | Material das aulas para baixar: capturas de rede, respostas do teste de injeção de prompt e o programa `portao.py`. Tudo com dados fictícios |
+| `laboratorio/` | Material das aulas para baixar: capturas de rede, registros de servidor, respostas do teste de injeção de prompt e o programa `portao.py`. Tudo com dados fictícios |
 | `casos.js` | Simulações |
 | `manual.js` | Técnicas |
 | `consulta.js` | Tabelas |

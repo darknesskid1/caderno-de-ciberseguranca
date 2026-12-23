@@ -1,0 +1,28 @@
+2026-12-23T17:37:40 arq01 sshd[16]: Server listening on 0.0.0.0 port 22.
+2026-12-23T17:37:40 arq01 sshd[26]: Accepted password for paula from 192.168.10.23 port 58754 ssh2
+2026-12-23T17:37:40 arq01 sshd[26]: pam_unix(sshd:session): session opened for user paula(uid=1001) by paula(uid=0)
+2026-12-23T17:37:41 arq01 sshd[39]: Received disconnect from 192.168.10.23 port 58754:11: disconnected by user
+2026-12-23T17:37:41 arq01 sshd[39]: Disconnected from user paula 192.168.10.23 port 58754
+2026-12-23T17:37:41 arq01 sshd[26]: pam_unix(sshd:session): session closed for user paula
+2026-12-23T17:37:41 arq01 sshd[52]: Accepted password for marcos from 192.168.10.23 port 58766 ssh2
+2026-12-23T17:37:41 arq01 sshd[52]: pam_unix(sshd:session): session opened for user marcos(uid=1002) by marcos(uid=0)
+2026-12-23T17:37:42 arq01 sshd[65]: Received disconnect from 192.168.10.23 port 58766:11: disconnected by user
+2026-12-23T17:37:42 arq01 sshd[65]: Disconnected from user marcos 192.168.10.23 port 58766
+2026-12-23T17:37:42 arq01 sshd[52]: pam_unix(sshd:session): session closed for user marcos
+2026-12-23T17:37:48 arq01 sshd[128]: Accepted password for marcos from 192.168.10.40 port 33536 ssh2
+2026-12-23T17:37:48 arq01 sshd[128]: pam_unix(sshd:session): session opened for user marcos(uid=1002) by marcos(uid=0)
+2026-12-23T17:37:50 arq01 sshd[141]: Received disconnect from 192.168.10.40 port 33536:11: disconnected by user
+2026-12-23T17:37:50 arq01 sshd[141]: Disconnected from user marcos 192.168.10.40 port 33536
+2026-12-23T17:37:50 arq01 sshd[128]: pam_unix(sshd:session): session closed for user marcos
+2026-12-23T17:38:01 arq01 CRON[272]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-23T17:38:01 arq01 useradd[280]: new group: name=suporte2, GID=30033
+2026-12-23T17:38:01 arq01 useradd[280]: new user: name=suporte2, UID=30033, GID=30033, home=/home/suporte2, shell=/bin/bash, from=none
+2026-12-23T17:38:01 arq01 useradd[280]: add 'suporte2' to group 'sudo'
+2026-12-23T17:38:01 arq01 useradd[280]: add 'suporte2' to shadow group 'sudo'
+2026-12-23T17:38:01 arq01 chpasswd[289]: pam_unix(chpasswd:chauthtok): password changed for suporte2
+2026-12-23T17:38:01 arq01 CRON[272]: pam_unix(cron:session): session closed for user root
+2026-12-23T17:38:04 arq01 sshd[322]: Accepted password for suporte2 from 192.168.10.40 port 39772 ssh2
+2026-12-23T17:38:04 arq01 sshd[322]: pam_unix(sshd:session): session opened for user suporte2(uid=30033) by suporte2(uid=0)
+2026-12-23T17:38:10 arq01 sshd[335]: Received disconnect from 192.168.10.40 port 39772:11: disconnected by user
+2026-12-23T17:38:10 arq01 sshd[335]: Disconnected from user suporte2 192.168.10.40 port 39772
+2026-12-23T17:38:10 arq01 sshd[322]: pam_unix(sshd:session): session closed for user suporte2
