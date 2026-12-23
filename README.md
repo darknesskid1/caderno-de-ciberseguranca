@@ -21,6 +21,7 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `fundamentos.js` | Módulos e aulas curtas |
 | `redes.js` | Módulo Redes no formato aprofundado: mecanismo, exemplo resolvido, exercícios com retorno, fontes e avaliação |
 | `linux.js` | Módulo Linux, no mesmo formato |
+| `cripto.js` | Módulo Criptografia, no mesmo formato. Usa `laboratorio/assinatura/` |
 | `defesa.js` | Módulo Defesa e monitoramento, no mesmo formato. Usa os alertas de `laboratorio/regras.py` |
 | `windows.js` | Módulo Windows, no mesmo formato. Eventos do projeto Security Datasets, licença MIT |
 | `modelos.js` | Módulo Segurança de IA, no mesmo formato |

@@ -1,0 +1,3 @@
+NOTAS DA VERSAO 2.4.1
+Corrige falha de login.
+Servidor de atualizacao: atualiza.fornecedor-br.example

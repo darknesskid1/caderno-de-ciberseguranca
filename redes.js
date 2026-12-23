@@ -3,7 +3,7 @@
 // Aula: [título, mecanismo em HTML, pergunta do dia, [opções], índice certo, explicação, profundidade]
 // profundidade: obj, antes, tempo, ex (evidência e passos [título, texto, de, até]), pr (exercícios) e fontes.
 // Exercício: ops [[texto, retorno, 1 se certa]] ou certo [respostas aceitas] com dicas {resposta errada: retorno}.
-TRILHA.splice(1,0,{
+TRILHA.push({
 "id": "redes",
 "nome": "Redes",
 "nivel": "Básico",

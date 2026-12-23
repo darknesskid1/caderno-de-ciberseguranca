@@ -1,6 +1,6 @@
 // Módulo Defesa e monitoramento, no mesmo formato de redes.js. Os alertas saem de laboratorio/regras.py sobre os registros publicados.
 // Um exercício pede o SHA-256 de laboratorio/linux-avaliacao.log: se o arquivo mudar, atualize a resposta.
-TRILHA.splice(TRILHA.findIndex(m=>m.id==='ia'),0,{
+TRILHA.push({
 "id": "defesa",
 "nome": "Defesa e monitoramento",
 "nivel": "Intermediário",

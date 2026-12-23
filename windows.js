@@ -1,6 +1,6 @@
 // Módulo Windows, no mesmo formato de redes.js. Eventos do projeto Security Datasets (OTRF, licença MIT),
 // commit d9d40ef; comandos codificados foram cortados e não são publicados. Licença em laboratorio/LICENCA-security-datasets.txt.
-TRILHA.splice(TRILHA.findIndex(m=>m.id==='criptografia'),0,{
+TRILHA.push({
 "id": "windows",
 "nome": "Windows",
 "nivel": "Básico",
