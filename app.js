@@ -70,22 +70,24 @@ $('casa').onchange=e=>{const k=e.target.id.slice(2);if(e.target.checked)casa[k]=
 $('palavras').innerHTML=PALAVRAS.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]} <span>${p[2]}</span></dd></div>`).join('');
 
 /* ataques com IA: a ligação */
-let cena='mensagem',anotas=[],retorno='',fimhora='';
-function ligacao(){const f=FINAIS[cena],n=LIGACAO[cena];
-$('ligacao').innerHTML=f?`<div class="msg"><p class="relogio">${fimhora}</p><h3 id="lfim" tabindex="-1">${f[0]}</h3><p>${f[1]}</p>${cena==='pagou'?'<a class="btn main" href="#comece-sos-pix">O que fazer depois do Pix</a>':'<p class="frase">Voz não é prova. O número do contrato é.</p>'}</div>
-<div class="jul"><h3>O que você tentou</h3>${anotas.length?`<ul class="provou">${anotas.map(a=>`<li class="${a[1]?'sim':''}"><b>${a[0]}</b><i>${a[1]?'Confirma':'Não confirma'}</i><span>${a[2]}</span></li>`).join('')}</ul>`:'<p>Nenhuma confirmação antes de pagar.</p>'}<p>Para advogados existe também o <a href="https://confirmadv.oab.org.br/" rel="noopener noreferrer">ConfirmADV</a>, da OAB: o sistema escreve para o advogado, que tem cinco minutos para confirmar.</p><div class="row"><a class="btn main" href="#ia-telas">Ver as três telas</a><button type="button" data-z="1">Recomeçar</button></div></div>`
+let cen=CENARIOS[0],cena='inicio',anotas=[],retorno='',fimhora='',feitos=le('caderno-ia')||{},mom=0;
+function cenario(id){const n=CENARIOS.find(c=>c.id===id);if(n&&n!==cen){cen=n;cena='inicio';anotas=[];retorno='';mom=0;ligacao();telas()}}
+const prox=()=>{const c=CENARIOS[(CENARIOS.indexOf(cen)+1)%CENARIOS.length];return `<a class="btn" href="#ia-${c.id}">Próximo: ${c.nome}</a>`};
+function ligacao(){const f=cen.finais[cena],n=cen.cenas[cena];
+$('escolhas').innerHTML=CENARIOS.map(c=>`<a href="#ia-${c.id}" ${c===cen?'aria-current="true"':''}><span>${c.tema}</span><b>${c.nome}</b><i>${feitos[c.id]===undefined?'':feitos[c.id]?'Confirmou':'Pagou'}</i></a>`).join('');$('cenintro').textContent=cen.intro;
+$('ligacao').innerHTML=f?`<div class="msg"><p class="relogio">${fimhora}</p><h3 id="lfim" tabindex="-1">${f[0]}</h3><p>${f[1]}</p>${cena==='pagou'?'<a class="btn main" href="#comece-sos-pix">O que fazer depois do Pix</a>':`<p class="frase">${cen.frase}</p>`}</div>
+<div class="jul"><h3>O que você tentou</h3>${anotas.length?`<ul class="provou">${anotas.map(a=>`<li class="${a[1]?'sim':''}"><b>${a[0]}</b><i>${a[1]?'Confirma':'Não confirma'}</i><span>${a[2]}</span></li>`).join('')}</ul>`:'<p>Nenhuma confirmação antes de pagar.</p>'}<p>${cen.nota}</p><div class="row"><a class="btn main" href="#ia-telas">Ver as três telas</a><button type="button" data-z="1">Recomeçar</button>${prox()}</div></div>`
 :`<div class="msg"><p class="relogio">${n.h}</p><div class="fone"><p><b>${n.c}</b><span>${n.de}</span></p>${retorno?`<p class="volta">${retorno}</p>`:''}<blockquote>${n.f}</blockquote></div></div>
 <div class="jul"><h3 id="lque" tabindex="-1">O que você faz?</h3><div class="ops">${n.o.map((o,i)=>`<button type="button" data-o="${i}">${o[0]}</button>`).join('')}</div></div>`}
-$('ligacao').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z){cena='mensagem';anotas=[];retorno=''}else{const o=LIGACAO[cena].o[+b.dataset.o];if(o[3])anotas.push(o[3]);fimhora=LIGACAO[cena].h;retorno=o[1];cena=o[2]}
-ligacao();$(FINAIS[cena]?'lfim':'lque').focus({preventScroll:true});if($('ligacao').getBoundingClientRect().top<0)$('ligacao').scrollIntoView({block:'start'})};
+$('ligacao').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z){cena='inicio';anotas=[];retorno=''}else{const o=cen.cenas[cena].o[+b.dataset.o];if(o[3])anotas.push(o[3]);fimhora=cen.cenas[cena].h;retorno=o[1];cena=o[2];if(cen.finais[cena]){feitos[cen.id]=cena==='certo'?1:0;guarda('caderno-ia',feitos)}}
+ligacao();$(cen.finais[cena]?'lfim':'lque').focus({preventScroll:true});if($('ligacao').getBoundingClientRect().top<0)$('ligacao').scrollIntoView({block:'start'})};
 ligacao();
 
 /* ataques com IA: três telas */
-let mom=0;
-function telas(){$('momentos').innerHTML=TELAS.map((t,i)=>`<button type="button" class="r-${t[0]}" data-i="${i}" aria-pressed="${i===mom}"><span>${t[1]}</span><span>${t[2]}</span><span>${t[3]}</span></button>`).join('');
-const t=TELAS[mom];$('tres').innerHTML=`<div class="tv"><h3>O que Lúcia vê</h3><p>${t[4]}</p></div><div class="ta"><h3>O que o atacante faz</h3><p>${t[5]}</p><p class="quebra"><b>Onde quebra</b>${t[6]}</p></div><div class="td"><h3>O que a defesa faz</h3><p>${t[7]}</p></div>`}
+function telas(){$('telasnome').textContent=cen.nome;$('codigos').textContent=cen.attck;$('momentos').innerHTML=cen.telas.map((t,i)=>`<button type="button" class="r-${t[0]}" data-i="${i}" aria-pressed="${i===mom}"><span>${t[1]}</span><span>${t[2]}</span><span>${t[3]}</span></button>`).join('');
+const t=cen.telas[mom];$('tres').innerHTML=`<div class="tv"><h3>O que ${cen.quem} vê</h3><p>${t[4]}</p></div><div class="ta"><h3>O que o atacante faz</h3><p>${t[5]}</p><p class="quebra"><b>Onde quebra</b>${t[6]}</p></div><div class="td"><h3>O que a defesa faz</h3><p>${t[7]}</p></div>`}
 $('momentos').onclick=e=>{const b=e.target.closest('button');if(!b)return;mom=+b.dataset.i;telas();$('momentos').children[mom].focus({preventScroll:true})};
-$('momentos').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();mom=(mom+d+TELAS.length)%TELAS.length;telas();$('momentos').children[mom].focus()}};
+$('momentos').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();mom=(mom+d+cen.telas.length)%cen.telas.length;telas();$('momentos').children[mom].focus()}};
 telas();
 
 /* ataques com IA: folha, casos e estudos */
@@ -144,7 +146,7 @@ $('cpix').onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.pix);
 const semtag=t=>t.replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 let indice;
 const montar=()=>[...EMERGENCIAS.map(e=>['http','Emergência',e[1],e[3].join(' ')+e[4],'comece-sos-'+e[0]]),...TEMAS.map(t=>['http','Golpe',t.nome,[t.cena,t.porque,...t.sinais,...t.fazer].join(' '),'comece-'+t.id]),
-['bad','Ataques com IA','A liberação do processo','caso voz clonada deepfake falso advogado golpe inteligência artificial','ia-caso'],['bad','Ataques com IA','Folha de combinado','palavra secreta família empresa imprimir confirmar pedido','ia-combinado'],...REAIS.map(x=>['bad','Caso real',x[1],x[2]+' deepfake inteligência artificial','ia-reais']),
+...CENARIOS.map(c=>['bad','Ataques com IA',c.nome,c.tema+' '+c.intro+' '+c.telas.map(x=>x.slice(3).join(' ')).join(' ')+' deepfake inteligência artificial golpe','ia-'+c.id]),['bad','Ataques com IA','Folha de combinado','palavra secreta família empresa imprimir confirmar pedido','ia-combinado'],...REAIS.map(x=>['bad','Caso real',x[1],x[2]+' deepfake inteligência artificial','ia-reais']),
 ...AULAS.map(a=>['tcp','Aula',a.x[0],a.x[1],'fundamentos-'+a.id]),...FICHAS.map((f,i)=>['icmp','Técnica',f[1],f.slice(3).join(' '),'tecnicas-f'+i]),...CASOS.map(c=>['rst','Simulação',c.nome,c.tema+' '+c.chamada,'simulacao-'+c.id]),
 ...CONSULTA.flatMap(c=>c.lin.map(l=>['udp',c.nome,l[0],l.slice(1).join(' '),'consulta-'+c.id+'~'+encodeURIComponent(l[0])]))].map(x=>{const t=plain(semtag(x[2]));return{c:x[0],k:x[1],n:semtag(x[2]),h:x[4],t,d:plain(x[1]+" "+semtag(x[3]))}});
 function buscar(){indice=indice||montar();const q=plain($('bq').value.trim());if(!q){$('br').innerHTML='';$('bn').textContent='Procura em emergências, aulas, técnicas, simulações e tabelas.';return}
@@ -165,7 +167,7 @@ if(v==='tecnicas'){const f=/^f(\d+)$/.exec(r);$('q').value='';tipo='Todas';cap=f
 if(v==='consulta'){const [t,q='']=r.split('~');aba=t||aba;try{$('qc').value=decodeURIComponent(q)}catch(e){$('qc').value=''}tabela()}
 if(v==='inicio'||v==='simulacoes')listas();
 if(v==='comece'){const s2=/^sos-(.+)$/.exec(r);socorro(s2?s2[1]:sos);tema(r);treino();alvo=s2?(innerWidth<860?'sospasso':'c-emergencia'):TEMAS.some(t=>t.id===r)?'c-temas':$('c-'+r)?'c-'+r:''}
-if(v==='ia'&&$('i-'+r))alvo='i-'+r;
+if(v==='ia'){if(CENARIOS.some(c=>c.id===r)){cenario(r);alvo='i-caso'}else if($('i-'+r))alvo='i-'+r}
 document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);document.body.dataset.v=v==='simulacao'?'simulacoes':v;
 const nome={inicio:'',comece:'Comece aqui',ia:'Ataques com IA',fundamentos:atual.x[0],tecnicas:'Técnicas',simulacoes:'Simulações',simulacao:C.nome,consulta:'Consulta',sobre:'Sobre'}[v];document.title=v==='comece'&&alvo==='c-temas'&&r!=='temas'?tm.nome+' | Caderno de Cibersegurança':nome?nome+' | Caderno de Cibersegurança':'Caderno de Cibersegurança';
 document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.c===document.body.dataset.v;if(on){a.setAttribute('aria-current','page');$('nav').scrollLeft=a.offsetLeft-$('nav').offsetLeft-60}else a.removeAttribute('aria-current')});

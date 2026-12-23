@@ -48,7 +48,7 @@
 
 <section class="socorro"><div class="in"><h2>Caiu em um golpe agora?</h2><p>Escolha o que aconteceu. Os passos estão na ordem em que devem ser feitos.</p><div class="sosb" id="hsos"></div></div></section>
 
-<section class="band chama"><div class="in dia"><h2>A voz era dela. O pedido, não.</h2><div><p>Uma advogada liga com boa notícia e um prazo. A voz é a que você conhece. Decida o que fazer e depois veja o mesmo golpe pela tela de quem ataca e de quem defende.</p><a class="btn main" href="#ia-caso">Atender a ligação</a></div></div></section>
+<section class="band chama"><div class="in dia"><h2>A voz era dela. O pedido, não.</h2><div><p>Uma advogada liga com boa notícia e um prazo. A voz é a que você conhece. Decida o que fazer e depois veja o mesmo golpe pela tela de quem ataca e de quem defende.</p><a class="btn main" href="#ia-advogado">Atender a ligação</a></div></div></section>
 
 <section class="band"><div class="in"><div class="cabeca"><h2>A trilha tem 24 aulas, uma por campo</h2><p>O desenho imita o cabeçalho de um pacote. Cada aula concluída preenche o seu campo.</p></div><div id="htrilha"></div></div></section>
 
@@ -71,12 +71,12 @@
 
 <div class="view" id="v-ia" hidden>
 <section class="topov"><div class="in"><h1>Ataques com IA</h1><p>Voz, rosto e texto bem escrito já não provam quem está falando. Aqui você treina a confirmar o pedido, não a adivinhar se a voz é falsa.</p>
-<nav class="saltos" aria-label="Nesta página"><a href="#ia-caso">Atenda a ligação</a><a href="#ia-telas">Três telas</a><a href="#ia-combinado">Folha de combinado</a><a href="#ia-reais">Casos reais</a><a href="#ia-estudos">O que os estudos mediram</a></nav></div></section>
-<section class="band" id="i-caso"><div class="in"><div class="cabeca"><h2>A liberação do processo</h2><p>Você é Lúcia e espera há dois anos o fim de um processo trabalhista. Caso fictício. O relógio anda a cada escolha.</p></div><div class="treino" id="ligacao"></div></div></section>
-<section class="hero" id="i-telas"><div class="in cab3"><h2>O mesmo golpe em três telas</h2><p>Escolha um momento. A coluna do atacante mostra onde o golpe pode quebrar, sem ensinar a repetir.</p></div>
+<nav class="saltos" aria-label="Nesta página"><a href="#ia-caso">Decida sob pressão</a><a href="#ia-telas">Três telas</a><a href="#ia-combinado">Folha de combinado</a><a href="#ia-reais">Casos reais</a><a href="#ia-estudos">O que os estudos mediram</a></nav></div></section>
+<section class="band" id="i-caso"><div class="in"><div class="cabeca"><h2>Decida sob pressão</h2><p>Três casos fictícios. O relógio anda a cada escolha.</p></div><nav id="escolhas" aria-label="Casos"></nav><p id="cenintro"></p><div class="treino" id="ligacao"></div></div></section>
+<section class="hero" id="i-telas"><div class="in cab3"><h2>O mesmo golpe em três telas</h2><p>Caso: <b id="telasnome"></b>. Escolha um momento. A coluna do atacante mostra onde o golpe pode quebrar, sem ensinar a repetir.</p></div>
 <div class="captura"><div class="cgrade" id="momentos" role="group" aria-label="Momentos do golpe"></div>
 <div class="tres" id="tres" aria-live="polite"></div>
-<p class="leg">Para quem estuda: no MITRE ATT&amp;CK 20.1, este golpe passa por T1589 (coleta de dados da vítima), T1588.007 (obtenção de IA), T1566.004 (phishing por voz), T1684.001 (falsa identidade) e T1657 (roubo financeiro).</p></div></section>
+<p class="leg">Para quem estuda: no MITRE ATT&amp;CK 20.1, este golpe passa por <span id="codigos"></span>.</p></div></section>
 <section class="band verde" id="i-combinado"><div class="in"><div class="cabeca"><h2>Combine antes de precisar</h2><p>Imprima, preencha à mão e deixe perto do telefone. Nada é digitado nem enviado por este site.</p></div>
 <div class="row escolhe"><div class="seg" id="qualfolha" role="group" aria-label="Tipo de folha"></div><button type="button" class="main" id="imprime">Imprimir a folha</button></div><div id="folha"></div></div></section>
 <section class="band" id="i-reais"><div class="in"><div class="cabeca"><h2>Casos reais, com a fonte</h2><p>Cada caso diz quem conta a história, porque polícia, estatística e empresa não provam a mesma coisa.</p></div><div id="reais"></div><p class="small">Fontes consultadas em 23 de dezembro de 2026.</p></div></section>
