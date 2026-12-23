@@ -28,7 +28,7 @@
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="cab"><div class="in">
 <a class="marca" href="#inicio"><img src="imagens/logo-topo.webp" width="246" height="180" alt="WJ"><span>Caderno de Cibersegurança</span></a>
-<nav aria-label="Principal" id="nav"><a href="#inicio" data-c="inicio">Início</a><a href="#comece" data-c="comece">Comece aqui</a><a href="#fundamentos" data-c="fundamentos">Fundamentos</a><a href="#tecnicas" data-c="tecnicas">Técnicas</a><a href="#simulacoes" data-c="simulacoes">Simulações</a><a href="#consulta" data-c="consulta">Consulta</a><a href="#sobre" data-c="sobre">Sobre</a></nav>
+<nav aria-label="Principal" id="nav"><a href="#inicio" data-c="inicio">Início</a><a href="#comece" data-c="comece">Comece aqui</a><a href="#ia" data-c="ia">Ataques com IA</a><a href="#fundamentos" data-c="fundamentos">Fundamentos</a><a href="#tecnicas" data-c="tecnicas">Técnicas</a><a href="#simulacoes" data-c="simulacoes">Simulações</a><a href="#consulta" data-c="consulta">Consulta</a><a href="#sobre" data-c="sobre">Sobre</a></nav>
 <button type="button" id="abrebusca" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="2"/></svg><span>Buscar</span><kbd aria-hidden="true">/</kbd></button>
 </div></header>
 
@@ -48,6 +48,8 @@
 
 <section class="socorro"><div class="in"><h2>Caiu em um golpe agora?</h2><p>Escolha o que aconteceu. Os passos estão na ordem em que devem ser feitos.</p><div class="sosb" id="hsos"></div></div></section>
 
+<section class="band chama"><div class="in dia"><h2>A voz era dela. O pedido, não.</h2><div><p>Uma advogada liga com boa notícia e um prazo. A voz é a que você conhece. Decida o que fazer e depois veja o mesmo golpe pela tela de quem ataca e de quem defende.</p><a class="btn main" href="#ia-caso">Atender a ligação</a></div></div></section>
+
 <section class="band"><div class="in"><div class="cabeca"><h2>A trilha tem 24 aulas, uma por campo</h2><p>O desenho imita o cabeçalho de um pacote. Cada aula concluída preenche o seu campo.</p></div><div id="htrilha"></div></div></section>
 
 <section class="band lilas"><div class="in"><div class="cabeca"><h2>Incidentes para resolver</h2><p>Você recebe seis provas, separa o que importa e fecha o relatório. Nem toda prova serve.</p></div><div class="lista" id="hsim"></div></div></section>
@@ -65,6 +67,20 @@
 <section class="band verde" id="c-temas"><div class="in"><div class="cabeca"><h2>Golpes explicados em um minuto</h2><p>Cada um tem uma cena, os sinais e o que fazer. Envie para quem precisa.</p></div><div class="shell"><aside id="tmenu" aria-label="Temas"></aside><article id="tema" tabindex="-1"></article></div></div></section>
 <section class="band" id="c-casa"><div class="in"><div class="cabeca"><h2>Arrume a casa em meia hora</h2><p id="casap" role="status"></p></div><ul id="casa"></ul></div></section>
 <section class="band azul" id="c-palavras"><div class="in"><div class="cabeca"><h2>Palavras que aparecem por aí</h2><p>Entendeu estas oito? Você já pode começar a trilha.</p></div><dl id="palavras"></dl><p><a class="btn main" href="#fundamentos">Ir para os fundamentos</a></p></div></section>
+</div>
+
+<div class="view" id="v-ia" hidden>
+<section class="topov"><div class="in"><h1>Ataques com IA</h1><p>Voz, rosto e texto bem escrito já não provam quem está falando. Aqui você treina a confirmar o pedido, não a adivinhar se a voz é falsa.</p>
+<nav class="saltos" aria-label="Nesta página"><a href="#ia-caso">Atenda a ligação</a><a href="#ia-telas">Três telas</a><a href="#ia-combinado">Folha de combinado</a><a href="#ia-reais">Casos reais</a><a href="#ia-estudos">O que os estudos mediram</a></nav></div></section>
+<section class="band" id="i-caso"><div class="in"><div class="cabeca"><h2>A liberação do processo</h2><p>Você é Lúcia e espera há dois anos o fim de um processo trabalhista. Caso fictício. O relógio anda a cada escolha.</p></div><div class="treino" id="ligacao"></div></div></section>
+<section class="hero" id="i-telas"><div class="in cab3"><h2>O mesmo golpe em três telas</h2><p>Escolha um momento. A coluna do atacante mostra onde o golpe pode quebrar, sem ensinar a repetir.</p></div>
+<div class="captura"><div class="cgrade" id="momentos" role="group" aria-label="Momentos do golpe"></div>
+<div class="tres" id="tres" aria-live="polite"></div>
+<p class="leg">Para quem estuda: no MITRE ATT&amp;CK 20.1, este golpe passa por T1589 (coleta de dados da vítima), T1588.007 (obtenção de IA), T1566.004 (phishing por voz), T1684.001 (falsa identidade) e T1657 (roubo financeiro).</p></div></section>
+<section class="band verde" id="i-combinado"><div class="in"><div class="cabeca"><h2>Combine antes de precisar</h2><p>Imprima, preencha à mão e deixe perto do telefone. Nada é digitado nem enviado por este site.</p></div>
+<div class="row escolhe"><div class="seg" id="qualfolha" role="group" aria-label="Tipo de folha"></div><button type="button" class="main" id="imprime">Imprimir a folha</button></div><div id="folha"></div></div></section>
+<section class="band" id="i-reais"><div class="in"><div class="cabeca"><h2>Casos reais, com a fonte</h2><p>Cada caso diz quem conta a história, porque polícia, estatística e empresa não provam a mesma coisa.</p></div><div id="reais"></div><p class="small">Fontes consultadas em 23 de dezembro de 2026.</p></div></section>
+<section class="band azul" id="i-estudos"><div class="in"><div class="cabeca"><h2>O que os estudos mediram</h2><p>É por isso que esta página não pergunta “real ou falso?”. Os resultados apoiam a escolha, mas não provam que este treino funciona.</p></div><div id="estudos"></div></div></section>
 </div>
 
 <div class="view" id="v-fundamentos" hidden><section class="topov"><div class="in"><h1>Fundamentos</h1><p id="fprog"></p></div></section><section class="band"><div class="in"><div class="shell"><aside id="fmenu" aria-label="Módulos"></aside><article id="faula"></article></div></div></section></div>
@@ -87,6 +103,6 @@
 </main>
 <footer><div class="in"><img src="imagens/logo.webp" width="600" height="600" alt="" loading="lazy"><b>Caderno de Cibersegurança</b><p>Conteúdo educativo. Teste apenas sistemas seus ou com autorização por escrito.</p><a href="#comece-emergencia">Caí em um golpe</a><a href="#sobre">Sobre e privacidade</a></div></footer>
 <noscript><p class="semjs">Este site precisa de JavaScript para mostrar as aulas. Se você caiu em um golpe, ligue agora para o número no verso do seu cartão.</p></noscript>
-<script src="config.js"></script><script src="captura.js"></script><script src="comece.js"></script><script src="fundamentos.js"></script><script src="casos.js"></script><script src="manual.js"></script><script src="consulta.js"></script><script src="app.js"></script>
+<script src="config.js"></script><script src="captura.js"></script><script src="comece.js"></script><script src="ia.js"></script><script src="fundamentos.js"></script><script src="casos.js"></script><script src="manual.js"></script><script src="consulta.js"></script><script src="app.js"></script>
 </body>
 </html>

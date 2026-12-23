@@ -11,6 +11,7 @@ Estático, sem etapa de build, cadastro, cookie ou requisição a terceiros. Par
 | `app.js` | Navegação, busca, trilha, treino e simulações |
 | `captura.js` | Captura de rede da página inicial |
 | `comece.js` | Aba para iniciantes: emergências, mensagens, temas, tarefas e palavras |
+| `ia.js` | Aba Ataques com IA: caso interativo, três telas, folha de combinado, casos reais e estudos |
 | `fundamentos.js` | Módulos e aulas |
 | `casos.js` | Simulações |
 | `manual.js` | Técnicas |
@@ -22,6 +23,8 @@ Estático, sem etapa de build, cadastro, cookie ou requisição a terceiros. Par
 A CSP bloqueia `style=""` e scripts dentro do HTML. Use classes no `style.css`.
 
 Cada tema da aba para iniciantes tem link próprio, no formato `#comece-<id>`, e segue a mesma ordem: cena, explicação, sinais, o que fazer e frase final.
+
+Na aba Ataques com IA, todo caso real precisa de data, fonte, tipo de evidência e ressalva. A coluna do atacante mostra dados usados e pontos de falha, sem ferramenta nem passo a passo.
 
 O progresso fica no `localStorage` do navegador.
 
