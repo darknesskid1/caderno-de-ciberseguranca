@@ -29,8 +29,8 @@ partes:[
 {id:"senhadefesa",nome:"A defesa: política de senha e segundo fator",tempo:"",resumo:"O que torna tudo isto inútil para o atacante."}
 ]},
 {id:"rede",nome:"5. Rede e tráfego",resumo:"Ver o que passa no fio e entender o que o protege.",aulas:[
-{id:"redecaptura",nome:"Capturar tráfego: tcpdump e tshark",tempo:"",resumo:"Gravar e ler pacotes pela linha de comando.",pronta:0},
-{id:"redemitm",nome:"ARP spoofing no laboratório",tempo:"",resumo:"O desvio clássico de rede local e por que o TLS o derrota.",pronta:0}
+{id:"redecaptura",nome:"Capturar tráfego: tcpdump e tshark",tempo:"",resumo:"Gravar e ler pacotes pela linha de comando."},
+{id:"redemitm",nome:"ARP spoofing no laboratório",tempo:"",resumo:"O desvio clássico de rede local e por que o TLS o derrota."}
 ]},
 {id:"wifi",nome:"6. Redes sem fio",resumo:"Como o Wi-Fi é protegido e onde ele falha.",aulas:[
 {id:"wifimonitor",nome:"Modo monitor e captura do handshake",tempo:"",resumo:"O que a placa precisa fazer e o que é capturado.",pronta:0},
