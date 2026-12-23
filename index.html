@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Bom sinal: você leu o avesso da página. Aqui está a sua bandeira: caderno{codigo-da-pagina-e-publico} -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -7,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://get.geojs.io; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#07060b">
+<meta name="theme-color" content="#0c0d0f">
 <link rel="canonical" href="https://darknesskid1.github.io/caderno-de-ciberseguranca/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -16,38 +17,42 @@
 <meta property="og:description" content="O que fazer ao cair em um golpe, mensagens falsas para treinar o olho e incidentes para investigar. Grátis e sem cadastro.">
 <meta property="og:url" content="https://darknesskid1.github.io/caderno-de-ciberseguranca/">
 <meta property="og:image" content="https://darknesskid1.github.io/caderno-de-ciberseguranca/imagens/capa.png">
-<meta property="og:image:alt" content="Globo terrestre no centro de um disco de luz, com um feixe azul apontando a região do visitante">
+<meta property="og:image:alt" content="Globo terrestre montado como um componente em uma placa de circuito, com contatos dourados">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="imagens/icone-aba.png" type="image/png">
 <link rel="apple-touch-icon" href="imagens/icone-192.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preload" href="fontes/michroma.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=b68392ad">
+<link rel="preload" href="fontes/painel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=bff277f4">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="lado">
-<a class="marca" href="#inicio"><span class="logo"><img src="imagens/logo.webp" width="600" height="600" alt="WJ"><img class="jatos" src="imagens/logo-jatos.webp" width="420" height="420" alt=""><i></i></span><span>Caderno de Cibersegurança</span></a>
+<a class="marca" href="#inicio"><span class="vaga-marca"></span><span>Caderno de Cibersegurança</span></a>
 <button type="button" class="abrebusca" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="2"/></svg><span>Buscar</span><kbd aria-hidden="true">/</kbd></button>
 <nav aria-label="Principal" id="nav"></nav>
 </header>
-<nav class="abas" aria-label="Atalhos"><a href="#inicio" data-c="inicio">Início</a><a href="#socorro" data-c="socorro">Caí em golpe</a><a href="#proteger" data-c="proteger">Proteger-se</a><a href="#estudar" data-c="estudar">Estudar</a></nav>
+<nav class="abas" aria-label="Atalhos"><a href="#inicio" data-c="inicio">Início</a><a href="#socorro" data-c="socorro">Caí em golpe</a><a href="#proteger" data-c="proteger">Proteger-se</a><a href="#estudar" data-c="estudar">Estudar</a><a href="#oficina" data-c="oficina">Oficina</a></nav>
 
 <dialog id="busca" aria-label="Buscar em todo o site"><form method="dialog"><input id="bq" type="search" placeholder="Pix, phishing, porta 445, 4625" aria-label="Buscar em todo o site" autocomplete="off"><button aria-label="Fechar busca">Fechar</button></form><p id="bn" role="status"></p><div id="br"></div></dialog>
 
 <main id="conteudo" tabindex="-1">
 
 <div class="view" id="v-inicio">
-<div id="vaga1"><section class="hero" id="globo">
-<div class="palco"><img class="arte" src="imagens/arte.webp" width="1800" height="689" alt=""><canvas id="globocv" role="img" aria-label="Globo terrestre girando, com um feixe azul na região indicada pelo navegador"></canvas><span id="rotulo" class="some" aria-hidden="true"></span></div>
+<div id="vaga1"><section class="hero" id="globo"><svg class="trilhas" id="placa" aria-hidden="true"></svg>
+<div class="palco"><canvas id="globocv" role="img" aria-label="Globo terrestre girando, com um feixe azul na região indicada pelo navegador"></canvas><span id="rotulo" class="some" aria-hidden="true"></span></div>
 <div class="fala"><h1 id="ondeh"></h1><p id="onde" aria-live="polite"></p>
 <div class="row"><button type="button" class="main" id="ip">Localizar pelo meu IP</button><button type="button" id="esquece" hidden>Esquecer</button><a class="btn so-inicio" href="#rastro">O que mais aparece</a></div>
 <p class="small" id="ipnota">Ao clicar, seu navegador consulta o serviço GeoJS (get.geojs.io), que recebe o seu IP. Este site não guarda a resposta.</p></div>
-<p class="alerta"><b>Cuidado com a sua localização.</b> Um site mal-intencionado usa a sua região para deixar o golpe convincente, como uma “entrega parada” na sua cidade. Se ele pedir a localização exata do aparelho, recuse, a não ser que você precise dela ali.</p>
+<div class="borda"><div id="conector" role="group" aria-label="O que o seu navegador entrega ao abrir este site. Toque em um dado para ver o risco"></div><p id="nota" aria-live="polite"><b>Cuidado com a sua localização.</b> Um site mal-intencionado usa a sua região para deixar o golpe convincente, como uma “entrega parada” na sua cidade. Se ele pedir a localização exata do aparelho, recuse, a não ser que você precise dela ali.</p></div>
 </section></div>
 <section class="band" id="comecar"><div class="in"><h2>Por onde você quer começar?</h2><p>Este caderno ensina a reconhecer golpes e, para quem quer ir além, a investigar incidentes. É grátis e não pede cadastro.</p>
 <div class="portas"><section class="porta urgente"><h3>Caí em um golpe agora</h3><p>Escolha o que aconteceu. Você recebe os passos na ordem certa e os links oficiais.</p><div id="hsos"></div></section>
 <div id="hcam"></div></div></div></section>
+<div id="vagad1"><section class="band papel" id="desmonta"><div class="in"><h2>Desmonte este golpe</h2><p>Hacker, no sentido original, é quem abre a máquina para entender como ela funciona. Comece por esta.</p>
+<div class="mesa"><div id="bancada"><div id="pilha"></div></div>
+<div class="ficha"><div class="row"><button type="button" class="main" id="solta">Soltar os parafusos</button><label class="abertura"><span>Abertura</span><input type="range" id="abertura" min="0" max="100" value="0"></label></div><ol id="pecas"></ol><div id="pecainfo" aria-live="polite"></div></div></div></div></section></div>
+<section class="band" id="hoficina"><div class="in"><h2>A oficina</h2><p>Aqui a teoria vira coisa de mexer. Funciona direto no navegador, sem instalar nada.</p><div id="hofi"></div></div></section>
 <section class="band fundo"><div class="in estreito"><h2>Pergunta de hoje</h2><p>Muda todo dia. Rever um pouco com frequência fixa mais do que ler tudo de uma vez.</p><div id="hoje"></div></div></section>
 </div>
 
@@ -130,14 +135,32 @@
 
 <div class="view" id="v-consulta" hidden><section class="topov"><div class="in"><p class="onde-estou"></p><h1>Consulta</h1><p>Troque marcadores como <code>&lt;ALVO&gt;</code> pelos seus valores.</p></div></section><section class="band"><div class="in"><div class="shell"><aside id="abas" aria-label="Tabelas"></aside><div><div class="filtro"><h2 id="tnome"></h2><input id="qc" type="search" placeholder="Filtrar esta tabela" aria-label="Filtrar esta tabela"></div><table id="tabela"></table><p id="nadac" hidden>Nada encontrado nesta tabela.</p></div></div></div></section></div>
 
+<div class="view" id="v-oficina" hidden><section class="topov"><div class="in"><h1>Oficina</h1><p>Mexer é o melhor jeito de entender. Cada bancada tem uma coisa para abrir, ouvir ou descobrir, e uma defesa para levar.</p></div></section><section class="band"><div class="in" id="ofi"></div></section></div>
+
+<div class="view" id="v-desmonte" hidden><div id="vagad2"></div></div>
+
+<div class="view" id="v-apito" hidden><section class="topov"><div class="in"><p class="onde-estou"></p><h1>O apito de 2600 Hz</h1><p>Nos anos 1960, um apito de brinde de cereal fazia o mesmo som que comandava a telefonia. Opere a central e descubra por que esse erro nunca foi embora.</p></div></section>
+<section class="band"><div class="in"><div class="central"><div class="painel"><canvas id="osc" role="img" aria-label="Forma de onda do som que está tocando"></canvas><p id="visor" aria-live="off">0000</p><p id="estado" aria-live="polite"></p><p id="segredo" aria-live="polite"></p><div class="row"><button type="button" id="ligar"></button><button type="button" class="main" id="apitar">Soprar o apito, 2600 Hz</button></div><label class="chave"><input type="checkbox" id="separa"><span>Mandar os comandos por outro fio</span></label><label class="chave"><input type="checkbox" id="mudo"><span>Sem som</span></label></div><div id="teclado" role="group" aria-label="Teclado multifrequencial"></div></div>
+<div class="dois"><div><h2>O que aconteceu</h2><p>A central precisava saber quando um tronco ficava livre, e avisava com um tom de 2600 Hz no mesmo fio da conversa. Em 1954, o Bell System Technical Journal descreveu esse sinal. Em 1960, publicou também os tons das telefonistas, os mesmos deste teclado.</p></div><div><h2>Por que não funciona mais</h2><p>As operadoras passaram a enviar os comandos por um canal separado da voz. Marque “Mandar os comandos por outro fio” e tente de novo.</p><p class="small">Simulação para estudo. Fonte: <a href="https://en.wikipedia.org/wiki/Blue_box" target="_blank" rel="noopener noreferrer">Blue box, Wikipédia em inglês</a></p></div></div></div></section>
+<section class="band papel"><div class="in"><h2>O mesmo erro em três épocas</h2><p>Sempre que comando e conteúdo andam juntos, alguém disfarça um do outro.</p><div class="seg" id="epocas" role="group" aria-label="Época"></div><div id="epoca"></div><p class="small">Sobre a IA: <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection" target="_blank" rel="noopener noreferrer">NCSC, centro de cibersegurança do Reino Unido</a>, dezembro de 2025. O texto avalia que esse ataque talvez nunca seja eliminado por completo.</p></div></section></div>
+
+<div class="view" id="v-raiox" hidden><section class="topov"><div class="in"><p class="onde-estou"></p><h1>Raio-x de foto</h1><p>Uma foto pode guardar data, aparelho e o lugar exato onde foi tirada. Confira a sua antes de enviar.</p></div></section><section class="band"><div class="in"><div id="rxalvo"><label class="btn main" for="foto">Escolher uma foto</label><input type="file" id="foto" accept="image/*"><p>A foto é lida no seu aparelho e não é enviada a lugar nenhum. Este site nem tem para onde mandar.</p><p class="small">Quer só testar? <a href="imagens/cartao-postal.jpg" download>Baixe o cartão-postal de exemplo</a> e abra aqui.</p></div><div id="rxres" aria-live="polite"></div></div></section>
+<section class="band fundo"><div class="in"><h2>Evite na origem</h2><div class="dois"><p><b>No celular.</b> Nas configurações da câmera, desligue a localização, também chamada de marcação geográfica.</p><p><b>Ao enviar.</b> O envio como documento costuma manter os dados. Para anúncio de venda, use uma cópia limpa.</p></div></div></section></div>
+
+<div class="view" id="v-bandeiras" hidden><section class="topov"><div class="in"><p class="onde-estou"></p><h1>Caça às bandeiras</h1><p>Capture the flag é o jogo em que a comunidade hacker treina: há um segredo escondido, e você precisa entender a máquina para achar. Aqui são seis, só neste site. Em site dos outros, sem autorização, é crime.</p></div></section>
+<section class="band"><div class="in caca"><div class="cr"><canvas id="cracha" role="img" aria-label="Seu crachá"></canvas><button type="button" id="bbaixa">Baixar o meu crachá</button></div><div><form id="bform"><label for="bval">Achou uma? Digite aqui</label><div class="row"><input id="bval" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="caderno{...}"><button class="main">Registrar</button></div><p id="bres" role="status"></p></form><p id="bconta"></p><ol id="blista"></ol></div></div></section></div>
+
+<div class="view" id="v-cultura" hidden><section class="topov"><div class="in"><p class="onde-estou"></p><h1>De onde vem o hacker</h1><p>Antes de virar manchete de crime, a palavra era um elogio: alguém curioso, que desmonta para entender e mostra o que descobriu.</p></div></section><section class="band"><div class="in"><ol id="historia"></ol></div></section>
+<section class="band papel"><div class="in dois"><div><h2>Hacker e criminoso</h2><p>Os dois podem conhecer a mesma falha. O que muda é a autorização e o que se faz com ela. Quem defende usa a curiosidade para avisar e consertar.</p></div><div><h2>O que este site aproveitou</h2><p>As ideias vêm dessa cultura: placas de conferência, revistas que escondem enigmas, jogos de captura e explicações que se mexem. O código, os desenhos e os textos foram feitos para este caderno.</p><p>A letra dos títulos é uma versão adaptada da <a href="https://github.com/dse/routed-gothic" target="_blank" rel="noopener noreferrer">Routed Gothic</a>, de Darren Embry, que recria a letra gravada em painéis de máquinas. Licença aberta OFL.</p></div></div></section></div>
+
 <div class="view" id="v-sobre" hidden><section class="topov"><div class="in"><h1>Sobre</h1><p>Um caderno em português para aprender segurança a partir de situações reais: registros, dúvida, método e relatório.</p></div></section><section class="band"><div class="in">
-<div class="sobre"><span class="logo"><img src="imagens/logo.webp" width="600" height="600" alt="Logo WJ: iniciais em metal diante de um quasar" loading="lazy"><img class="jatos" src="imagens/logo-jatos.webp" width="420" height="420" alt="" loading="lazy"><i></i></span><div><h2>Uso responsável</h2><p>Teste apenas sistemas seus ou com autorização por escrito, com escopo e datas definidos. Invadir dispositivo alheio é crime no Brasil, conforme o artigo 154-A do Código Penal.</p><h2>Como o conteúdo é feito</h2><p>Os textos são escritos com apoio de inteligência artificial e podem conter erros. Confirme na documentação oficial antes de aplicar em um ambiente real.</p><h2>Privacidade</h2><p>Não há cadastro, cookie nem contador de visitas neste site. O progresso fica só no seu navegador. A hospedagem é do GitHub Pages, que registra o endereço IP de quem acessa por motivo de segurança.</p><p>A região do globo vem do fuso horário do navegador, sem consulta externa. Só se você clicar em “Localizar pelo meu IP” o navegador consulta o <a href="https://www.geojs.io/privacy/" rel="noopener noreferrer">GeoJS</a>, que recebe o seu IP. A resposta aparece na tela e não é guardada por este site.</p><h2>Limites</h2><p>O material é educativo e não substitui equipe de resposta, orientação jurídica ou certificação profissional.</p>
+<div class="sobre"><span class="vaga-marca"></span><div><h2>Uso responsável</h2><p>Teste apenas sistemas seus ou com autorização por escrito, com escopo e datas definidos. Invadir dispositivo alheio é crime no Brasil, conforme o artigo 154-A do Código Penal.</p><h2>Como o conteúdo é feito</h2><p>Os textos são escritos com apoio de inteligência artificial e podem conter erros. Confirme na documentação oficial antes de aplicar em um ambiente real.</p><h2>Privacidade</h2><p>Não há cadastro, cookie nem contador de visitas neste site. O progresso fica só no seu navegador. A hospedagem é do GitHub Pages, que registra o endereço IP de quem acessa por motivo de segurança.</p><p>A região do globo vem do fuso horário do navegador, sem consulta externa. Só se você clicar em “Localizar pelo meu IP” o navegador consulta o <a href="https://www.geojs.io/privacy/" rel="noopener noreferrer">GeoJS</a>, que recebe o seu IP. A resposta aparece na tela e não é guardada por este site.</p><p>No Raio-x de foto, a imagem é lida no seu aparelho e não é enviada. As bandeiras e o crachá ficam só no seu navegador.</p><h2>Limites</h2><p>O material é educativo e não substitui equipe de resposta, orientação jurídica ou certificação profissional.</p>
 <div id="apoio" hidden><h2>Apoie o projeto</h2><p>Se o conteúdo ajudou você, contribua com qualquer valor para manter o desenvolvimento.</p><p id="apoioinfo"></p><button type="button" class="main" id="cpix">Copiar chave Pix</button> <span id="cpixok" role="status"></span></div></div></div></div></section></div>
 
 <nav id="proximo" aria-label="Próximo passo"></nav>
-<footer><span class="logo"><img src="imagens/logo.webp" width="600" height="600" alt="" loading="lazy"><img class="jatos" src="imagens/logo-jatos.webp" width="420" height="420" alt="" loading="lazy"><i></i></span><b>Caderno de Cibersegurança</b><p>Conteúdo educativo. Teste apenas sistemas seus ou com autorização por escrito.</p><a href="#sobre">Sobre e privacidade</a></footer>
+<footer><span class="vaga-marca"></span><b>Caderno de Cibersegurança</b><p>Conteúdo educativo. Teste apenas sistemas seus ou com autorização por escrito.</p><a href="#sobre">Sobre e privacidade</a><p class="serigrafia" translate="no" lang="x-cifra">fdghuqr{fliud-vhp-fkdyh-qdr-surwhjh}</p></footer>
 </main>
 <noscript><p class="semjs">Este site precisa de JavaScript para mostrar as aulas. Se você caiu em um golpe, ligue agora para o número no verso do seu cartão.</p></noscript>
-<script src="config.js?v=b68392ad"></script><script src="caminhos.js?v=b68392ad"></script><script src="captura.js?v=b68392ad"></script><script src="comece.js?v=b68392ad"></script><script src="ia.js?v=b68392ad"></script><script src="fundamentos.js?v=b68392ad"></script><script src="casos.js?v=b68392ad"></script><script src="manual.js?v=b68392ad"></script><script src="consulta.js?v=b68392ad"></script><script src="mundo.js?v=b68392ad"></script><script src="globo.js?v=b68392ad"></script><script src="app.js?v=b68392ad"></script>
+<script src="config.js?v=bff277f4"></script><script src="caminhos.js?v=bff277f4"></script><script src="captura.js?v=bff277f4"></script><script src="comece.js?v=bff277f4"></script><script src="ia.js?v=bff277f4"></script><script src="fundamentos.js?v=bff277f4"></script><script src="casos.js?v=bff277f4"></script><script src="manual.js?v=bff277f4"></script><script src="consulta.js?v=bff277f4"></script><script src="mundo.js?v=bff277f4"></script><script src="globo.js?v=bff277f4"></script><script src="placa.js?v=bff277f4"></script><script src="oficina.js?v=bff277f4"></script><script src="app.js?v=bff277f4"></script>
 </body>
 </html>

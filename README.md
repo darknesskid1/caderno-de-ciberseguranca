@@ -7,7 +7,10 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | Estrutura das páginas e política de segurança (CSP) |
-| `style.css` | Visual, tirado da logo: brasa para ação e urgência, azul para links e avanço, metal nos títulos |
+| `style.css` | Visual tirado das placas de circuito das conferências hacker: preto fosco, contato dourado, serigrafia cor de osso, brasa para ação e azul para sinal |
+| `placa.js` | Trilhas de circuito desenhadas por código e conector do início |
+| `oficina.js` | Oficina: desmonte de golpe, apito de 2600 Hz, raio-x de foto, caça às bandeiras e história |
+| `sala-dos-fundos/`, `robots.txt` | Parte da caça às bandeiras |
 | `caminhos.js` | Organização do site (menu, passos, próximo passo), canais oficiais, delegacias por estado e treino de links |
 | `globo.js` | Globo do início e da página Seu rastro |
 | `mundo.js` | Terra firme (Natural Earth) e fusos horários (IANA), em domínio público |
@@ -19,15 +22,17 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `casos.js` | Simulações |
 | `manual.js` | Técnicas |
 | `consulta.js` | Tabelas |
-| `imagens/` | Logo, ícones e capa para redes sociais |
-| `config.js` | Chave Pix e link de apoio. Vazio = seção oculta |
-| `fontes/` | Michroma, Archivo, Atkinson Hyperlegible Next e Martian Mono, com as licenças |
+| `imagens/` | Ícones, cartão-postal da caça às bandeiras e capa para redes sociais |
+| `config.js` | Chave Pix, link de apoio e imagem da marca. Vazio = item oculto |
+| `fontes/` | Letra de Painel (adaptada da Routed Gothic), Archivo, Atkinson Hyperlegible Next e Martian Mono, com as licenças |
 
 **Antes de cada envio, rode `./versao.sh`.** Ele marca o CSS e os scripts com a versão do conteúdo. Sem isso, quem já visitou o site pode ver por até 10 minutos a página nova com o visual antigo em cache.
 
 A CSP bloqueia `style=""` e scripts dentro do HTML. Use classes no `style.css`.
 
-São três caminhos: Socorro, Proteger-se e Estudar. Para acrescentar ou reordenar um passo, edite `CAMINHOS`, em `caminhos.js`. Links antigos (`#comece-...`) são convertidos em `antigo()`, no `app.js`.
+Para trocar a marca, coloque o arquivo em `imagens/` e escreva o caminho em `marca`, no `config.js`. Os ícones da aba e do aplicativo são `icone-aba.png`, `icone-192.png` e `icone-512.png`.
+
+São três caminhos: Socorro, Proteger-se e Estudar, mais a Oficina. Para acrescentar ou reordenar um passo, edite `CAMINHOS`, em `caminhos.js`. Links antigos (`#comece-...`) são convertidos em `antigo()`, no `app.js`.
 
 Cada golpe tem link próprio, no formato `#golpes-<id>`, e segue a mesma ordem: cena, explicação, sinais, o que fazer e frase final.
 

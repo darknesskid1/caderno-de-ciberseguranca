@@ -1,0 +1,4 @@
+# Este arquivo pede aos buscadores que não visitem um caminho.
+# É um pedido, não uma tranca. Quem lê isto acaba de descobrir o caminho.
+User-agent: *
+Disallow: /caderno-de-ciberseguranca/sala-dos-fundos/
