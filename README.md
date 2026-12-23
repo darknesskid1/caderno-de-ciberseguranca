@@ -29,6 +29,7 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `laboratorio/` | Material das aulas para baixar: capturas de rede, registros de servidor, respostas do teste de injeção de prompt e o programa `portao.py`. Tudo com dados fictícios |
 | `casos.js` | Simulações |
 | `manual.js` | Técnicas |
+| `avancado.js` | Índice do Laboratório avançado (`#avancado`). O texto de cada aula fica em `avancado-aulas/<id>.js`. Com `pronta:0`, a aula aparece só como “em preparação” |
 | `consulta.js` | Tabelas |
 | `imagens/` | Ícones, cartão-postal da caça às bandeiras e capa para redes sociais |
 | `config.js` | Chave Pix, nome de quem recebe e logo. Vazio = item oculto |
@@ -42,7 +43,7 @@ A CSP bloqueia `style=""` e scripts dentro do HTML. Use classes no `style.css`.
 
 Para trocar a logo, coloque o arquivo em `imagens/` e escreva o caminho em `marca`, no `config.js`.
 
-São três caminhos: Socorro, Proteger-se e Estudar, mais a Oficina. Para acrescentar ou reordenar um passo, edite `CAMINHOS`, em `caminhos.js`. Links antigos (`#comece-...`) são convertidos em `antigo()`, no `app.js`.
+São três caminhos: Socorro, Proteger-se e Estudar, mais o Laboratório avançado e a Oficina. Para acrescentar ou reordenar um passo, edite `CAMINHOS`, em `caminhos.js`. Links antigos (`#comece-...`) são convertidos em `antigo()`, no `app.js`.
 
 Cada golpe tem link próprio, no formato `#golpes-<id>`, e segue a mesma ordem: cena, explicação, sinais, o que fazer e frase final.
 
@@ -52,4 +53,4 @@ O progresso fica no `localStorage` do navegador.
 
 ## Uso responsável
 
-Teste apenas sistemas seus ou com autorização por escrito. Os textos têm apoio de inteligência artificial e podem conter erros.
+Teste apenas sistemas seus ou com autorização por escrito. Os textos podem conter erros: confirme na documentação oficial.

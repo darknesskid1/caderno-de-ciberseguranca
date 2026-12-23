@@ -27,6 +27,14 @@ const EMERGENCIAS = [
 'Troque a senha do e-mail e registre boletim de ocorrência.'],
 'O alerta do Celular Seguro ajuda, mas não substitui a ligação para o banco. Desconfie de mensagem dizendo que o aparelho foi localizado e pedindo a sua senha: costuma ser o próprio ladrão.',
 ['Celular Seguro, gov.br','https://www.gov.br/pt-br/servicos/comunicar-roubo-furto-de-aparelho-pelo-aplicativo-celular-seguro']],
+['documentos','Levaram minha carteira ou documentos','Carteira ou documentos levados: proteja o seu nome',[
+'Bloqueie os cartões no aplicativo do banco ou ligue para o telefone que aparece no site oficial dele.',
+'Registre boletim de ocorrência e cite cada documento e cartão levado. Ele ajuda a contestar o que fizerem em seu nome.',
+'Ative o <b>BC Protege+</b>, do Banco Central. Com ele ligado, os bancos não podem abrir conta em seu nome.',
+'Cadastre o alerta gratuito de documentos perdidos ou roubados na Serasa. Ele avisa as empresas que consultam o seu CPF.',
+'Nas semanas seguintes, veja no <b>Registrato</b> se apareceu conta ou dívida que você não reconhece. Peça a segunda via dos documentos.'],
+'O BC Protege+ vale para a abertura de contas e para incluir você na conta de outra pessoa. Quando precisar abrir uma conta sua, entre no serviço e desligue a proteção.',
+['Banco Central, BC Protege+','https://www.bcb.gov.br/meubc/bcprotege']],
 ['whatsapp','Tomaram meu WhatsApp','WhatsApp tomado: registre o número de novo',[
 'No seu celular, abra o WhatsApp e cadastre o seu número outra vez. Digite o código de seis números que chegar por SMS e não o repasse a ninguém. Às vezes o aplicativo confirma sozinho. Isso desconecta quem entrou.',
 'Se ele pedir um PIN que você não criou, foi o golpista que ativou. Nesse caso, a espera para entrar sem o PIN é de sete dias.',

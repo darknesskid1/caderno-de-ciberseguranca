@@ -10,7 +10,7 @@ const corta=t=>{t=puro(t);if(t.length<=158)return t;const f=t.slice(0,158).match
 const pasta=r=>r==='inicio'?'':r.replace('-','/')+'/';
 // páginas principais: [rota, título para busca, descrição, seção]
 const FIXAS=[
-['socorro','Caí em um golpe: o que fazer agora','Escolha o que aconteceu e siga os passos na ordem certa, com os canais oficiais do banco, das contas e da delegacia virtual de cada estado.','Emergência'],
+['socorro','Sofri um golpe ou um roubo: o que fazer agora','Escolha o que aconteceu e siga os passos na ordem certa, com os canais oficiais do banco, das contas e da delegacia virtual de cada estado.','Emergência'],
 ['proteger','Como se proteger de golpes na internet','Cinco passos sem termo técnico para proteger o seu dinheiro, as suas contas e a sua família.','Proteger-se'],
 ['golpes','Golpes mais comuns e como reconhecer','Golpes comuns no Brasil, um por um: a cena, os sinais que denunciam e o que fazer.','Proteger-se'],
 ['ia','Voz e vídeo falsos: golpes com inteligência artificial','Treine o que fazer quando a voz ou o vídeo parecem de alguém que você conhece. Casos reais, com data e fonte.','Proteger-se'],
@@ -24,7 +24,8 @@ const FIXAS=[
 ['consulta','Portas, eventos do Windows, comandos e leis','Tabelas para consultar durante uma investigação.','Estudar'],
 ['oficina','Oficina hacker: mexa para entender','Desmonte um golpe, ouça o apito de 2600 Hz, veja o que uma foto revela e procure bandeiras escondidas no site.','Oficina'],
 ['palavras','Palavras difíceis de segurança, explicadas','Phishing, spoofing, engenharia social e outros termos explicados em português simples.','Proteger-se'],
-['sobre','Sobre o caderno e privacidade','Como o conteúdo é feito, o que este site guarda e quais são os limites do material.','O site'],
+['avancado','Laboratório avançado: Kali Linux e máquinas virtuais','Para estudantes avançados de cibersegurança: laboratório próprio com Kali Linux, máquinas virtuais e ferramentas reais.','Avançado'],
+['sobre','Sobre o Caderno e quem faz','A intenção de democratizar o acesso a conteúdo de qualidade sobre cibersegurança, quem faz o site e o que ele guarda.','O site'],
 ['apoiadores','Apoiadores e regras de patrocínio','O que o apoio de empresas financia, a regra de independência do conteúdo e como conferir uma proposta de patrocínio.','O site'],
 ['doar','Doe para o Caderno de Cibersegurança','O Caderno é gratuito para todos, sem anúncio e sem mensalidade. Veja como doar por Pix e como conferir quem recebe.','O site']];
 
@@ -42,6 +43,7 @@ if(!fs.existsSync(path.join(R,'rotas.js')))gravar('rotas.js','const ROTAS={};\n'
 const p=await b.newPage({viewport:{width:1366,height:800},locale:'pt-BR',timezoneId:'America/Sao_Paulo',reducedMotion:'reduce'});const erros=[];p.on('pageerror',e=>erros.push(e.message));
 await p.goto(U+'index.html');await p.evaluate(()=>document.fonts.ready);
 const dados=await p.evaluate(()=>[
+...AVANCADO.partes.flatMap(p=>p.aulas.filter(a=>a.pronta!==0).map(a=>['avancado-'+a.id,a.nome,a.resumo||p.resumo||'','Avançado'])),
 ...EMERGENCIAS.map(e=>['socorro-'+e[0],e[1]+': o que fazer',e[2].replace(/\.?$/,'. ')+'Passos na ordem certa e canais oficiais.','Emergência']),
 ...TEMAS.map(t=>['golpes-'+t.id,t.nome+': como funciona o golpe',t.cena,'Golpe']),
 ...CENARIOS.map(c=>['ia-'+c.id,c.nome,c.intro,'Voz e vídeo falsos']),
@@ -55,10 +57,11 @@ if(tudo.some(x=>!/^[a-z0-9]+(-[a-z0-9-]+)?$/.test(x[0])||!x[1]))throw Error('rot
 const rotas=Object.fromEntries([['inicio',NOME],...tudo.map(x=>[x[0],puro(x[1])+' | '+NOME])]);
 gravar('rotas.js','// Gerado por ferramentas/gerar.js. Páginas com endereço próprio e os seus títulos.\nconst ROTAS='+JSON.stringify(rotas,null,0).replace('{','{__proto__:null,').replace(/","/g,'",\n"')+';\n');
 // versão dos arquivos, para o navegador nunca juntar página nova com visual ou código antigo em cache
-const v=h(['style.css',...fs.readdirSync(R).filter(f=>f.endsWith('.js')).sort()].map(ler).join('\n')).slice(0,8);
+const AULAS_AV=fs.existsSync(path.join(R,'avancado-aulas'))?fs.readdirSync(path.join(R,'avancado-aulas')).filter(f=>f.endsWith('.js')).sort().map(f=>'avancado-aulas/'+f):[];
+const v=h(['style.css',...fs.readdirSync(R).filter(f=>f.endsWith('.js')).sort(),...AULAS_AV].map(ler).join('\n')).slice(0,8);
 let ix=ler('index.html').replace(/(href="style\.css|src="[a-z]+\.js)(\?v=[0-9a-f]+)?"/g,`$1?v=${v}"`);
 
-await p.goto(U+'index.html');
+await p.goto(U+'index.html');for(const f of AULAS_AV)await p.addScriptTag({url:U+f});
 // texto de cada página, limpo, com os links já no endereço definitivo
 const texto=r=>p.evaluate(async([r])=>{location.hash=r;await new Promise(k=>setTimeout(k,60));for(let i=0;i<100&&document.querySelector('.view:not([hidden]) [data-md]:not([data-ok])');i++)await new Promise(k=>setTimeout(k,20));
 const v=document.querySelector('.view:not([hidden])').cloneNode(true);

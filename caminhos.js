@@ -27,6 +27,7 @@ const CANAIS={
 pix:[C_BC,C_CONS],
 senha:[C_GOOG,['Recuperar o Instagram','instagram.com','https://www.instagram.com/hacked/','Página da própria rede para conta invadida.'],C_REG],
 celular:[['Emitir o alerta do Celular Seguro','celularseguro.mj.gov.br','https://celularseguro.mj.gov.br/','Entre com a conta gov.br.'],['Bloquear ou apagar um Android','google.com','https://www.google.com/android/find/','Use a conta Google que estava no aparelho.'],['Bloquear ou apagar um iPhone','icloud.com','https://www.icloud.com/find/','Use a Conta Apple que estava no aparelho.']],
+documentos:[['Ativar o BC Protege+','bcb.gov.br','https://www.bcb.gov.br/meubc/bcprotege','Gratuito. Exige conta gov.br prata ou ouro com duas etapas.'],['Avisar a Serasa sobre os documentos','serasa.com.br','https://www.serasa.com.br/premium/documentos-perdidos-extraviados/','O alerta é gratuito. Não é preciso assinar o serviço pago.'],C_REG],
 whatsapp:[['Ajuda do WhatsApp para conta roubada','faq.whatsapp.com','https://faq.whatsapp.com/1131652977717250/?lang=pt_br','A recuperação é feita no próprio aplicativo.']],
 cartao:[C_BC,C_CONS],
 app:[C_GOOG,C_REG]
