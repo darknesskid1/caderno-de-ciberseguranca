@@ -23,14 +23,14 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `manual.js` | Técnicas |
 | `consulta.js` | Tabelas |
 | `imagens/` | Ícones, cartão-postal da caça às bandeiras e capa para redes sociais |
-| `config.js` | Chave Pix, link de apoio e símbolo. Vazio = item oculto |
+| `config.js` | Chave Pix, link de apoio e logo. Vazio = item oculto |
 | `fontes/` | Letra de Painel (adaptada da Routed Gothic), Archivo, Atkinson Hyperlegible Next e Martian Mono, com as licenças |
 
 **Antes de cada envio, rode `./versao.sh`.** Ele marca o CSS e os scripts com a versão do conteúdo. Sem isso, quem já visitou o site pode ver por até 10 minutos a página nova com o visual antigo em cache.
 
 A CSP bloqueia `style=""` e scripts dentro do HTML. Use classes no `style.css`.
 
-O símbolo é uma grade de 7 por 7, em `marca`, no `config.js`. Os ícones da aba e do aplicativo são `favicon.svg`, `favicon-32.png` e `icone-*.png`, em `imagens/`.
+Para trocar a logo, coloque o arquivo em `imagens/` e escreva o caminho em `marca`, no `config.js`.
 
 São três caminhos: Socorro, Proteger-se e Estudar, mais a Oficina. Para acrescentar ou reordenar um passo, edite `CAMINHOS`, em `caminhos.js`. Links antigos (`#comece-...`) são convertidos em `antigo()`, no `app.js`.
 

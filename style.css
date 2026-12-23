@@ -29,8 +29,8 @@ input[type=search],select{font:17px var(--ft);min-height:50px;padding:10px 16px;
 /* etiquetas da busca e da captura: cores padrão do Wireshark */
 .r-udp{background:#daeeff;color:var(--t)}.r-syn{background:#9f9f9f;color:var(--t)}.r-http{background:#e4ffc7;color:var(--t)}.r-rst{background:#a40000;color:#fffc9c}.r-tcp{background:#e6e5ff;color:var(--t)}.r-icmp{background:#fce0ff;color:var(--t)}.r-arp{background:#faf0d7;color:var(--t)}.r-bad{background:#12272d;color:#f78787}
 
-/* marca: a grade vem de CONFIG.marca, em config.js. Sem ela, fica só o nome. Não pôr moldura, brilho nem sombra. */
-.vaga-marca{flex:none;display:block}.vaga-marca:empty{display:none}.vaga-marca svg{display:block;height:var(--l);width:var(--l);overflow:visible}.vaga-marca rect{fill:#ecebe3}.vaga-marca circle{fill:#e3b76a}.vaga-marca :is(rect,circle){animation:acende .18s var(--at) both steps(2)}@keyframes acende{from{opacity:0}}
+/* marca: o arquivo vem de CONFIG.marca, em config.js. Sem ele, fica só o nome. */
+.vaga-marca{flex:none;display:block}.vaga-marca:empty{display:none}.vaga-marca img{display:block;height:var(--l);width:auto}
 
 /* menu */
 .lado{position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:14px 14px 20px 20px;background:#08090a;z-index:3}
