@@ -23,7 +23,7 @@ function pintar(svg,feixes,vivo){feixes.forEach((f,i)=>{const g=el('g',{class:'f
 
 /* cabeçalho de cada página: uma placa própria, sorteada pelo nome da página */
 function topo(sec,nome){let s=sec.querySelector('svg.trilhas');const b=sec.getBoundingClientRect(),w=Math.round(b.width),h=Math.round(b.height);if(!w)return;if(s&&s.dataset.k===nome+w+'x'+h)return;if(s)s.remove();
-s=el('svg',{class:'trilhas',viewBox:`0 0 ${w} ${h}`,'aria-hidden':'true'});s.dataset.k=nome+w+'x'+h;const ini=w>700?Math.min(w*.72,Math.max(w*.58,820)):w*.55;pintar(s,desenhar(w,h,{semente:nome,longo:120,tentativas:700,feixes:nome==='socorro'?3:12,cheio:(x)=>x<ini}),nome!=='socorro');sec.prepend(s)}
+s=el('svg',{class:'trilhas',viewBox:`0 0 ${w} ${h}`,'aria-hidden':'true'});s.dataset.k=nome+w+'x'+h;let ini=w>700?Math.min(w*.72,Math.max(w*.58,820)):w*.55;if(w>700)sec.querySelectorAll('h1,p,a').forEach(x=>{const g=document.createRange();g.selectNodeContents(x);ini=Math.max(ini,g.getBoundingClientRect().right-b.left+28)});pintar(s,desenhar(w,h,{semente:nome,longo:120,tentativas:700,feixes:nome==='socorro'?3:12,cheio:(x)=>x<ini}),nome!=='socorro');sec.prepend(s)}
 
 /* conector do início: seis contatos, cada um ligado ao globo por uma trilha */
 let dados=[],aberto=-1;

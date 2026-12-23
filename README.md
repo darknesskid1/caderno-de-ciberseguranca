@@ -7,7 +7,7 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | Estrutura das páginas e política de segurança (CSP) |
-| `style.css` | Visual tirado das placas de circuito das conferências hacker: preto fosco, contato dourado, serigrafia cor de osso, brasa para ação e azul para sinal |
+| `style.css` | Visual tirado das placas de circuito das conferências hacker: preto fosco, verde de fósforo nos destaques, ciano nos links, âmbar nos contatos e brasa só para urgência |
 | `placa.js` | Trilhas de circuito desenhadas por código e conector do início |
 | `oficina.js` | Oficina: desmonte de golpe, apito de 2600 Hz, raio-x de foto, caça às bandeiras e história |
 | `sala-dos-fundos/`, `robots.txt` | Parte da caça às bandeiras |

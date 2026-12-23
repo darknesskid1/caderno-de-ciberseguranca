@@ -25,10 +25,10 @@ cx.globalCompositeOperation='source-over';const u=quieto.matches?.4:(t%1900)/190
 function linhas(l,f,ver){cx.beginPath();for(const [a,b] of l){if(ver&&!ver(a))continue;const p=f(a);if(p[2]<.02)continue;const q=f(b);cx.moveTo(ax+p[0]*R,ay+p[1]*R);cx.lineTo(ax+q[0]*R,ay+q[1]*R)}cx.stroke()}
 function desenhar(t){if(!W)medir();if(!W)return;cx.clearRect(0,0,W,H);const f=olhar(),s=sol(),luz=a=>a[0]*s[0]+a[1]*s[1]+a[2]*s[2];
 cx.globalCompositeOperation='lighter';disco(false,t);cx.globalCompositeOperation='source-over';
-let g=cx.createRadialGradient(ax,ay,R*.96,ax,ay,R*1.14);g.addColorStop(0,'rgba(227,183,106,.16)');g.addColorStop(1,'rgba(227,183,106,0)');cx.fillStyle=g;cx.beginPath();cx.arc(ax,ay,R*1.14,0,7);cx.fill();
-const c=f(s);g=cx.createRadialGradient(ax+c[0]*R*.5,ay+c[1]*R*.5,R*.1,ax,ay,R);g.addColorStop(0,c[2]>-.2?'#1d2226':'#111417');g.addColorStop(1,'#090a0b');cx.fillStyle=g;cx.beginPath();cx.arc(ax,ay,R,0,7);cx.fill();
+let g=cx.createRadialGradient(ax,ay,R*.96,ax,ay,R*1.14);g.addColorStop(0,'rgba(61,252,134,.17)');g.addColorStop(1,'rgba(61,252,134,0)');cx.fillStyle=g;cx.beginPath();cx.arc(ax,ay,R*1.14,0,7);cx.fill();
+const c=f(s);g=cx.createRadialGradient(ax+c[0]*R*.5,ay+c[1]*R*.5,R*.1,ax,ay,R);g.addColorStop(0,c[2]>-.2?'#14231c':'#0e1512');g.addColorStop(1,'#090a0b');cx.fillStyle=g;cx.beginPath();cx.arc(ax,ay,R,0,7);cx.fill();
 cx.lineWidth=.6;cx.strokeStyle='rgba(236,235,227,.08)';linhas(malha,f);
-cx.lineCap='butt';cx.lineWidth=Math.max(1,R*.0165);cx.strokeStyle='#4c4f4b';linhas(tracos,f,a=>luz(a)<=-.08);cx.strokeStyle='#8f7446';linhas(tracos,f,a=>{const l=luz(a);return l>-.08&&l<.16});cx.strokeStyle='#e8bd72';linhas(tracos,f,a=>luz(a)>=.16);
+cx.lineCap='butt';cx.lineWidth=Math.max(1,R*.0165);cx.strokeStyle='#33473c';linhas(tracos,f,a=>luz(a)<=-.08);cx.strokeStyle='#1f8f50';linhas(tracos,f,a=>{const l=luz(a);return l>-.08&&l<.16});cx.strokeStyle='#3dfc86';linhas(tracos,f,a=>luz(a)>=.16);
 cx.globalCompositeOperation='lighter';disco(true,t);cx.globalCompositeOperation='source-over';if(alvo)feixe(f(v(alvo[0],alvo[1])),t)}
 const suave=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 function quadro(t){if(!rodando)return;requestAnimationFrame(quadro);if(t-(quadro.u||0)<30)return;quadro.u=t;
