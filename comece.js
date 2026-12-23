@@ -1,0 +1,170 @@
+// Aba "Comece aqui": conteúdo para quem nunca estudou o assunto.
+// Os exemplos usam nomes, bancos e endereços fictícios (.example).
+
+// Emergências: [id, botão, título, [passos em HTML], observação, [fonte, link]]
+const EMERGENCIAS = [
+['pix','Fiz um Pix para um golpista','Pix para golpista: tente bloquear o dinheiro',[
+'Abra o aplicativo do <b>seu</b> banco e conteste a transação. Se não achar a opção, ligue para o número no verso do cartão.',
+'Diga que foi golpe e peça o <b>MED</b>, Mecanismo Especial de Devolução. É por ele que o seu banco aciona o banco que recebeu.',
+'Guarde o comprovante, as conversas, o número de telefone e o perfil. Tire prints antes de bloquear.',
+'Registre boletim de ocorrência. Na maioria dos estados dá para fazer pela internet.',
+'Se o banco não resolver, reclame na ouvidoria dele, no Banco Central e no Procon.'],
+'O prazo é de até 80 dias depois do Pix, mas cada minuto conta: a devolução depende de ainda haver saldo nas contas por onde o dinheiro passou. O MED não cobre arrependimento de compra nem chave digitada errada.',
+['Agência Brasil, setembro de 2026','https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/nova-regra-do-pix-amplia-prazo-para-contestar-golpe']],
+['senha','Digitei minha senha em um site falso','Senha entregue: troque antes que usem',[
+'Entre no site verdadeiro, digitando o endereço, e troque a senha.',
+'Troque também em todo lugar onde você usa a mesma senha. Comece pelo e-mail, porque ele redefine as outras.',
+'Nas configurações da conta, encerre as sessões abertas em outros aparelhos.',
+'Ative a verificação em duas etapas. Se chegar um pedido de aprovação que você não fez, recuse.',
+'Se era a senha do banco, ligue para o banco agora.'],
+'Só trocar a senha pode não bastar: quem já entrou pode continuar conectado. Por isso o terceiro passo é importante.',
+['Cartilha do CERT.br, Golpes: o que fazer','https://cartilha.cert.br/fasciculos/golpes-o-que-fazer/fasciculo-golpes-o-que-fazer.pdf']],
+['celular','Roubaram meu celular','Celular roubado: feche as portas nesta ordem',[
+'De outro aparelho, entre no <b>Celular Seguro</b> e emita o alerta. Ele avisa a operadora e os bancos participantes. Se você cadastrou uma pessoa de confiança, ela pode fazer isso por você.',
+'Ligue para os seus bancos e peça o bloqueio do acesso pelo aparelho.',
+'Ligue para a operadora e bloqueie o chip.',
+'Bloqueie ou apague o aparelho a distância: <b>Encontrar Meu Dispositivo</b> no Android, <b>Buscar</b> no iPhone.',
+'Troque a senha do e-mail e registre boletim de ocorrência.'],
+'O alerta do Celular Seguro ajuda, mas não substitui a ligação para o banco. Desconfie de mensagem dizendo que o aparelho foi localizado e pedindo a sua senha: costuma ser o próprio ladrão.',
+['Celular Seguro, gov.br','https://www.gov.br/pt-br/servicos/comunicar-roubo-furto-de-aparelho-pelo-aplicativo-celular-seguro']],
+['whatsapp','Tomaram meu WhatsApp','WhatsApp tomado: registre o número de novo',[
+'No seu celular, abra o WhatsApp e cadastre o seu número outra vez. Digite o código que chegar por SMS. Isso desconecta quem entrou.',
+'Se ele pedir um PIN que você não criou, foi o golpista que ativou. Nesse caso, a espera para entrar sem o PIN é de sete dias.',
+'Avise família e contatos por ligação ou outra rede: ninguém deve mandar dinheiro em seu nome.',
+'Em <b>Dispositivos conectados</b>, remova o que não reconhecer.',
+'Crie o seu próprio PIN na confirmação em duas etapas.'],
+'Mesmo durante a espera de sete dias, confirmar o código por SMS já tira o invasor da conta.',
+['Central de Ajuda do WhatsApp','https://faq.whatsapp.com/1131652977717250/?lang=pt_br']],
+['cartao','Passei os dados do meu cartão','Cartão exposto: bloqueie e conteste',[
+'No aplicativo do banco, bloqueie o cartão. Se for virtual, exclua e gere outro.',
+'Procure compras que você não fez, inclusive nas faturas anteriores, e conteste cada uma.',
+'Peça um cartão novo, com outro número.',
+'Não responda a quem ligar oferecendo ajuda com o problema. Ligue você, para o número no verso do cartão.'],
+'Compra pequena e desconhecida merece atenção. Pode ser um teste para saber se o cartão funciona.',
+['Cartilha do CERT.br, Golpes: o que fazer','https://cartilha.cert.br/fasciculos/golpes-o-que-fazer/fasciculo-golpes-o-que-fazer.pdf']],
+['app','Instalei um app que me mandaram','App suspeito: corte a internet do aparelho',[
+'Ative o modo avião. Se o app dava acesso à sua tela, isso interrompe a conexão.',
+'De outro aparelho, ligue para o banco e troque a senha do e-mail.',
+'Copie fotos e contatos importantes e restaure o celular para as configurações de fábrica.',
+'Reinstale os aplicativos só pela loja oficial.',
+'Confira extratos e registre boletim de ocorrência se houve prejuízo.'],
+'Desinstalar pode não resolver. Alguns programas se escondem ou deixam outro no lugar.',
+['Cartilha do CERT.br, Golpes: o que fazer','https://cartilha.cert.br/fasciculos/golpes-o-que-fazer/fasciculo-golpes-o-que-fazer.pdf']]
+];
+
+// Mensagens para julgar. partes: texto simples ou [trecho, sinal que ele revela]
+const MENSAGENS = [
+{canal:'SMS',de:'28047',ctx:'Você não está esperando nenhuma encomenda.',golpe:true,
+partes:['ENTREGAS BR: ',['seu pacote foi retido','Assunto genérico: não diz o que é, de quem veio nem o seu nome.'],'. Pague a taxa de ',['R$ 3,87','Valor baixo de propósito. O alvo é o cartão que você vai digitar.'],' ',['até hoje às 18h','Prazo curto, para você não parar e pensar.'],' em ',['entregasbr-liberacao.example','Endereço parecido com o da empresa, mas não é o dela.']],
+fim:'Não abra o link. Se estiver esperando algo, digite o endereço da transportadora e consulte o código de rastreio.'},
+{canal:'WhatsApp',de:'Número desconhecido, com a foto da sua filha',ctx:'Sua filha mora em outra cidade.',golpe:true,
+partes:['Oi mãe, ',['troquei de número, salva esse','A foto é fácil de copiar da rede social. O número novo é o golpe.'],'. Tô no meio de uma coisa aqui, ',['não consigo atender','Evita a ligação, que acabaria com a farsa.'],'. Consegue ',['fazer um Pix pra mim?','O pedido de dinheiro chega na primeira conversa.'],' ',['Te devolvo amanhã','Promessa que diminui a sua dúvida.']],
+fim:'Ligue para o número antigo. Se ela atender, acabou o golpe.'},
+{canal:'SMS',de:'Clínica Vila Aurora',ctx:'Você marcou essa consulta na semana passada.',golpe:false,
+partes:['Olá, Marta. Sua consulta com a Dra. Helena é quinta, 14/05, às 10h. Responda 1 para confirmar ou 2 para remarcar.'],
+fim:'Ela combina com algo que você fez, não tem link, não pede dado nem dinheiro. Na dúvida, ligar para a clínica resolve.'},
+{canal:'Ligação',de:'Número igual ao do seu banco',ctx:'Seu celular mostra o nome do banco na tela.',golpe:true,
+partes:['“Aqui é da ',['central de segurança','O número que aparece na tela pode ser falsificado.'],'. Identificamos uma compra de R$ 2.900 no seu cartão. O senhor reconhece? Não? ',['Fique na linha','Se você desligar, vai pensar e ligar para o banco.'],', vou orientar a ',['transferir o saldo para uma conta segura','Banco nenhum pede isso. O dinheiro já está na sua conta.'],'. ',['Não comente com o gerente','Pedido de segredo isola a vítima.'],'.”'],
+fim:'Desligue. Ligue você para o número no verso do cartão, de outro aparelho se puder.'},
+{canal:'WhatsApp',de:'Um conhecido do bairro',ctx:'Acabou de chegar um SMS com seis números no seu celular.',golpe:true,
+partes:['Oi! Fui te adicionar no grupo da rua e ',['mandei um código pro seu celular por engano','Esse código é a chave do seu WhatsApp. Foi pedido por alguém tentando entrar.'],'. ',['Pode me passar os números?','Quem tem o código entra na sua conta.'],' ',['É rapidinho','Pressa, de novo.']],
+fim:'Não passe. O conhecido provavelmente já perdeu a conta dele. Avise-o por ligação.'},
+{canal:'SMS',de:'Loja onde você tem conta',ctx:'Você está entrando na sua conta agora e a tela pediu um código.',golpe:false,
+partes:['Seu código de acesso é 481 220. Ele vale por 5 minutos. Não compartilhe com ninguém.'],
+fim:'Foi você quem pediu, agora, no site que você mesmo abriu. Digite só ali. Se chegar sem você pedir, alguém tem a sua senha: troque-a.'},
+{canal:'WhatsApp',de:'Recrutadora Paula',ctx:'Você não se candidatou a nada.',golpe:true,
+partes:['Olá! Vi seu perfil e temos vaga: ',['R$ 300 a R$ 800 por dia','Ganho alto demais para o que é pedido.'],' para ',['curtir vídeos em casa','Tarefa simples, sem entrevista nem contrato.'],'. Para liberar as tarefas maiores, basta um ',['depósito inicial de R$ 50','Emprego paga você, não o contrário.'],'.'],
+fim:'No começo o golpe até paga pouco, para você confiar e depositar mais. Pagou para trabalhar, é golpe.'},
+{canal:'WhatsApp',de:'Desconhecido',ctx:'Caíram mesmo R$ 150 na sua conta.',golpe:true,
+partes:['Boa tarde, moço. ',['Fiz um Pix errado pra você','O dinheiro existe. Por isso a história convence.'],', era pro remédio da minha mãe. Pode devolver ',['nessa outra chave','O golpista recebe por aqui e ainda contesta o primeiro Pix. Você perde duas vezes.'],'? ',['Tô desesperado','Apela para a sua boa vontade.']],
+fim:'Devolva só pelo botão de devolução, dentro do próprio Pix recebido. Assim o valor volta para a conta de onde saiu.'}
+];
+
+// Temas curtos. cena abre a história; frase resume. Cada um tem endereço próprio: #comece-<id>
+const TEMAS = [
+{id:'numero-novo',nome:'“Mãe, troquei de número”',cena:'A foto é do seu filho. O jeito de escrever também parece. Só o número é outro, e ele precisa de um Pix.',
+porque:'O golpista copia a foto e o nome das redes sociais. Quem ama age rápido, e ele conta com isso.',
+sinais:['Número que você não tem salvo.','Pedido de dinheiro logo na primeira conversa.','Desculpa para não atender ligação.','Conta de destino no nome de outra pessoa.'],
+fazer:['Ligue para o número antigo.','Combine hoje uma palavra secreta da família.','Deixe a foto do perfil visível só para contatos.'],
+frase:'Número novo pediu dinheiro? Eu ligo no antigo.'},
+{id:'falsa-central',nome:'A central do banco que não é do banco',cena:'O nome do banco aparece na tela. A pessoa sabe o seu nome completo, o seu CPF e fala com calma.',
+porque:'Dados vazados dão credibilidade, e o número na tela pode ser falsificado. Saber os seus dados não prova que alguém é do banco.',
+sinais:['Pedido de senha, código ou token.','Orientação para fazer um Pix “de teste” ou mover o saldo para uma “conta segura”.','Pedido para instalar um aplicativo de suporte.','Insistência para você não desligar.'],
+fazer:['Desligue sem explicar.','Ligue para o número no verso do cartão, de outro aparelho se puder.','Se já instalou algo, veja a emergência “Instalei um app que me mandaram”.'],
+frase:'Banco não pede para eu mover meu dinheiro. Desligo e ligo eu.'},
+{id:'codigo-whatsapp',nome:'O código de seis números',cena:'Chega um SMS com seis números. Um minuto depois, alguém conhecido pede para você repassar.',
+porque:'O WhatsApp usa esse código para confirmar o dono do número. Quem recebe o código de você entra na sua conta e pede dinheiro aos seus contatos.',
+sinais:['Código que chega sem você ter pedido.','Alguém pedindo os números, com qualquer desculpa: grupo, sorteio, pesquisa, cadastro.'],
+fazer:['Não repasse código nenhum.','Crie um PIN em Configurações, Conta, Confirmação em duas etapas.','Cadastre um e-mail ali, para recuperar o PIN se esquecer.'],
+frase:'Código que chega no meu celular é só meu.'},
+{id:'loja-falsa',nome:'A loja com preço bom demais',cena:'A geladeira custa metade do preço. O site é bonito, tem cadeado e o desconto acaba em doze minutos.',
+porque:'Copiar o visual de uma loja leva pouco tempo. O cadeado só diz que a conexão é cifrada, não que o dono é honesto.',
+sinais:['Desconto forte só para pagamento por Pix.','Endereço parecido com o de uma loja conhecida.','CNPJ ausente ou de outra empresa.','Anúncio patrocinado levando direto ao pagamento.'],
+fazer:['Digite o endereço da loja em vez de clicar no anúncio.','Procure o nome da loja junto com a palavra “reclamação”.','Prefira cartão virtual, que permite contestar.','Confira o nome de quem recebe antes de confirmar o Pix.'],
+frase:'Cadeado protege o caminho, não garante a loja.'},
+{id:'boleto-falso',nome:'O boleto certo com o dono errado',cena:'O valor bate. O vencimento bate. O logotipo está lá. O dinheiro vai para outra pessoa.',
+porque:'O golpista envia uma cobrança parecida ou altera a verdadeira. Quase tudo confere, menos quem recebe.',
+sinais:['Beneficiário que você não reconhece.','E-mail avisando de “troca de banco”.','Boleto que chegou sem você pedir a segunda via.'],
+fazer:['Leia o nome do beneficiário na tela do banco antes de confirmar.','Baixe a segunda via no site ou aplicativo da empresa.','Mudou o banco? Confirme pelo telefone que você já tinha.'],
+frase:'Antes de pagar, leio o nome de quem recebe.'},
+{id:'pix-engano',nome:'O Pix que caiu por engano',cena:'Entraram R$ 150 na sua conta. Em seguida, uma mensagem educada pede a devolução em outra chave.',
+porque:'Você devolve para a outra chave e o golpista contesta o Pix original, dizendo que foi vítima. O valor pode sair da sua conta duas vezes.',
+sinais:['A chave para devolver é diferente da conta que enviou.','Pressa e uma história triste.','Mensagem que chega quase junto com o dinheiro.'],
+fazer:['Confira no extrato se o dinheiro entrou mesmo.','Use o botão de devolver dentro do Pix recebido.','Se insistirem em outra chave, fale com o seu banco.'],
+frase:'Devolvo pelo botão do próprio Pix, nunca em outra chave.'},
+{id:'taxa-entrega',nome:'A encomenda parada por R$ 3,87',cena:'Um SMS diz que o seu pacote ficou retido. A taxa é tão pequena que nem parece golpe.',
+porque:'O valor é isca. Na página falsa, você digita o número do cartão, a validade e o código. É isso que ele quer.',
+sinais:['Mensagem sem seu nome nem código de rastreio.','Link que não é o da transportadora.','Prazo de poucas horas.'],
+fazer:['Consulte o rastreio digitando o endereço da transportadora.','Se já digitou o cartão, bloqueie agora no aplicativo do banco.','Apague a mensagem depois de denunciar como spam.'],
+frase:'Taxa pequena também é isca.'},
+{id:'emprego',nome:'Dinheiro fácil curtindo vídeos',cena:'A vaga paga por dia, não exige experiência e a primeira tarefa rende R$ 20 de verdade.',
+porque:'O pequeno pagamento inicial compra a sua confiança. Depois aparecem tarefas “premium”, que exigem depósito, e o saque nunca é liberado.',
+sinais:['Contato que você não procurou.','Depósito, taxa ou curso obrigatório para começar.','Conversa só por mensagem, sem empresa identificável.'],
+fazer:['Procure a vaga no site oficial da empresa.','Não envie foto de documento nem selfie antes de confirmar.','Já depositou? Pare e conteste. Não pague para “liberar” o saque.'],
+frase:'Emprego me paga. Se eu pago, é golpe.'},
+{id:'voz-clonada',nome:'A voz era igual',cena:'É a voz da sua irmã, chorando, dizendo que bateu o carro. Ela nunca ligou.',
+porque:'Programas de inteligência artificial imitam voz e rosto a partir de gravações, como as que estão em redes sociais. Reconhecer a voz deixou de ser prova.',
+sinais:['Emergência com dinheiro envolvido.','Ligação curta, com ruído ou pausas estranhas.','A pessoa evita responder perguntas pessoais.'],
+fazer:['Desligue e ligue para o número que você já tem.','Pergunte algo que só a pessoa saberia.','Use a palavra secreta da família.'],
+frase:'Voz não é prova. Eu ligo de volta.'},
+{id:'senhas',nome:'Uma senha para tudo',cena:'Uma loja pequena onde você comprou uma vez foi invadida. No dia seguinte, abriram o seu e-mail.',
+porque:'Quando um site vaza, robôs testam a mesma dupla de e-mail e senha em centenas de outros. Se a senha é repetida, uma porta aberta abre todas.',
+sinais:['Aviso de acesso em aparelho que você não reconhece.','E-mail de troca de senha que você não pediu.'],
+fazer:['Use um gerenciador de senhas. Você decora uma, ele guarda as outras.','Comece trocando a senha do e-mail e a do banco.','Para a senha que precisa decorar, junte quatro ou cinco palavras sem relação entre si.'],
+frase:'Uma senha para cada lugar. O gerenciador lembra por mim.'},
+{id:'duas-etapas',nome:'A segunda tranca',cena:'Descobriram a sua senha. Mesmo assim, não entraram.',
+porque:'Com a verificação em duas etapas, a senha sozinha não basta. É preciso também algo que está com você, como o celular.',
+sinais:['Pedido de aprovação que você não iniciou: alguém tem a sua senha.','Vários pedidos seguidos: tentam vencer você pelo cansaço.'],
+fazer:['Ative primeiro no e-mail, depois no WhatsApp e nas redes sociais.','Prefira chave de acesso ou aplicativo de códigos. SMS é mais fraco, mas é melhor do que nada.','Guarde os códigos de recuperação em papel, em casa.'],
+frase:'Não fui eu que pedi? Eu nego e troco a senha.'},
+{id:'celular-roubado',nome:'Antes de perder o celular',cena:'O aparelho custa caro. O que está dentro dele custa mais: banco, e-mail, fotos, conversas.',
+porque:'Com a tela desbloqueada, quem pega o aparelho pode redefinir senhas pelo e-mail e pelo SMS. A preparação de hoje decide o tamanho do prejuízo.',
+sinais:['Tela que demora minutos para bloquear.','Senha anotada no bloco de notas ou em foto.','Mensagens aparecendo na tela bloqueada.'],
+fazer:['Cadastre o aparelho e uma pessoa de confiança no Celular Seguro.','Bloqueie a tela em 30 segundos ou menos.','Coloque PIN no chip e esconda o conteúdo das notificações.','Digite *#06# e anote o IMEI fora do celular.'],
+frase:'Preparo o celular hoje, não depois do roubo.'}
+];
+
+// Lista de tarefas: [id, tarefa, como fazer, minutos]
+const CASA = [
+['email','Trocar a senha do e-mail','Ele recupera todas as outras contas. Use uma senha que não exista em nenhum outro lugar.',5],
+['2fa','Ativar duas etapas no e-mail','Nas configurações de segurança da conta.',4],
+['zap','Criar o PIN do WhatsApp','Configurações, Conta, Confirmação em duas etapas.',2],
+['tela','Bloquear a tela em 30 segundos','E esconder o conteúdo das notificações na tela bloqueada.',2],
+['atual','Atualizar o celular e os aplicativos','Boa parte das atualizações fecha falhas já conhecidas.',5],
+['seguro','Cadastrar o Celular Seguro','Com a conta gov.br. Inclua uma pessoa de confiança.',5],
+['pix','Reduzir o limite do Pix','No aplicativo do banco. Vale principalmente para o limite noturno.',3],
+['bc','Ativar o BC Protege+','No Meu BC, do Banco Central. Impede que abram conta em seu nome. Exige gov.br prata ou ouro com duas etapas.',5],
+['palavra','Combinar a palavra secreta da família','Pessoalmente. Serve para confirmar quem está do outro lado.',2]
+];
+
+// Palavras: [termo, explicação, comparação]
+const PALAVRAS = [
+['Phishing','Mensagem falsa feita para você entregar algo: senha, código, dinheiro.','É a isca no anzol.'],
+['Link','Endereço que abre uma página. O texto pode dizer uma coisa e o endereço levar a outra.','É uma placa. Alguém pode ter trocado.'],
+['Verificação em duas etapas','Confirmação extra além da senha.','É a segunda tranca da porta.'],
+['Vazamento','Dados guardados por uma empresa que foram parar em mãos erradas.','É a agenda da recepção que sumiu.'],
+['Malware','Programa feito para prejudicar. Vírus é um dos tipos.','É a visita que entra para furtar.'],
+['Backup','Cópia dos seus arquivos em outro lugar.','É a chave reserva na casa da vizinha.'],
+['Gerenciador de senhas','Cofre digital que cria e guarda senhas diferentes.','É o chaveiro com uma chave só para abrir.'],
+['Engenharia social','Convencer alguém a abrir a porta, em vez de arrombar.','É o falso entregador no portão.']
+];

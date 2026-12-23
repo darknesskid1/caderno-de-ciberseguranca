@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Caderno de Cibersegurança</title>
+<meta name="description" content="Saiba o que fazer ao cair em um golpe, treine o olho com mensagens falsas e estude cibersegurança investigando incidentes. Em português, grátis e sem cadastro.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#12272d">
+<link rel="canonical" href="https://darknesskid1.github.io/caderno-de-ciberseguranca/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Caderno de Cibersegurança">
+<meta property="og:title" content="Caderno de Cibersegurança">
+<meta property="og:description" content="O que fazer ao cair em um golpe, mensagens falsas para treinar o olho e incidentes para investigar. Grátis e sem cadastro.">
+<meta property="og:url" content="https://darknesskid1.github.io/caderno-de-ciberseguranca/">
+<meta property="og:image" content="https://darknesskid1.github.io/caderno-de-ciberseguranca/imagens/capa.png">
+<meta property="og:image:alt" content="Captura de rede em que o pacote com a senha de uma funcionária aparece destacado">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="cab"><div class="in">
+<a class="marca" href="#inicio"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" fill="#a40000"/><path d="M20.7 10.6V7.7H8.7v12.6h12v-2.9" fill="none" stroke="#fffc9c" stroke-width="3.4"/></svg><span>Caderno de Cibersegurança</span></a>
+<nav aria-label="Principal" id="nav"><a href="#inicio" data-c="inicio">Início</a><a href="#comece" data-c="comece">Comece aqui</a><a href="#fundamentos" data-c="fundamentos">Fundamentos</a><a href="#tecnicas" data-c="tecnicas">Técnicas</a><a href="#simulacoes" data-c="simulacoes">Simulações</a><a href="#consulta" data-c="consulta">Consulta</a><a href="#sobre" data-c="sobre">Sobre</a></nav>
+<button type="button" id="abrebusca" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="2"/></svg><span>Buscar</span><kbd aria-hidden="true">/</kbd></button>
+</div></header>
+
+<dialog id="busca" aria-label="Buscar em todo o site"><form method="dialog"><input id="bq" type="search" placeholder="Pix, phishing, porta 445, 4625" aria-label="Buscar em todo o site" autocomplete="off"><button aria-label="Fechar busca">Fechar</button></form><p id="bn" role="status"></p><div id="br"></div></dialog>
+
+<main id="conteudo" tabindex="-1">
+
+<div class="view" id="v-inicio">
+<section class="hero"><div class="in topo"><h1>Aprenda cibersegurança investigando</h1>
+<div><p>Esta é a rede de uma clínica no minuto em que uma funcionária entrega a senha do e-mail. Clique nos pacotes e descubra em qual deles a senha saiu.</p>
+<div class="row"><a class="btn main" href="#comece">Nunca estudei o assunto</a><a class="btn inv" id="cta" href="#fundamentos">Quero estudar a sério</a></div></div></div>
+<div class="captura">
+<div class="crolo"><div class="cgrade" id="pacotes" role="group" aria-label="Pacotes capturados"></div></div>
+<div class="cdet"><div><h2>O que a rede registrou</h2><p id="prede"></p><pre id="phex" aria-label="Conteúdo do pacote em hexadecimal" tabindex="0"></pre></div><div class="tela"><h2>O que Camila viu na tela</h2><p id="ptela"></p><p id="pver" role="status"></p></div></div>
+<p class="leg">Captura fictícia, montada para estudo. As cores são as regras padrão do Wireshark.</p>
+</div></section>
+
+<section class="socorro"><div class="in"><h2>Caiu em um golpe agora?</h2><p>Escolha o que aconteceu. Os passos estão na ordem em que devem ser feitos.</p><div class="sosb" id="hsos"></div></div></section>
+
+<section class="band"><div class="in"><div class="cabeca"><h2>A trilha tem 24 aulas, uma por campo</h2><p>O desenho imita o cabeçalho de um pacote. Cada aula concluída preenche o seu campo.</p></div><div id="htrilha"></div></div></section>
+
+<section class="band lilas"><div class="in"><div class="cabeca"><h2>Incidentes para resolver</h2><p>Você recebe seis provas, separa o que importa e fecha o relatório. Nem toda prova serve.</p></div><div class="lista" id="hsim"></div></div></section>
+
+<section class="band"><div class="in dia"><div><h2>Pergunta de hoje</h2><p>Muda todo dia. Rever um pouco com frequência fixa mais do que ler tudo de uma vez.</p></div><div id="hoje"></div></div></section>
+
+<section class="band azul"><div class="in"><div class="cabeca"><h2>Consulta para o dia a dia</h2><p>Portas, eventos do Windows, comandos e leis em tabelas com filtro.</p></div><div class="row" id="hcon"></div></div></section>
+</div>
+
+<div class="view" id="v-comece" hidden>
+<section class="topov"><div class="in"><h1>Comece aqui</h1><p>Para quem nunca estudou segurança e quer proteger o dinheiro, as contas e a família. Sem termo técnico e sem instalar nada.</p>
+<nav class="saltos" aria-label="Nesta página"><a href="#comece-emergencia">Caí em um golpe</a><a href="#comece-mensagens">Golpe ou verdade?</a><a href="#comece-temas">Golpes explicados</a><a href="#comece-casa">Arrumar a casa</a><a href="#comece-palavras">Palavras</a></nav></div></section>
+<section class="socorro" id="c-emergencia"><div class="in"><h2>O que aconteceu com você?</h2><div class="sos"><div class="sosb" id="csos"></div><div id="sospasso" tabindex="-1" aria-live="polite"></div></div></div></section>
+<section class="band" id="c-mensagens"><div class="in"><div class="cabeca"><h2>Golpe ou verdade?</h2><p>Oito mensagens. Algumas são legítimas, porque desconfiar de tudo também atrapalha.</p></div><div class="treino" id="treino"></div></div></section>
+<section class="band verde" id="c-temas"><div class="in"><div class="cabeca"><h2>Golpes explicados em um minuto</h2><p>Cada um tem uma cena, os sinais e o que fazer. Envie para quem precisa.</p></div><div class="shell"><aside id="tmenu" aria-label="Temas"></aside><article id="tema" tabindex="-1"></article></div></div></section>
+<section class="band" id="c-casa"><div class="in"><div class="cabeca"><h2>Arrume a casa em meia hora</h2><p id="casap" role="status"></p></div><ul id="casa"></ul></div></section>
+<section class="band azul" id="c-palavras"><div class="in"><div class="cabeca"><h2>Palavras que aparecem por aí</h2><p>Entendeu estas oito? Você já pode começar a trilha.</p></div><dl id="palavras"></dl><p><a class="btn main" href="#fundamentos">Ir para os fundamentos</a></p></div></section>
+</div>
+
+<div class="view" id="v-fundamentos" hidden><section class="topov"><div class="in"><h1>Fundamentos</h1><p id="fprog"></p></div></section><section class="band"><div class="in"><div class="shell"><aside id="fmenu" aria-label="Módulos"></aside><article id="faula"></article></div></div></section></div>
+
+<div class="view" id="v-tecnicas" hidden><section class="topov"><div class="in"><h1>Técnicas</h1><p>O que o atacante faz, como perceber e como se defender. Use os comandos só em laboratório próprio ou com autorização por escrito.</p></div></section><section class="band"><div class="in">
+<div class="shell"><aside id="caps" aria-label="Capítulos"></aside><div><div class="filtro"><input id="q" type="search" placeholder="Buscar: phishing, ARP, senha" aria-label="Buscar técnica"><div class="seg" id="filtros"></div></div><p class="small" id="conta" role="status"></p><div id="fichas"></div><p class="small">Ataque passivo observa sem modificar; ativo altera, interrompe ou injeta. Códigos T são do MITRE ATT&amp;CK 20.1 e códigos CWE são tipos de fraqueza.</p></div></div></div></section></div>
+
+<div class="view" id="v-simulacoes" hidden><section class="topov"><div class="in"><h1>Simulações</h1><p>Incidentes fictícios baseados em situações comuns. Seu progresso fica guardado neste navegador.</p></div></section><section class="band"><div class="in"><div class="lista" id="lsim"></div></div></section></div>
+
+<div class="view" id="v-simulacao" hidden><section class="topov"><div class="in"><a href="#simulacoes">Todas as simulações</a><h1 id="cnome"></h1><p id="cinfo"></p></div></section><section class="band"><div class="in"><p id="cintro"></p><p class="small">Empresas, pessoas, domínios e endereços são fictícios. Marque as provas que considerar importantes: nem todas são.</p>
+<div class="desk"><div class="tabs" role="tablist" aria-label="Provas" id="tabs"></div><div id="prova" role="tabpanel" tabindex="0"></div></div>
+<h2>Relatório</h2><form id="form"><div id="quiz"></div><div class="row"><button class="main" id="fechar">Fechar relatório</button><button type="button" id="limpar">Recomeçar</button><span id="aviso" role="status"></span></div></form><div id="fim" hidden tabindex="-1"></div></div></section></div>
+
+<div class="view" id="v-consulta" hidden><section class="topov"><div class="in"><h1>Consulta</h1><p>Troque marcadores como <code>&lt;ALVO&gt;</code> pelos seus valores.</p></div></section><section class="band"><div class="in"><div class="shell"><aside id="abas" aria-label="Tabelas"></aside><div><div class="filtro"><h2 id="tnome"></h2><input id="qc" type="search" placeholder="Filtrar esta tabela" aria-label="Filtrar esta tabela"></div><table id="tabela"></table><p id="nadac" hidden>Nada encontrado nesta tabela.</p></div></div></div></section></div>
+
+<div class="view" id="v-sobre" hidden><section class="topov"><div class="in"><h1>Sobre</h1><p>Uma plataforma em português para aprender segurança a partir do trabalho real: registros, dúvida, método e relatório.</p></div></section><section class="band"><div class="in">
+<div class="sobre"><div><h2>Uso responsável</h2><p>Teste apenas sistemas seus ou com autorização por escrito, com escopo e datas definidos. Invadir dispositivo alheio é crime no Brasil, conforme o artigo 154-A do Código Penal.</p></div><div><h2>Como o conteúdo é feito</h2><p>Os textos são escritos com apoio de inteligência artificial e podem conter erros. Confirme na documentação oficial antes de aplicar em um ambiente real.</p></div><div><h2>Privacidade</h2><p>Não há cadastro, cookie nem contador de visitas neste site. O progresso fica só no seu navegador, e as fontes são servidas daqui mesmo. A hospedagem é do GitHub Pages, que registra o endereço IP de quem acessa por motivo de segurança.</p></div><div><h2>Limites</h2><p>O material é educativo e não substitui equipe de resposta, orientação jurídica ou certificação profissional.</p></div></div>
+<div class="cores"><h2>De onde vêm as cores</h2><p>São as regras padrão do Wireshark, o analisador de rede usado em análise de incidentes. Quem trabalha na área reconhece; quem está começando já aprende a ler.</p><div id="cores"></div></div>
+<div id="apoio" hidden><h2>Apoie o projeto</h2><p>Se o conteúdo ajudou você, contribua com qualquer valor para manter o desenvolvimento.</p><p id="apoioinfo"></p><button type="button" class="main" id="cpix">Copiar chave Pix</button> <span id="cpixok" role="status"></span></div></div></section></div>
+</main>
+<footer><div class="in"><b>Caderno de Cibersegurança</b><p>Conteúdo educativo. Teste apenas sistemas seus ou com autorização por escrito.</p><a href="#comece-emergencia">Caí em um golpe</a><a href="#sobre">Sobre e privacidade</a></div></footer>
+<noscript><p class="semjs">Este site precisa de JavaScript para mostrar as aulas. Se você caiu em um golpe, ligue agora para o número no verso do seu cartão.</p></noscript>
+<script src="config.js"></script><script src="captura.js"></script><script src="comece.js"></script><script src="fundamentos.js"></script><script src="casos.js"></script><script src="manual.js"></script><script src="consulta.js"></script><script src="app.js"></script>
+</body>
+</html>
