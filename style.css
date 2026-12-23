@@ -226,3 +226,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding:24px 
 .mod .nivel{color:var(--jato);font-size:15px;margin:0}.mod .pre{font-size:15.5px}.mod.novo{grid-column:1/-1;background:var(--azul);padding:clamp(20px,3vw,34px);border-radius:var(--curva)}.mod:first-child{grid-column:1/-1}.mod.novo ol,.mod:first-child ol{columns:2;column-gap:40px}.mod li{break-inside:avoid}
 .apoie{margin-top:34px}
 @media(max-width:860px){.ficha{grid-template-columns:minmax(0,1fr)}.mod.novo ol,.mod:first-child ol{columns:1}.resultado{flex-direction:column;align-items:flex-start;gap:10px}.hexa{grid-template-columns:30px repeat(16,minmax(17px,1fr));padding:12px 8px;font-size:11px}.hexa code{font-size:10.5px}.hexa i{font-size:10px}.passo{min-height:0}.texto table{font-size:15.5px}.texto td,.texto th{padding-right:10px}}
+
+/* textos longos de conteudo/ */
+.resumo{font-size:20px;line-height:1.5;max-width:44em}.rapido{background:var(--sup2);padding:22px 26px;border-radius:var(--curva)}
+.longo{max-width:760px;margin:34px 0}.longo h3{font-size:25px;margin:40px 0 12px}.longo h4{font-size:19px;margin:26px 0 8px}.longo p,.longo ul,.longo ol{font-size:18.5px;line-height:1.65}.longo li>ul,.longo li>ol{margin:8px 0 0}.longo blockquote{margin:0 0 12px;max-width:62ch}.longo .rola{overflow-x:auto;margin:6px 0 22px}.longo .rola table{margin:0}.longo td,.longo th{padding:10px 16px 10px 0;font-size:16.5px;line-height:1.45}

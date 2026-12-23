@@ -60,7 +60,7 @@ let ix=ler('index.html').replace(/(href="style\.css|src="[a-z]+\.js)(\?v=[0-9a-f
 
 await p.goto(U+'index.html');
 // texto de cada página, limpo, com os links já no endereço definitivo
-const texto=r=>p.evaluate(async([r])=>{location.hash=r;await new Promise(k=>setTimeout(k,60));
+const texto=r=>p.evaluate(async([r])=>{location.hash=r;await new Promise(k=>setTimeout(k,60));for(let i=0;i<100&&document.querySelector('.view:not([hidden]) [data-md]:not([data-ok])');i++)await new Promise(k=>setTimeout(k,20));
 const v=document.querySelector('.view:not([hidden])').cloneNode(true);
 v.querySelectorAll('[hidden],svg,canvas,button,input,select,textarea,label,img,script,audio,[role=status],.some'+(r==='bandeiras'?',details':'')).forEach(x=>x.remove());
 const links=e=>e.querySelectorAll('a').forEach(a=>{const h=a.getAttribute('href')||'';if(h[0]!=='#')return;let q=h.slice(1);while(q&&!ROTAS[q])q=q.includes('-')?q.slice(0,q.lastIndexOf('-')):'';a.setAttribute('href',q&&q!=='inicio'?q.replace('-','/')+'/':'./')});
