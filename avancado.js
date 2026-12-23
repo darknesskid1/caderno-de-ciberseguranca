@@ -18,10 +18,10 @@ partes:[
 {id:"reconservicos",nome:"nmap a fundo: versões e scripts",tempo:"",resumo:"Descobrir o serviço exato e usar os scripts do NSE."}
 ]},
 {id:"web",nome:"3. Aplicações web",resumo:"O lugar onde mais se encontra, e mais se defende.",aulas:[
-{id:"webmapa",nome:"Mapear um site: whatweb, nikto e diretórios",tempo:"",resumo:"Entender a aplicação antes de testar.",pronta:0},
-{id:"webdvwa",nome:"Injeção de SQL na mão, no DVWA",tempo:"",resumo:"Como funciona, passo a passo, e por que acontece.",pronta:0},
-{id:"websqlmap",nome:"sqlmap com autorização",tempo:"",resumo:"A ferramenta que automatiza, usada com responsabilidade.",pronta:0},
-{id:"webjuice",nome:"Juice Shop e o OWASP Top 10",tempo:"",resumo:"As dez falhas mais comuns, em um alvo moderno.",pronta:0}
+{id:"webmapa",nome:"Mapear um site: whatweb, nikto e diretórios",tempo:"",resumo:"Entender a aplicação antes de testar."},
+{id:"webdvwa",nome:"Injeção de SQL na mão, no DVWA",tempo:"",resumo:"Como funciona, passo a passo, e por que acontece."},
+{id:"websqlmap",nome:"sqlmap com autorização",tempo:"",resumo:"A ferramenta que automatiza, usada com responsabilidade."},
+{id:"webjuice",nome:"Juice Shop e o OWASP Top 10",tempo:"",resumo:"As dez falhas mais comuns, em um alvo moderno."}
 ]},
 {id:"senha",nome:"4. Senhas",resumo:"Como senhas são guardadas, quebradas e protegidas.",aulas:[
 {id:"senhahash",nome:"Hashes: identificar e quebrar com john e hashcat",tempo:"",resumo:"O que é um hash e por que uma senha fraca cai em segundos.",pronta:0},
