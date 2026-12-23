@@ -23,6 +23,8 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `config.js` | Chave Pix e link de apoio. Vazio = seção oculta |
 | `fontes/` | Michroma, Archivo, Atkinson Hyperlegible Next e Martian Mono, com as licenças |
 
+**Antes de cada envio, rode `./versao.sh`.** Ele marca o CSS e os scripts com a versão do conteúdo. Sem isso, quem já visitou o site pode ver por até 10 minutos a página nova com o visual antigo em cache.
+
 A CSP bloqueia `style=""` e scripts dentro do HTML. Use classes no `style.css`.
 
 São três caminhos: Socorro, Proteger-se e Estudar. Para acrescentar ou reordenar um passo, edite `CAMINHOS`, em `caminhos.js`. Links antigos (`#comece-...`) são convertidos em `antigo()`, no `app.js`.
