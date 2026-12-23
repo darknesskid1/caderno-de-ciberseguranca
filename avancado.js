@@ -42,9 +42,9 @@ partes:[
 {id:"exppos",nome:"Depois do acesso: pós-exploração com responsabilidade",tempo:"",resumo:"O que se faz, o que não se faz, e como a defesa vê."}
 ]},
 {id:"peric",nome:"8. Forense e engenharia reversa",resumo:"Ler o que um arquivo, uma memória ou um programa escondem.",aulas:[
-{id:"forarquivo",nome:"Esconderijos em arquivos: file, binwalk, exiftool",tempo:"",resumo:"O que há dentro de um arquivo além do que ele aparenta.",pronta:0},
-{id:"formemoria",nome:"Memória viva: Volatility",tempo:"",resumo:"O que uma cópia da memória revela sobre uma máquina.",pronta:0},
-{id:"revbin",nome:"Engenharia reversa básica: strings, ltrace, radare2",tempo:"",resumo:"Primeiro olhar dentro de um programa.",pronta:0}
+{id:"forarquivo",nome:"Perícia de arquivo: file, exiftool e binwalk",tempo:"",resumo:"O que há dentro de um arquivo além do que ele aparenta."},
+{id:"formemoria",nome:"Processos e memória: achar o intruso",tempo:"",resumo:"ps, ss e /proc na máquina viva; Volatility no despejo."},
+{id:"revbin",nome:"Engenharia reversa: strings e radare2",tempo:"",resumo:"Olhar dentro de um programa e por que segredo no cliente vaza."}
 ]},
 {id:"fim",nome:"9. Fechar o trabalho",resumo:"O que transforma um estudo em algo útil para quem defende.",aulas:[
 {id:"relatorio",nome:"O relatório: do achado ao conserto",tempo:"",resumo:"Escrever para que a falha seja corrigida, não só encontrada.",pronta:0}
