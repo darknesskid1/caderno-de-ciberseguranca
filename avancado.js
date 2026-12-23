@@ -12,10 +12,10 @@ partes:[
 {id:"labmetodo",nome:"Autorização, as fases e a lei",tempo:"25 min",resumo:"O que separa um teste de um crime, as fases de um trabalho e o art. 154-A do Código Penal."}
 ]},
 {id:"recon",nome:"2. Reconhecimento",resumo:"Descobrir o que existe antes de tocar em qualquer coisa.",aulas:[
-{id:"reconpassivo",nome:"Reconhecimento passivo e OSINT",tempo:"",resumo:"O que dá para saber sem enviar um pacote ao alvo.",pronta:0},
-{id:"recondns",nome:"DNS por dentro: dig, whois e dnsrecon",tempo:"",resumo:"Nomes, zonas e o que eles entregam.",pronta:0},
-{id:"reconnmap",nome:"nmap: achar máquinas e portas",tempo:"",resumo:"A varredura que abre todo trabalho, lida linha por linha.",pronta:0},
-{id:"reconservicos",nome:"nmap a fundo: versões e scripts",tempo:"",resumo:"Descobrir o serviço exato e usar os scripts do NSE.",pronta:0}
+{id:"reconpassivo",nome:"Reconhecimento passivo e OSINT",tempo:"",resumo:"O que dá para saber sem enviar um pacote ao alvo."},
+{id:"recondns",nome:"DNS por dentro: dig, whois e dnsrecon",tempo:"",resumo:"Nomes, zonas e o que eles entregam."},
+{id:"reconnmap",nome:"nmap: achar máquinas e portas",tempo:"",resumo:"A varredura que abre todo trabalho, lida linha por linha."},
+{id:"reconservicos",nome:"nmap a fundo: versões e scripts",tempo:"",resumo:"Descobrir o serviço exato e usar os scripts do NSE."}
 ]},
 {id:"web",nome:"3. Aplicações web",resumo:"O lugar onde mais se encontra, e mais se defende.",aulas:[
 {id:"webmapa",nome:"Mapear um site: whatweb, nikto e diretórios",tempo:"",resumo:"Entender a aplicação antes de testar.",pronta:0},
