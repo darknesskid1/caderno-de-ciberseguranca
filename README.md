@@ -2,7 +2,7 @@
 
 Site em português sobre cibersegurança, do golpe do dia a dia à resposta a incidentes: https://darknesskid1.github.io/caderno-de-ciberseguranca/
 
-Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros é ao GeoJS, e só quando a pessoa clica em “Localizar pelo meu IP”. Para testar, rode `python3 -m http.server` na pasta e abra `http://localhost:8000`.
+Estático, sem cadastro ou cookie. Depois de mudar um arquivo `.js`, `.css` ou o `index.html`, rode `./versao.sh`. Os textos em `conteudo/` não precisam disso. A única consulta a terceiros é ao GeoJS, e só quando a pessoa clica em “Localizar pelo meu IP”. Para testar, rode `python3 -m http.server` na pasta e abra `http://localhost:8000`.
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -16,6 +16,7 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `mundo.js` | Terra firme (Natural Earth) e fusos horários (IANA), em domínio público |
 | `app.js` | Navegação, busca, trilha, treino e simulações |
 | `captura.js` | Captura de rede do aquecimento, na página Estudar |
+| `conteudo/` | Textos longos (golpes, proteção, aulas, técnicas e glossário), um por arquivo. Guia de edição em [conteudo/README.md](conteudo/README.md) |
 | `comece.js` | Socorro e caminho Proteger-se: emergências, mensagens, temas, tarefas e palavras |
 | `ia.js` | Página Voz e vídeo falsos (`#ia`): caso interativo, três telas, folha de combinado, casos reais e estudos |
 | `fundamentos.js` | Início da trilha. Os módulos entram pelos arquivos seguintes |

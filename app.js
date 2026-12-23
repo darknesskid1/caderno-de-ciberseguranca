@@ -14,7 +14,7 @@ const pts=(c,x)=>c.perguntas.filter((q,i)=>x.a[i]===q.c).length;
 
 /* textos longos: ficam em conteudo/, em Markdown simples, para serem editados sem mexer em código.
    Aceita: ## e ### título, listas com - ou 1., > citação, | tabela |, ``` bloco de comando ```, **negrito**, *itálico*, `código` e [texto](endereço). */
-const linha=t=>esc(t).split(/(`[^`]+`)/).map(p=>p[0]==='`'&&p.length>2?`<code>${p.slice(1,-1)}</code>`:p.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,x,u)=>/^https:\/\//.test(u)?`<a href="${u.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${x}</a>`:/^(#|laboratorio\/)[\w./-]*$/.test(u)?`<a href="${u}">${x}</a>`:x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^\w*])\*([^*\s][^*]*)\*(?!\w)/g,'$1<em>$2</em>')).join('');
+const linha=t=>{const cod=[];return esc(t).replace(/`([^`]+)`/g,(m,x)=>`\u0001${cod.push(x)-1}\u0001`).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,x,u)=>/^https:\/\//.test(u)?`<a href="${u.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${x}</a>`:/^(#|laboratorio\/)[\w./-]*$/.test(u)?`<a href="${u}">${x}</a>`:x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^\w*])\*([^*\s][^*]*)\*(?!\w)/g,'$1<em>$2</em>').replace(/\u0001(\d+)\u0001/g,(m,n)=>`<code>${cod[n]}</code>`)};
 function marca(t){const L=t.replace(/\r/g,'').split('\n'),s=[];let i=0;const it=/^(\s*)(-|\d+\.)\s+(.*)$/;
 const lista=n=>{const o=/\d/.test(L[i].match(it)[2]),li=[],ini=parseInt(L[i].match(it)[2])||1;while(i<L.length){const m=L[i].match(it);if(!m){if(!L[i].trim()&&(L[i+1]||'').match(it)&&(L[i+1].match(it)[1].length>=n)&&/\d/.test(L[i+1].match(it)[2])===o){i++;continue}break}if(m[1].length<n||(m[1].length===n&&/\d/.test(m[2])!==o))break;if(m[1].length>n){li[li.length-1]+=lista(m[1].length);continue}li.push(linha(m[3]));i++}
 return `<${o?`ol${ini>1?` start="${ini}"`:''}`:'ul'}>${li.map(x=>`<li>${x}</li>`).join('')}</${o?'ol':'ul'}>`};
@@ -27,7 +27,9 @@ else if(it.test(l))s.push(lista(l.match(it)[1].length));
 else{const b=[];while(i<L.length&&L[i].trim()&&!/^(#{2,4}\s|```|\||>)/.test(L[i])&&!it.test(L[i]))b.push(L[i++]);if(!b.length)b.push(L[i++]);s.push(`<p>${linha(b.join(' '))}</p>`)}}
 return s.join('\n')}
 const lidosMd={},longo=id=>`<div class="texto longo" data-md="${id}">${lidosMd[id]||'<p class="small">Carregando o texto…</p>'}</div>`;
-function carrega(){document.querySelectorAll('[data-md]:not([data-ok])').forEach(async e=>{const id=e.dataset.md;try{if(!lidosMd[id]){const r=await fetch(new URL(`conteudo/${id}.md`,document.baseURI),{cache:'no-cache'});if(!r.ok)throw 0;lidosMd[id]=marca(await r.text())}e.innerHTML=lidosMd[id]}catch{e.innerHTML='<p>Não foi possível carregar este texto. Verifique a conexão e recarregue a página.</p>'}e.dataset.ok=1})}
+const arquivosMd={},pegaMd=f=>arquivosMd[f]||(arquivosMd[f]=fetch(new URL(`conteudo/${f}.md`,document.baseURI),{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(x=>{delete arquivosMd[f];throw x}));
+// "pasta/arquivo#Nome" mostra só o trecho que começa em "## Nome"
+function carrega(){document.querySelectorAll('.view:not([hidden]) [data-md]:not([data-ok])').forEach(async e=>{const id=e.dataset.md,[f,s]=id.split('#');try{if(!lidosMd[id]){let t=await pegaMd(f);if(s){t=('\n'+t.replace(/\r/g,'')).split(/\n## /).find(x=>x.startsWith(s+'\n'));if(!t)throw 0;t=t.slice(s.length+1)}lidosMd[id]=marca(t)}e.innerHTML=lidosMd[id]}catch{e.innerHTML='<p>Não foi possível carregar este texto. Verifique a conexão e recarregue a página.</p>'}e.dataset.ok=1})}
 
 /* trilha */
 const AULAS=TRILHA.flatMap(m=>m.aulas.map((x,i)=>({m,i,x,id:m.id+'-'+(i+1)})));
@@ -132,9 +134,11 @@ try{if(navigator.share)await navigator.share({title:tm.nome,text,url});else{awai
 /* tarefas e palavras */
 let casa=le('caderno-casa')||{};
 function tarefas(){const n=CASA.filter(c=>casa[c[0]]).length,min=CASA.filter(c=>!casa[c[0]]).reduce((a,c)=>a+c[3],0);$('casap').textContent=n===CASA.length?'Tudo feito. Repita a lista na casa de quem você cuida.':`${n} de ${CASA.length} tarefas feitas. Faltam cerca de ${min} minutos.`}
-$('tarefas').innerHTML=CASA.map(c=>`<li><label><input type="checkbox" id="k-${c[0]}" ${casa[c[0]]?'checked':''}><span><b>${c[1]}</b>${c[2]}</span><i>${c[3]} min</i></label></li>`).join('');
+$('tarefas').innerHTML=CASA.map(c=>`<li><label><input type="checkbox" id="k-${c[0]}" ${casa[c[0]]?'checked':''}><span><b>${c[1]}</b>${c[2]}</span><i>${c[3]} min</i></label><details class="comofaz"><summary>Passo a passo: ${c[1][0].toLowerCase()+c[1].slice(1)}</summary>${longo('proteger/'+c[0])}</details></li>`).join('');
 $('tarefas').onchange=e=>{const k=e.target.id.slice(2);if(e.target.checked)casa[k]=1;else delete casa[k];guarda('caderno-casa',casa);tarefas()};tarefas();
-$('termos').innerHTML=PALAVRAS.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]} <span>${p[2]}</span></dd></div>`).join('');
+$('termos').outerHTML='<h2>Termos por assunto</h2>'+longo('palavras');
+$('links').insertAdjacentHTML('beforebegin',longo('proteger/links')+'<h3>Agora pratique</h3>');$('julga').insertAdjacentHTML('beforebegin',longo('proteger/mensagens')+'<h3>Agora pratique</h3>');
+$('v-rastro').insertAdjacentHTML('beforeend',`<section class="band fundo"><div class="in"><h2>Como isso funciona, em detalhe</h2>${longo('proteger/rastro')}</div></section>`);
 
 /* ataques com IA: a ligação */
 let cen=CENARIOS[0],cena='inicio',anotas=[],retorno='',fimhora='',feitos=le('caderno-ia')||{},mom=0;
@@ -211,11 +215,12 @@ $('limpar').onclick=()=>{s=novo();save();tabs();quiz();$('aviso').textContent=''
 
 /* técnicas */
 let cap='';
+const TEXTOTEC=['0-reconhecimento','1-rede','2-engenharia','3-senhas','4-web','5-wifi','6-malware'];
 function fichas(){const q=plain($('q').value.trim()),r=FICHAS.filter(f=>(cap===''||f[0]===+cap)&&(tipo==='Todas'||f[2]===tipo)&&plain(f.slice(1).join(' ')+CAPS[f[0]]).includes(q));
 $('caps').innerHTML=[['','Todas',FICHAS.length],...CAPS.map((c,i)=>[''+i,c,FICHAS.filter(f=>f[0]===i).length])].map(c=>`<a href="#tecnicas${c[0]===''?'':'-'+c[0]}" ${c[0]===cap?'aria-current="true"':''}>${c[1]}<span>${c[2]}</span></a>`).join('');
 $('filtros').innerHTML=['Todas','Passivo','Ativo'].map(t=>`<button type="button" aria-pressed="${t===tipo}">${t}</button>`).join('');
 $('conta').textContent=r.length?`${r.length} ${r.length===1?'técnica':'técnicas'}`:'Nenhuma técnica encontrada. Tente outra palavra ou capítulo.';
-let a=-1;$('fichas').innerHTML=r.map((f,i)=>`${f[0]!==a?(a=f[0],`<h2>${CAPS[a]}</h2>`):''}<details ${i===0?'open':''}><summary><b>${f[1]}</b><span>${f[2]}</span><span>${f[3]}</span></summary><div class="fic"><p><b>O que é</b>${f[4]}</p><p><b>No dia a dia</b>${f[5]}</p>${f[6]?`<div class="cmd"><pre>${esc(f[6])}</pre><p class="small">${f[7]}</p></div>`:''}<p><b>Como detectar</b>${f[8]}</p><p><b>Como se defender</b>${f[9]}</p></div></details>`).join('')}
+let a=-1;$('fichas').innerHTML=r.map((f,i)=>`${f[0]!==a?(a=f[0],`<h2>${CAPS[a]}</h2>`):''}<details ${i===0?'open':''}><summary><b>${f[1]}</b><span>${f[2]}</span><span>${f[3]}</span></summary><div class="fic"><p><b>O que é</b>${f[4]}</p><p><b>No dia a dia</b>${f[5]}</p>${longo('tecnicas/'+TEXTOTEC[f[0]]+'#'+f[1])}${f[6]?`<div class="cmd"><pre>${esc(f[6])}</pre><p class="small">${f[7]}</p></div>`:''}<p><b>Como detectar</b>${f[8]}</p><p><b>Como se defender</b>${f[9]}</p></div></details>`).join('');carrega()}
 $('q').oninput=fichas;$('filtros').onclick=e=>{const b=e.target.closest('button');if(b){tipo=b.textContent;fichas()}};
 
 /* consulta */
@@ -299,7 +304,7 @@ if(v==='treino'){lerlink();treino();if($('t-'+r))alvo='t-'+r}
 if(v==='ia'){if(CENARIOS.some(c=>c.id===r)){cenario(r);alvo='i-caso'}else if($('i-'+r))alvo='i-'+r}
 if(v==='rastro')guarda('caderno-rastro',1);
 if(v==='inicio')$('vaga1').append($('globo'));if(v==='rastro')$('vaga2').append($('globo'));if(v==='inicio')$('vagad1').append($('desmonta'));if(v==='desmonte')$('vagad2').append($('desmonta'));
-document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);const secao=v==='simulacao'?'simulacoes':v,dono=(passo(secao)||[{}])[0].id||secao;document.body.dataset.v=secao;document.body.dataset.p=dono;caminhos(v);BANCADA.abrir(v);document.querySelectorAll(`#v-${v} .topov`).forEach(x=>PLACA.topo(x,secao));
+document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);carrega();const secao=v==='simulacao'?'simulacoes':v,dono=(passo(secao)||[{}])[0].id||secao;document.body.dataset.v=secao;document.body.dataset.p=dono;caminhos(v);BANCADA.abrir(v);document.querySelectorAll(`#v-${v} .topov`).forEach(x=>PLACA.topo(x,secao));
 const p=passo(v),nome=v==='inicio'?'':v==='golpes'&&!$('gtema').hidden?tm.nome:v==='fundamentos'&&!$('flicao').hidden?atual.x[0]:p?p[0].passos[p[1]][1]:{socorro:'Sofri um golpe ou um roubo',avancado:'Laboratório avançado',proteger:'Proteger-se',estudar:'Estudar',palavras:'Palavras',simulacao:C.nome,sobre:'Sobre',doar:'Doar',oficina:'Oficina'}[v];document.title=ROTAS[h]||(nome?nome+' | Caderno de Cibersegurança':'Caderno de Cibersegurança');document.querySelector('link[rel=canonical]').href='https://darknesskid1.github.io/caderno-de-ciberseguranca/'+(ROTAS[h]?endereco(h):endereco(ROTAS[v]?v:'inicio')).slice(RAIZ.pathname.length);
 document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.c===secao||a.dataset.c==='oficina'&&dono==='oficina')a.setAttribute('aria-current','page')});document.querySelectorAll('.abas a').forEach(a=>{if(a.dataset.c===dono)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.querySelectorAll('aside').forEach(x=>{const a=x.querySelector('[aria-current]');if(a&&x.scrollWidth>x.clientWidth)x.scrollLeft=a.offsetLeft-x.offsetLeft-16});
