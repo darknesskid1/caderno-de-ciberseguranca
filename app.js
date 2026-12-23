@@ -17,12 +17,13 @@ const AULAS=TRILHA.flatMap(m=>m.aulas.map((x,i)=>({m,i,x,id:m.id+'-'+(i+1)})));
 let feitas={},escolha={},atual=AULAS[0];
 const saveT=()=>guarda('caderno-trilha',feitas);
 const nf=m=>m.aulas.filter((_,i)=>feitas[m.id+'-'+(i+1)]).length;
+function menuAulas(){const m=atual.m;$('fmenu').innerHTML=m.aulas.map((y,i)=>`<a href="#fundamentos-${m.id}-${i+1}" ${i===atual.i?'aria-current="step"':''}>${i+1}. ${y[0]}${feitas[m.id+'-'+(i+1)]?'<span>Feita</span>':''}</a>`).join('');}
 function aula(id){atual=AULAS.find(a=>a.id===id||a.m.id===id)||AULAS.find(a=>!feitas[a.id])||AULAS[0];const {m,x}=atual,n=AULAS.indexOf(atual),tot=AULAS.filter(a=>feitas[a.id]).length,e=escolha[atual.id];
 $('fprog').textContent=`${tot} de ${AULAS.length} aulas concluídas neste navegador.`;
-$('fmenu').innerHTML=m.aulas.map((y,i)=>`<a href="#fundamentos-${m.id}-${i+1}" ${i===atual.i?'aria-current="step"':''}>${i+1}. ${y[0]}${feitas[m.id+'-'+(i+1)]?'<span>Feita</span>':''}</a>`).join('');
-const p=AULAS[n-1],s2=AULAS[n+1];
+if(x[6]){$('faula').innerHTML=fundo(atual,AULAS[n-1],AULAS[n+1])}menuAulas();
+if(x[6])return;const p=AULAS[n-1],s2=AULAS[n+1];
 $('faula').innerHTML=`<p class="small"><a href="#fundamentos">Todas as aulas</a>, módulo ${m.nome}</p><h2>${x[0]}</h2><div>${x[1]}</div><div class="check"><h3>${x[2]}</h3><div class="ops">${x[3].map((o,i)=>`<button type="button" data-o="${i}" class="${e===undefined?'':i===x[4]&&e===x[4]?'ok':i===e?'no':''}">${o}</button>`).join('')}</div><p role="status">${e===undefined?'':e===x[4]?'<b>Certo.</b> '+x[5]:'Ainda não. Releia a aula e tente outra opção.'}</p></div><div class="row pe">${p?`<a class="btn" href="#fundamentos-${p.id}">Aula anterior</a>`:'<span></span>'}${s2?`<a class="btn main" href="#fundamentos-${s2.id}">Próxima aula</a>`:'<a class="btn main" href="#simulacoes">Ir para as simulações</a>'}</div>`}
-$('faula').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const i=+b.dataset.o;escolha[atual.id]=i;if(i===atual.x[4]){feitas[atual.id]=1;saveT()}aula(atual.id);$('faula').querySelector(`[data-o="${i}"]`).focus({preventScroll:true})};
+$('faula').onclick=e=>{if(atual.x[6])return clicaFundo(e);const b=e.target.closest('[data-o]');if(!b)return;const i=+b.dataset.o;escolha[atual.id]=i;if(i===atual.x[4]){feitas[atual.id]=1;saveT()}aula(atual.id);$('faula').querySelector(`[data-o="${i}"]`).focus({preventScroll:true})};
 
 /* captura da página inicial */
 const bytes=t=>[...new TextEncoder().encode(t)];
@@ -34,8 +35,42 @@ $('pacotes').onclick=e=>{const b=e.target.closest('button');if(!b)return;pac=+b.
 $('pacotes').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pac=(pac+d+PACOTES.length)%PACOTES.length;captura(true);$('pacotes').children[pac].focus()}};
 captura();
 
+/* aulas aprofundadas: evidência com passos, exercícios com retorno e avaliação */
+let pratica=le('caderno-pratica')||{},tenta={},passoEx=0,idEx='',prova={},fechada=false;
+const evid=(ev,de,ate)=>{if(ev.hex){const h=ev.hex.match(/../g);return `<div class="evid hexa">${h.map((x,i)=>`${i%16?'':`<i>${String(i).padStart(3,'0')}</i>`}<code class="${i>=de&&i<=ate?'on':''}">${x}</code>`).join('')}</div>`}
+return `<pre class="evid" tabindex="0">${ev.cab?`<b>${esc(ev.cab)}</b>\n`:''}${ev.linhas.map((l,i)=>`<span class="${i>=de&&i<=ate?'on':''}">${esc(l)}</span>`).join('\n')}</pre>`};
+const limpa=s=>s.trim().toLowerCase().replace(/\s+/g,'');
+const exemplo=X=>{const p=X.passos[passoEx];return `${evid(X.ev,p[2],p[3])}<div class="passo"><p class="small" id="pn" tabindex="-1">Passo ${passoEx+1} de ${X.passos.length}</p><h3>${p[0]}</h3><p>${p[1]}</p><div class="row"><button type="button" data-p="-1" ${passoEx?'':'disabled'}>Voltar</button><button type="button" class="main" data-p="1" ${passoEx<X.passos.length-1?'':'disabled'}>Próximo passo</button></div></div>`};
+function exerc(q,i){const id=atual.id,ok=(pratica[id]||{})[i],t=(tenta[id]||{})[i];let volta='';
+if(q.ops){const k=t===undefined?(ok?q.ops.findIndex(o=>o[2]):-1):t;if(k>=0)volta=`<b>${q.ops[k][2]?'Certo.':'Não é isso.'}</b> ${q.ops[k][1]}`;
+return `<div class="exe" data-x="${i}"><h3><i>${i+1}</i>${q.q}</h3>${q.ev?evid(q.ev,-1,-1):''}<div class="ops">${q.ops.map((o,j)=>`<button type="button" data-k="${j}" class="${j!==k?'':o[2]?'ok':'no'}">${o[0]}</button>`).join('')}</div><p class="volta" role="status">${volta}</p></div>`}
+if(ok)volta=`<b>Certo.</b> ${q.w}`;else if(t!==undefined)volta=`<b>Não é isso.</b> ${Object.hasOwn(q.dicas,limpa(t))?q.dicas[limpa(t)]:q.padrao}`;
+return `<div class="exe" data-x="${i}"><h3><i>${i+1}</i>${q.q}</h3>${q.ev?evid(q.ev,-1,-1):''}<form class="row resp"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Resposta do exercício ${i+1}" placeholder="${q.ph}" value="${esc(ok?q.certo[0]:t||'')}"><button>Conferir</button></form><p class="volta" role="status">${volta}</p></div>`}
+const andamento=a=>{const n=Object.keys(pratica[a.id]||{}).length,t=a.x[6].pr.length;return n===t?'Aula concluída. Todos os exercícios resolvidos.':`${n} de ${t} exercícios resolvidos. A aula conta como feita quando todos estiverem certos.`};
+const certaAv=(q,i)=>q.ops?prova[i]===q.c:q.certo.includes(limpa(prova[i]||''));
+const provaHTML=D=>`<div class="chamado">${D.cena}<p><a class="btn" href="${D.pcap}" download>Baixar a captura (.pcap)</a> Abra no Wireshark, ou use a lista abaixo.</p></div>${evid(D.ev,-1,-1)}<form id="aval">${D.qs.map((q,i)=>{const ok=fechada&&certaAv(q,i);return `<fieldset class="exe" ${fechada?'disabled':''}><legend><i>${i+1}</i>${q.q}</legend>${q.ops?q.ops.map((o,j)=>`<label class="${fechada?j===q.c?'ok':prova[i]===j?'no':'':''}"><input type="radio" name="av${i}" value="${j}" ${prova[i]===j?'checked':''}><span>${o}</span></label>`).join(''):`<input type="text" name="av${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Resposta da pergunta ${i+1}" placeholder="${q.ph}" value="${esc(prova[i]||'')}">`}${fechada?`<p class="volta"><b>${ok?'Certo.':'Não foi isso.'+(q.ops?'':' A resposta é '+q.certo[0]+'.')}</b> ${q.w}${ok?'':` <a href="#fundamentos-redes-${q.aula}">Rever a aula ${q.aula}</a>.`}</p>`:''}</fieldset>`}).join('')}
+<div class="exe"><h3><i>${D.qs.length+1}</i>Escreva o parecer</h3><p>Em poucas linhas: um fato, uma interpretação, uma lacuna e o próximo passo. O texto não sai desta página nem fica guardado.</p><textarea id="parecer" rows="7" aria-label="Seu parecer" ${fechada?'readonly':''}>${esc(prova.txt||'')}</textarea>${fechada?`<h3>Compare com este modelo</h3>${D.modelo}<p class="small">Não há um único texto certo. Confira se a sua interpretação está separada do fato e se você disse o que não sabe.</p>`:''}</div>
+<div class="row">${fechada?'<button type="button" class="main" data-z="1">Refazer</button>':'<button class="main">Entregar a avaliação</button>'}<span id="avaviso" role="status"></span></div></form>`;
+function fundo(a,ant,seg){const D=a.x[6],id=a.id;if(idEx!==id){idEx=id;passoEx=0}
+const cab=`<p class="small"><a href="#fundamentos">Todos os módulos</a>, ${a.m.nome}, ${D.av?'avaliação':`aula ${a.i+1} de ${a.m.aulas.length-1}`}</p><h2>${a.x[0]}</h2><dl class="ficha"><div><dt>Ao terminar, você consegue</dt><dd>${D.obj}</dd></div><div><dt>Antes de começar</dt><dd>${D.antes}</dd></div><div><dt>Tempo de estudo</dt><dd>Cerca de ${D.tempo}</dd></div></dl>`;
+const pe=`<div class="row pe">${ant?`<a class="btn" href="#fundamentos-${ant.id}">Aula anterior</a>`:'<span></span>'}${seg?`<a class="btn" href="#fundamentos-${seg.id}">${seg.x[6]&&seg.x[6].av?'Ir para a avaliação':D.av?'Próximo módulo: '+seg.m.nome:'Próxima aula'}</a>`:''}</div>`;
+if(D.av){const n=fechada?D.qs.filter(certaAv).length:0;return `${cab}${fechada?`<div class="resultado" id="avres" tabindex="-1"><b>${n} de ${D.qs.length}</b><p>${n===D.qs.length?'Você leu a captura inteira sem erro. Compare agora o seu parecer com o modelo.':n>=6?'Módulo concluído. Reveja os pontos marcados abaixo.':'Ainda não. O módulo conta como concluído a partir de 6 acertos. Cada erro abaixo aponta a aula que ajuda.'}</p></div>`:''}${provaHTML(D)}<p class="small apoie">Este caderno é gratuito e continua assim com doações. <a href="#doar">Apoiar o projeto</a></p>${pe}`}
+return `${cab}<div class="texto">${a.x[1]}</div><section class="bloco"><h2>Exemplo resolvido</h2><h3>${D.ex.t}</h3><p>${D.ex.d}</p><div id="exemplo">${exemplo(D.ex)}</div><p class="small">Captura feita em laboratório próprio, com nomes fictícios. <a href="laboratorio/redes-aulas.pcap" download>Baixe o arquivo</a> e siga no Wireshark.</p></section>
+<section class="bloco"><h2>Agora você</h2><p class="small" id="andam">${andamento(a)}</p><div id="exes">${D.pr.map(exerc).join('')}</div></section><section class="bloco"><h2>Para ir à fonte</h2><ul>${D.fontes.map(f=>`<li>${fora(f[1],f[0])}</li>`).join('')}</ul></section>${pe}`}
+function resolve(i,v,ok){const id=atual.id,D=atual.x[6];(tenta[id]=tenta[id]||{})[i]=v;if(ok){(pratica[id]=pratica[id]||{})[i]=1;guarda('caderno-pratica',pratica);if(Object.keys(pratica[id]).length===D.pr.length&&!feitas[id]){feitas[id]=1;saveT();menuAulas()}}
+$('exes').children[i].outerHTML=exerc(D.pr[i],i);$('andam').textContent=andamento(atual)}
+function clicaFundo(e){const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.p){passoEx+=+d.p;const l=$('exemplo').querySelector('pre'),x=l?l.scrollLeft:0;$('exemplo').innerHTML=exemplo(atual.x[6].ex);const nv=$('exemplo').querySelector('pre');if(nv)nv.scrollLeft=x;$('pn').focus({preventScroll:true});return}
+if(d.k){const i=+b.closest('.exe').dataset.x,k=+d.k,D=atual.x[6];resolve(i,k,!!D.pr[i].ops[k][2]);$('exes').children[i].querySelector(`[data-k="${k}"]`).focus({preventScroll:true});return}
+if(d.z){prova={};fechada=false;aula(atual.id);$('faula').scrollIntoView()}}
+$('faula').onsubmit=e=>{e.preventDefault();const D=atual.x[6];if(!D)return;
+if(D.av){const falta=D.qs.map((q,i)=>i).filter(i=>prova[i]===undefined||prova[i]==='');if(falta.length){$('avaviso').textContent='Falta responder: '+falta.map(i=>i+1).join(', ')+'.';return}
+fechada=true;if(D.qs.filter(certaAv).length>=6){feitas[atual.id]=1;saveT()}aula(atual.id);$('avres').focus({preventScroll:true});$('avres').scrollIntoView({block:'center'});return}
+const x=e.target.closest('.exe'),i=+x.dataset.x,v=x.querySelector('input').value;if(!limpa(v))return;resolve(i,v,D.pr[i].certo.includes(limpa(v)));$('exes').children[i].querySelector('input').focus({preventScroll:true})};
+$('faula').oninput=e=>{const n=e.target.name||'';if(e.target.id==='parecer')prova.txt=e.target.value;else if(n.startsWith('av'))prova[+n.slice(2)]=e.target.type==='radio'?+e.target.value:e.target.value};
+
 /* pergunta de hoje: muda à meia-noite do lugar onde a pessoa está */
-const agora=new Date(),dia=Math.floor(Date.UTC(agora.getFullYear(),agora.getMonth(),agora.getDate())/864e5),HOJE=AULAS[dia*7%AULAS.length];let resp;
+const agora=new Date(),dia=Math.floor(Date.UTC(agora.getFullYear(),agora.getMonth(),agora.getDate())/864e5),DIARIAS=AULAS.filter(a=>a.x[2]),HOJE=DIARIAS[dia*7%DIARIAS.length];let resp;
 function hoje(){const x=HOJE.x;$('hoje').innerHTML=`<h3>${x[2]}</h3><div class="ops">${x[3].map((o,i)=>`<button type="button" data-o="${i}" class="${resp===undefined?'':i===x[4]&&resp===x[4]?'ok':i===resp?'no':''}">${o}</button>`).join('')}</div><p role="status">${resp===undefined?'':resp===x[4]?'<b>Certo.</b> '+x[5]:'Ainda não. Tente outra opção.'}</p><p><a href="#fundamentos-${HOJE.id}">Abrir a aula: ${x[0]}</a></p>`}
 $('hoje').onclick=e=>{const b=e.target.closest('[data-o]');if(b){resp=+b.dataset.o;hoje();$('hoje').querySelector(`[data-o="${resp}"]`).focus({preventScroll:true})}};hoje();
 
@@ -115,7 +150,7 @@ $('estudos').innerHTML=ESTUDOS.map(x=>`<div><p class="num">${x[0]}</p><p class="
 
 /* listas */
 function listas(){const h=CASOS.map(c=>{const x=st[c.id],e=x.d?`Concluída, ${pts(c,x)} de ${c.perguntas.length}`:(x.p.length||Object.keys(x.a).length)?'Em andamento':`Nível ${c.nivel.toLowerCase()}, ${c.tempo}`;return `<a href="#simulacao-${c.id}"><pre aria-hidden="true">${esc(c.trecho)}</pre><div><h3>${c.nome}</h3><p>${c.chamada}</p></div><p class="small">${c.tema}<br>${e}</p></a>`}).join('');$('lsim').innerHTML=h;
-$('htrilha').innerHTML=TRILHA.map(m=>`<section class="mod"><h2>${m.nome}</h2><p>${m.desc}</p><ol>${m.aulas.map((a,i)=>`<li class="${feitas[m.id+'-'+(i+1)]?'lido':''}"><a href="#fundamentos-${m.id}-${i+1}">${a[0]}</a></li>`).join('')}</ol></section>`).join('');$('fprog').textContent=`${AULAS.filter(a=>feitas[a.id]).length} de ${AULAS.length} aulas concluídas neste navegador.`}
+$('htrilha').innerHTML=TRILHA.map(m=>`<section class="mod${m.novo?' novo':''}"><p class="nivel">${m.nivel}</p><h2>${m.nome}</h2><p>${m.desc}</p><p class="pre"><b>Antes:</b> ${m.pre}</p><ol>${m.aulas.map((a,i)=>`<li class="${feitas[m.id+'-'+(i+1)]?'lido':''}"><a href="#fundamentos-${m.id}-${i+1}">${a[0]}</a></li>`).join('')}</ol></section>`).join('');$('fprog').textContent=`${AULAS.filter(a=>feitas[a.id]).length} de ${AULAS.length} aulas concluídas neste navegador.`}
 
 /* caminhos: avanço, menu, páginas de caminho e próximo passo */
 const conta=(o,l)=>l.filter(x=>o(x)).length;
@@ -235,6 +270,6 @@ if(ficha>=0)foco.open=true;
 if(foco){const mesma=ultima===v;foco.scrollIntoView({block:'start',behavior:mesma&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});if(mesma&&alvo==='sospasso')$('sospasso').focus({preventScroll:true})}else{scrollTo(0,0);if(ultima==='golpes'&&v==='golpes'&&!$('gtema').hidden)$('tema').focus({preventScroll:true})}ultima=v}
 addEventListener('hashchange',rota);
 for(const c of CASOS)st[c.id]=limpo(le(key(c.id)));
-{const f=le('caderno-trilha');if(f&&typeof f==='object')for(const a of AULAS)if(f[a.id])feitas[a.id]=1}
+{const f=le('caderno-trilha');if(f&&typeof f==='object')for(const a of AULAS)if(f[a.id]&&(!a.x[6]||a.x[6].av||Object.keys(pratica[a.id]||{}).length===a.x[6].pr.length))feitas[a.id]=1}
 rota();
 }

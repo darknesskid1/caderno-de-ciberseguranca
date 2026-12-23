@@ -12,7 +12,7 @@ passos:[
 {id:'estudar',nome:'Estudar',para:'Para quem quer a área',h:'Estude cibersegurança investigando',
 t:'Da teoria ao relatório de incidente. Comece pelos fundamentos se você nunca estudou o assunto.',
 passos:[
-['fundamentos','Fundamentos','Vinte e quatro aulas curtas, cada uma com uma pergunta.'],
+['fundamentos','Fundamentos','Seis módulos, do básico ao intermediário. Redes já tem captura real, exercícios e avaliação.'],
 ['tecnicas','Técnicas','Como o ataque funciona, como detectar e como se defender.'],
 ['simulacoes','Simulações','Seis provas, uma dúvida e um relatório para fechar.'],
 ['consulta','Consulta','Portas, eventos, comandos e leis, para usar enquanto investiga.']]}

@@ -28,12 +28,12 @@ const EMERGENCIAS = [
 'O alerta do Celular Seguro ajuda, mas não substitui a ligação para o banco. Desconfie de mensagem dizendo que o aparelho foi localizado e pedindo a sua senha: costuma ser o próprio ladrão.',
 ['Celular Seguro, gov.br','https://www.gov.br/pt-br/servicos/comunicar-roubo-furto-de-aparelho-pelo-aplicativo-celular-seguro']],
 ['whatsapp','Tomaram meu WhatsApp','WhatsApp tomado: registre o número de novo',[
-'No seu celular, abra o WhatsApp e cadastre o seu número outra vez. Digite o código que chegar por SMS. Isso desconecta quem entrou.',
+'No seu celular, abra o WhatsApp e cadastre o seu número outra vez. Digite o código de seis números que chegar por SMS e não o repasse a ninguém. Às vezes o aplicativo confirma sozinho. Isso desconecta quem entrou.',
 'Se ele pedir um PIN que você não criou, foi o golpista que ativou. Nesse caso, a espera para entrar sem o PIN é de sete dias.',
 'Avise família e contatos por ligação ou outra rede: ninguém deve mandar dinheiro em seu nome.',
-'Em <b>Dispositivos conectados</b>, remova o que não reconhecer.',
+'Em <b>Dispositivos conectados</b>, saia de todos. Isso tira também quem abriu a sua conta em um computador.',
 'Crie o seu próprio PIN na confirmação em duas etapas.'],
-'Mesmo durante a espera de sete dias, confirmar o código por SMS já tira o invasor da conta.',
+'Mesmo durante a espera de sete dias, confirmar o código por SMS já tira o invasor da conta. As conversas antigas ficam no seu aparelho: ele não consegue lê-las por ter entrado com o seu número.',
 ['Central de Ajuda do WhatsApp','https://faq.whatsapp.com/1131652977717250/?lang=pt_br']],
 ['cartao','Passei os dados do meu cartão','Cartão exposto: bloqueie e conteste',[
 'No aplicativo do banco, bloqueie o cartão. Se for virtual, exclua e gere outro.',
