@@ -27,6 +27,7 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `consulta.js` | Tabelas |
 | `imagens/` | Ícones, cartão-postal da caça às bandeiras e capa para redes sociais |
 | `config.js` | Chave Pix, nome de quem recebe e logo. Vazio = item oculto |
+| `ferramentas/gerar.js` | Chamado pelo `versao.sh`. Cria uma página com endereço próprio para cada aula, golpe e simulação, os cartões de compartilhamento, `rotas.js`, o índice e o `sitemap.xml`. Não edite as pastas geradas |
 | `doar.js`, `qr.js` | Página de doação e gerador de QR code (biblioteca de terceiros, licença MIT) |
 | `fontes/` | Letra de Painel (adaptada da Routed Gothic), Archivo, Atkinson Hyperlegible Next e Martian Mono, com as licenças |
 

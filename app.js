@@ -107,7 +107,7 @@ let tm=TEMAS[0],lidos=le('caderno-golpes')||{};
 function tema(id){const a=TEMAS.find(t=>t.id===id);$('gindice').hidden=!!a;$('gtema').hidden=!a;if(a){tm=a;lidos[a.id]=1;guarda('caderno-golpes',lidos)}const n=TEMAS.indexOf(tm),px=TEMAS[(n+1)%TEMAS.length];
 $('tmenu').innerHTML=TEMAS.map(t=>`<li class="${lidos[t.id]?'lido':''}"><a href="#golpes-${t.id}"><b>${t.nome}</b><span>${t.frase}</span></a></li>`).join('');
 $('tema').innerHTML=`<p class="small"><a href="#golpes">Todos os golpes</a>, ${n+1} de ${TEMAS.length}</p><h2>${tm.nome}</h2><p class="cena">${tm.cena}</p><p>${tm.porque}</p><div class="two"><div><h3>Como perceber</h3><ul>${tm.sinais.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>O que fazer</h3><ul>${tm.fazer.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><p class="frase">${tm.frase}</p><div class="row"><button type="button" class="main" id="envia">Enviar para alguém</button><a class="btn" href="#golpes-${px.id}">Próximo: ${px.nome}</a><span id="enviou" role="status"></span></div>`}
-$('tema').onclick=async e=>{if(e.target.id!=='envia')return;const url=location.href.split('#')[0]+'#golpes-'+tm.id,text=`${tm.nome}\n\n${tm.fazer.map(x=>'• '+x).join('\n')}\n\n${tm.frase}`;
+$('tema').onclick=async e=>{if(e.target.id!=='envia')return;const url=new URL(endereco('golpes-'+tm.id),RAIZ).href,text=`${tm.nome}\n\n${tm.fazer.map(x=>'• '+x).join('\n')}\n\n${tm.frase}`;
 try{if(navigator.share)await navigator.share({title:tm.nome,text,url});else{await navigator.clipboard.writeText(text+'\n'+url);$('enviou').textContent='Texto e link copiados. Cole na conversa.'}}catch(x){if(x.name!=='AbortError')$('enviou').textContent='Não foi possível copiar. Use o endereço da página.'}};
 
 /* tarefas e palavras */
@@ -246,7 +246,12 @@ $('entregou').innerHTML=ent.map(x=>`<div><dt>${x[0]}</dt><dd><code>${esc(String(
 let ultima='';
 // endereços antigos continuam valendo
 function antigo(h){if(h==='comece'||h==='comece-')return 'proteger';if(!h.startsWith('comece-'))return h;const r=h.slice(7);return r.startsWith('sos-')?'socorro-'+r.slice(4):{emergencia:'socorro',mensagens:'treino-mensagens',temas:'golpes',casa:'casa',palavras:'palavras'}[r]||'golpes-'+r}
-function rota(){let h=location.hash.slice(1)||'inicio';if(h==='conteudo'){$('conteudo').focus();return}if(antigo(h)!==h){h=antigo(h);history.replaceState(null,'','#'+h)}
+// cada página de ROTAS tem endereço próprio: golpes-pix-engano fica em golpes/pix-engano/. As demais, e os links antigos, usam #
+const RAIZ=new URL(document.baseURI);
+const endereco=h=>h==='inicio'?RAIZ.pathname:ROTAS[h]?RAIZ.pathname+h.replace('-','/')+'/':RAIZ.pathname+'#'+h;
+function doendereco(){const p=location.pathname.slice(RAIZ.pathname.length).replace(/index\.html$/,'').replace(/\/$/,'').replace('/','-');return ROTAS[p]?p:'inicio'}
+function ir(h){h=antigo(h)||'inicio';if(h==='conteudo'){$('conteudo').focus();return}const u=endereco(h);if(u!==location.pathname+location.hash)history.pushState(null,'',u);rota(h)}
+function rota(h){if(typeof h!=='string'){h=antigo(location.hash.slice(1)||doendereco());if(h==='conteudo'){$('conteudo').focus();return}history.replaceState(null,'',endereco(h))}
 const k=h.indexOf('-'),r=k>0?h.slice(k+1):'';let v=k>0?h.slice(0,k):h,alvo='',ficha=-1;if(!$('v-'+v))v='inicio';
 if(v==='simulacao')caso(r);
 if(v==='fundamentos'){const l=AULAS.some(a=>a.id===r||a.m.id===r);$('findice').hidden=l;$('flicao').hidden=!l;listas();if(l)aula(r)}
@@ -261,14 +266,15 @@ if(v==='ia'){if(CENARIOS.some(c=>c.id===r)){cenario(r);alvo='i-caso'}else if($('
 if(v==='rastro')guarda('caderno-rastro',1);
 if(v==='inicio')$('vaga1').append($('globo'));if(v==='rastro')$('vaga2').append($('globo'));if(v==='inicio')$('vagad1').append($('desmonta'));if(v==='desmonte')$('vagad2').append($('desmonta'));
 document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);const secao=v==='simulacao'?'simulacoes':v,dono=(passo(secao)||[{}])[0].id||secao;document.body.dataset.v=secao;document.body.dataset.p=dono;caminhos(v);BANCADA.abrir(v);document.querySelectorAll(`#v-${v} .topov`).forEach(x=>PLACA.topo(x,secao));
-const p=passo(v),nome=v==='inicio'?'':v==='golpes'&&!$('gtema').hidden?tm.nome:v==='fundamentos'&&!$('flicao').hidden?atual.x[0]:p?p[0].passos[p[1]][1]:{socorro:'Caí em um golpe',proteger:'Proteger-se',estudar:'Estudar',palavras:'Palavras',simulacao:C.nome,sobre:'Sobre',doar:'Doar',oficina:'Oficina'}[v];document.title=nome?nome+' | Caderno de Cibersegurança':'Caderno de Cibersegurança';
+const p=passo(v),nome=v==='inicio'?'':v==='golpes'&&!$('gtema').hidden?tm.nome:v==='fundamentos'&&!$('flicao').hidden?atual.x[0]:p?p[0].passos[p[1]][1]:{socorro:'Caí em um golpe',proteger:'Proteger-se',estudar:'Estudar',palavras:'Palavras',simulacao:C.nome,sobre:'Sobre',doar:'Doar',oficina:'Oficina'}[v];document.title=ROTAS[h]||(nome?nome+' | Caderno de Cibersegurança':'Caderno de Cibersegurança');document.querySelector('link[rel=canonical]').href='https://darknesskid1.github.io/caderno-de-ciberseguranca/'+(ROTAS[h]?endereco(h):endereco(ROTAS[v]?v:'inicio')).slice(RAIZ.pathname.length);
 document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.c===secao||a.dataset.c==='oficina'&&dono==='oficina')a.setAttribute('aria-current','page')});document.querySelectorAll('.abas a').forEach(a=>{if(a.dataset.c===dono)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.querySelectorAll('aside').forEach(x=>{const a=x.querySelector('[aria-current]');if(a&&x.scrollWidth>x.clientWidth)x.scrollLeft=a.offsetLeft-x.offsetLeft-16});
 aneis();
 const foco=ficha>=0?$('fichas').querySelectorAll('details')[ficha]:$(alvo);
 if(ficha>=0)foco.open=true;
 if(foco){const mesma=ultima===v;foco.scrollIntoView({block:'start',behavior:mesma&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});if(mesma&&alvo==='sospasso')$('sospasso').focus({preventScroll:true})}else{scrollTo(0,0);if(ultima==='golpes'&&v==='golpes'&&!$('gtema').hidden)$('tema').focus({preventScroll:true})}ultima=v}
-addEventListener('hashchange',rota);
+addEventListener('popstate',rota);addEventListener('hashchange',()=>{if(location.hash)rota()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();ir(a.getAttribute('href').slice(1))});
 for(const c of CASOS)st[c.id]=limpo(le(key(c.id)));
 {const f=le('caderno-trilha');if(f&&typeof f==='object')for(const a of AULAS)if(f[a.id]&&(!a.x[6]||a.x[6].av||Object.keys(pratica[a.id]||{}).length===a.x[6].pr.length))feitas[a.id]=1}
 rota();
