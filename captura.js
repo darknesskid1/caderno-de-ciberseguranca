@@ -1,4 +1,4 @@
-// Captura da página inicial. c = regra de cor; b = bytes mostrados no painel hexadecimal.
+// Captura do aquecimento, na página Estudar. c = regra de cor; b = bytes mostrados no painel hexadecimal.
 const CLIENTE='10.0.4.21', FALSO='192.0.2.80', DNS='10.0.4.1';
 const PACOTES = [
 {h:'14:31:02,118',o:CLIENTE,d:DNS,p:'DNS',c:'udp',i:'Consulta A webmail-aviso.example',b:'\x0dwebmail-aviso\x07example\x00\x00\x01\x00\x01',
@@ -16,4 +16,3 @@ const PACOTES = [
 {h:'14:32:18,905',o:FALSO,d:CLIENTE,p:'TCP',c:'rst',i:'80 → 50214 [RST, ACK]',b:'',
  rede:'O servidor falso encerra a conexão de forma brusca. Em cinco minutos, alguém entra na conta de outro endereço.',tela:'Nada. Ela voltou ao trabalho.',v:'Já tinha saído. Veja o que vem depois na simulação “O boleto da clínica”.'}
 ];
-const CORES = [['http','HTTP','Comece aqui'],['tcp','TCP','Fundamentos'],['icmp','ICMP','Técnicas'],['rst','TCP RST','Emergências e simulações'],['udp','UDP','Consulta'],['arp','ARP','Sobre'],['bad','TCP com problema','Registros e provas'],['syn','TCP SYN/FIN','Início e fim de conexão']];

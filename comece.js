@@ -1,4 +1,4 @@
-// Aba "Comece aqui": conteúdo para quem nunca estudou o assunto.
+// Socorro e caminho Proteger-se: conteúdo para quem nunca estudou o assunto.
 // Os exemplos usam nomes, bancos e endereços fictícios (.example).
 
 // Emergências: [id, botão, título, [passos em HTML], observação, [fonte, link]]
@@ -80,7 +80,7 @@ partes:['Boa tarde, moço. ',['Fiz um Pix errado pra você','O dinheiro existe. 
 fim:'Devolva só pelo botão de devolução, dentro do próprio Pix recebido. Assim o valor volta para a conta de onde saiu.'}
 ];
 
-// Temas curtos. cena abre a história; frase resume. Cada um tem endereço próprio: #comece-<id>
+// Temas curtos. cena abre a história; frase resume. Cada um tem endereço próprio: #golpes-<id>
 const TEMAS = [
 {id:'numero-novo',nome:'“Mãe, troquei de número”',cena:'A foto é do seu filho. O jeito de escrever também parece. Só o número é outro, e ele precisa de um Pix.',
 porque:'O golpista copia a foto e o nome das redes sociais. Quem ama age rápido, e ele conta com isso.',

@@ -7,8 +7,9 @@ const key=id=>'caderno-c'+CASOS.find(c=>c.id===id).chave;
 const limpo=d=>d&&Array.isArray(d.p)&&d.a?{t:Math.min(5,Math.max(0,d.t|0)),p:d.p,a:d.a,d:!!d.d}:novo();
 const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const save=()=>{st[C.id]=s;guarda(key(C.id),s)};
-// a política de segurança (CSP) bloqueia style="" no HTML, então a largura das barras é aplicada por aqui
-const barras=()=>document.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');
+// a política de segurança (CSP) bloqueia style="" no HTML, então o avanço dos anéis é aplicado por aqui
+const aneis=()=>document.querySelectorAll('[data-w]').forEach(x=>x.style.setProperty('--w',x.dataset.w+'%'));
+$('v-estudar').innerHTML='<div class="cam"></div>';$('v-estudar').append($('aquece').content);$('v-proteger').innerHTML='<div class="cam"></div>';
 const pts=(c,x)=>c.perguntas.filter((q,i)=>x.a[i]===q.c).length;
 
 /* trilha */
@@ -18,9 +19,9 @@ const saveT=()=>guarda('caderno-trilha',feitas);
 const nf=m=>m.aulas.filter((_,i)=>feitas[m.id+'-'+(i+1)]).length;
 function aula(id){atual=AULAS.find(a=>a.id===id||a.m.id===id)||AULAS.find(a=>!feitas[a.id])||AULAS[0];const {m,x}=atual,n=AULAS.indexOf(atual),tot=AULAS.filter(a=>feitas[a.id]).length,e=escolha[atual.id];
 $('fprog').textContent=`${tot} de ${AULAS.length} aulas concluídas neste navegador.`;
-$('fmenu').innerHTML=TRILHA.map(k=>`<a href="#fundamentos-${k.id}" ${k===m?'aria-current="true"':''}>${k.nome}<span>${nf(k)}/${k.aulas.length}</span></a>${k===m?k.aulas.map((y,i)=>`<a class="sub" href="#fundamentos-${k.id}-${i+1}" ${i===atual.i?'aria-current="step"':''}>${y[0]}<span>${feitas[k.id+'-'+(i+1)]?'Feita':''}</span></a>`).join(''):''}`).join('');
+$('fmenu').innerHTML=m.aulas.map((y,i)=>`<a href="#fundamentos-${m.id}-${i+1}" ${i===atual.i?'aria-current="step"':''}>${i+1}. ${y[0]}${feitas[m.id+'-'+(i+1)]?'<span>Feita</span>':''}</a>`).join('');
 const p=AULAS[n-1],s2=AULAS[n+1];
-$('faula').innerHTML=`<p class="small">${m.nome}, aula ${atual.i+1} de ${m.aulas.length}</p><h2>${x[0]}</h2><div>${x[1]}</div><div class="check"><h3>${x[2]}</h3><div class="ops">${x[3].map((o,i)=>`<button type="button" data-o="${i}" class="${e===undefined?'':i===x[4]&&e===x[4]?'ok':i===e?'no':''}">${o}</button>`).join('')}</div><p role="status">${e===undefined?'':e===x[4]?'<b>Certo.</b> '+x[5]:'Ainda não. Releia a aula e tente outra opção.'}</p></div><div class="row pe">${p?`<a class="btn" href="#fundamentos-${p.id}">Aula anterior</a>`:'<span></span>'}${s2?`<a class="btn main" href="#fundamentos-${s2.id}">Próxima aula</a>`:'<a class="btn main" href="#simulacoes">Ir para as simulações</a>'}</div>`}
+$('faula').innerHTML=`<p class="small"><a href="#fundamentos">Todas as aulas</a>, módulo ${m.nome}</p><h2>${x[0]}</h2><div>${x[1]}</div><div class="check"><h3>${x[2]}</h3><div class="ops">${x[3].map((o,i)=>`<button type="button" data-o="${i}" class="${e===undefined?'':i===x[4]&&e===x[4]?'ok':i===e?'no':''}">${o}</button>`).join('')}</div><p role="status">${e===undefined?'':e===x[4]?'<b>Certo.</b> '+x[5]:'Ainda não. Releia a aula e tente outra opção.'}</p></div><div class="row pe">${p?`<a class="btn" href="#fundamentos-${p.id}">Aula anterior</a>`:'<span></span>'}${s2?`<a class="btn main" href="#fundamentos-${s2.id}">Próxima aula</a>`:'<a class="btn main" href="#simulacoes">Ir para as simulações</a>'}</div>`}
 $('faula').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const i=+b.dataset.o;escolha[atual.id]=i;if(i===atual.x[4]){feitas[atual.id]=1;saveT()}aula(atual.id);$('faula').querySelector(`[data-o="${i}"]`).focus({preventScroll:true})};
 
 /* captura da página inicial */
@@ -32,42 +33,54 @@ const p=PACOTES[pac];$('prede').textContent=p.rede;$('phex').textContent=hex(p.b
 $('pacotes').onclick=e=>{const b=e.target.closest('button');if(!b)return;pac=+b.dataset.i;captura(true);$('pacotes').children[pac].focus({preventScroll:true})};
 $('pacotes').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pac=(pac+d+PACOTES.length)%PACOTES.length;captura(true);$('pacotes').children[pac].focus()}};
 captura();
-$('cores').innerHTML=CORES.map(c=>`<div class="r-${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('');
 
 /* pergunta de hoje: muda à meia-noite do lugar onde a pessoa está */
 const agora=new Date(),dia=Math.floor(Date.UTC(agora.getFullYear(),agora.getMonth(),agora.getDate())/864e5),HOJE=AULAS[dia*7%AULAS.length];let resp;
 function hoje(){const x=HOJE.x;$('hoje').innerHTML=`<h3>${x[2]}</h3><div class="ops">${x[3].map((o,i)=>`<button type="button" data-o="${i}" class="${resp===undefined?'':i===x[4]&&resp===x[4]?'ok':i===resp?'no':''}">${o}</button>`).join('')}</div><p role="status">${resp===undefined?'':resp===x[4]?'<b>Certo.</b> '+x[5]:'Ainda não. Tente outra opção.'}</p><p><a href="#fundamentos-${HOJE.id}">Abrir a aula: ${x[0]}</a></p>`}
 $('hoje').onclick=e=>{const b=e.target.closest('[data-o]');if(b){resp=+b.dataset.o;hoje();$('hoje').querySelector(`[data-o="${resp}"]`).focus({preventScroll:true})}};hoje();
 
-/* comece aqui: emergências */
-let sos=EMERGENCIAS[0][0];
-$('hsos').innerHTML=EMERGENCIAS.map(e=>`<a class="btn" href="#comece-sos-${e[0]}">${e[1]}</a>`).join('');
-function socorro(id){const e=EMERGENCIAS.find(x=>x[0]===id)||EMERGENCIAS[0];sos=e[0];
-$('csos').innerHTML=EMERGENCIAS.map(x=>`<a href="#comece-sos-${x[0]}" class="btn" ${x===e?'aria-current="true"':''}>${x[1]}</a>`).join('');
-$('sospasso').innerHTML=`<h3>${e[2]}</h3><ol>${e[3].map(p=>`<li><span>${p}</span></li>`).join('')}</ol><p class="obs">${e[4]}</p><p class="small">Fonte: <a href="${e[5][1]}" rel="noopener noreferrer">${e[5][0]}</a></p>`}
+/* socorro: passos e canais oficiais */
+let sos='';
+const fora=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+$('hsos').innerHTML=EMERGENCIAS.map(e=>`<a class="btn" href="#socorro-${e[0]}">${e[1]}</a>`).join('');
+function socorro(id){const e=EMERGENCIAS.find(x=>x[0]===id);sos=e?e[0]:'';
+$('csos').innerHTML=EMERGENCIAS.map(x=>`<a href="#socorro-${x[0]}" class="btn" ${x===e?'aria-current="true"':''}>${x[1]}</a>`).join('');$('csos').classList.toggle('grande',!e);
+$('sospasso').innerHTML=e?`<div><h2>${e[2]}</h2><ol class="passos">${e[3].map(p=>`<li><span>${p}</span></li>`).join('')}</ol><p class="obs">${e[4]}</p><p class="small">Fonte: ${fora(e[5][1],e[5][0])}</p></div>
+<div class="canais"><h3>Links oficiais para este caso</h3><ul>${CANAIS[e[0]].map(c=>`<li>${fora(c[2],`<b>${c[0]}</b><code>${c[1]}</code>`)}<p>${c[3]}</p></li>`).join('')}<li><a href="#socorro-delegacia"><b>Registrar boletim de ocorrência</b><code>escolha o estado</code></a></li></ul><p class="small">Seu banco: use o aplicativo ou o número no verso do cartão. Não procure o telefone em anúncio nem em buscador.</p></div>`:''}
+$('uf').innerHTML='<option value="">Escolha</option>'+DELEGACIAS.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('');
+$('uf').onchange=e=>{const d=DELEGACIAS.find(x=>x[0]===e.target.value);if(!d){$('ufres').innerHTML='';return}const u=d[2]||SINESP;
+$('ufres').innerHTML=fora(u,`<b>Abrir a delegacia virtual: ${d[1]}</b><code>${new URL(u).hostname}</code>`)+(d[2]?'':'<p>Atendimento pela Delegacia Virtual do Ministério da Justiça. É preciso ter mais de 18 anos e conta gov.br.</p>')};
 
-/* comece aqui: golpe ou verdade */
+/* treine o olho: de quem é o link */
+let li=0,vl=le('caderno-links')||{};
+function lerlink(){const [quem,ps,dono,bom,por]=LINKS[li],v=vl[li],f=v!==undefined,ac=LINKS.filter((x,i)=>vl[i]===x[2]).length;
+$('links').innerHTML=`<div class="msg"><p class="ctx"><b>Quem o link diz ser.</b> ${quem}.</p><p class="url"><span>https://</span>${ps.map((p,i)=>`<button type="button" data-i="${i}" ${f?'disabled':''} class="${!f?'':i===dono?'ok':i===v?'no':''}">${p}</button>`).join('')}</p></div>
+<div class="jul">${f?`<h3 id="lres" tabindex="-1">${v===dono?'Isso, o dono é':'Não. O dono é'} ${ps[dono]}</h3><p>${por}</p><p class="${bom?'bom':'ruim'}">${bom?'O link é de quem diz ser.':'O link não é de quem diz ser. Não entre.'}</p><div class="row">${li<LINKS.length-1?'<button type="button" class="main" data-p="1">Próximo link</button>':`<b>${ac} de ${LINKS.length} acertos.</b><button type="button" data-z="1">Refazer</button><a class="btn main" href="#treino-mensagens">Ir para as mensagens</a>`}</div>`:'<h3>Toque na parte que mostra o dono</h3><p>Só uma delas diz quem controla o site.</p>'}
+<div class="pontos" role="group" aria-label="Links">${LINKS.map((x,i)=>`<button type="button" data-m="${i}" aria-label="Link ${i+1}${vl[i]===undefined?'':vl[i]===x[2]?', acertou':', errou'}" ${i===li?'aria-current="true"':''} class="${vl[i]===undefined?'':vl[i]===x[2]?'ok':'no'}">${i+1}</button>`).join('')}</div></div>`}
+$('links').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.i){vl[li]=+d.i;guarda('caderno-links',vl);lerlink();$('lres').focus({preventScroll:true});return}if(d.p)li++;if(d.m)li=+d.m;if(d.z){vl={};li=0;guarda('caderno-links',vl)}lerlink();$('links').querySelector(d.m?`[data-m="${li}"]`:'.url button').focus({preventScroll:true})};
+
+/* treine o olho: golpe ou verdade */
 let mi=0,votos=le('caderno-mensagens')||{};
 function treino(){const m=MENSAGENS[mi],v=votos[mi],sin=m.partes.filter(Array.isArray),ac=MENSAGENS.filter((x,i)=>votos[i]===(x.golpe?1:0)).length,resta=MENSAGENS.some((x,i)=>votos[i]===undefined);let k=0;
-$('treino').innerHTML=`<div class="msg"><p class="ctx"><b>Situação.</b> ${m.ctx}</p><div class="fone"><p><b>${m.canal}</b><span>${m.de}</span></p><blockquote>${m.partes.map(p=>Array.isArray(p)?(v===undefined?p[0]:`<mark>${p[0]}<sup>${++k}</sup></mark>`):p).join('')}</blockquote></div></div>
+$('julga').innerHTML=`<div class="msg"><p class="ctx"><b>Situação.</b> ${m.ctx}</p><div class="fone"><p><b>${m.canal}</b><span>${m.de}</span></p><blockquote>${m.partes.map(p=>Array.isArray(p)?(v===undefined?p[0]:`<mark>${p[0]}<sup>${++k}</sup></mark>`):p).join('')}</blockquote></div></div>
 <div class="jul">${v===undefined?`<h3>O que você acha?</h3><div class="row"><button type="button" data-v="1">É golpe</button><button type="button" data-v="0">É legítima</button></div>`:`<h3 id="mres" tabindex="-1">${v===(m.golpe?1:0)?'Você acertou':'Não desta vez'}: ${m.golpe?'é golpe':'é legítima'}.</h3>${sin.length?`<ol>${sin.map(x=>`<li>${x[1]}</li>`).join('')}</ol>`:''}<p>${m.fim}</p><div class="row">${mi<MENSAGENS.length-1?'<button type="button" class="main" data-p="1">Próxima mensagem</button>':`<b>${ac} de ${MENSAGENS.length} acertos.</b>`}${!resta||mi===MENSAGENS.length-1?'<button type="button" data-z="1">Refazer</button>':''}</div>`}
 <div class="pontos" role="group" aria-label="Mensagens">${MENSAGENS.map((x,i)=>`<button type="button" data-m="${i}" aria-label="Mensagem ${i+1}${votos[i]===undefined?'':votos[i]===(x.golpe?1:0)?', acertou':', errou'}" ${i===mi?'aria-current="true"':''} class="${votos[i]===undefined?'':votos[i]===(x.golpe?1:0)?'ok':'no'}">${i+1}</button>`).join('')}</div></div>`}
-$('treino').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.v){votos[mi]=+d.v;guarda('caderno-mensagens',votos);treino();$('mres').focus({preventScroll:true});return}if(d.p)mi++;if(d.m)mi=+d.m;if(d.z){votos={};mi=0;guarda('caderno-mensagens',votos)}treino();$('treino').querySelector(d.m?`[data-m="${mi}"]`:'button').focus({preventScroll:true})};
+$('julga').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.v){votos[mi]=+d.v;guarda('caderno-mensagens',votos);treino();$('mres').focus({preventScroll:true});return}if(d.p)mi++;if(d.m)mi=+d.m;if(d.z){votos={};mi=0;guarda('caderno-mensagens',votos)}treino();$('julga').querySelector(d.m?`[data-m="${mi}"]`:'button').focus({preventScroll:true})};
 
-/* comece aqui: temas */
-let tm=TEMAS[0];
-function tema(id){tm=TEMAS.find(t=>t.id===id)||tm;const n=TEMAS.indexOf(tm),px=TEMAS[(n+1)%TEMAS.length];
-$('tmenu').innerHTML=TEMAS.map(t=>`<a href="#comece-${t.id}" ${t===tm?'aria-current="true"':''}>${t.nome}</a>`).join('');
-$('tema').innerHTML=`<h3>${tm.nome}</h3><p class="cena">${tm.cena}</p><p>${tm.porque}</p><div class="two"><div><h4>Como perceber</h4><ul>${tm.sinais.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>O que fazer</h4><ul>${tm.fazer.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><p class="frase">${tm.frase}</p><div class="row"><button type="button" class="main" id="envia">Enviar para alguém</button><a class="btn" href="#comece-${px.id}">Próximo: ${px.nome}</a><span id="enviou" role="status"></span></div>`}
-$('tema').onclick=async e=>{if(e.target.id!=='envia')return;const url=location.href.split('#')[0]+'#comece-'+tm.id,text=`${tm.nome}\n\n${tm.fazer.map(x=>'• '+x).join('\n')}\n\n${tm.frase}`;
+/* golpes explicados */
+let tm=TEMAS[0],lidos=le('caderno-golpes')||{};
+function tema(id){const a=TEMAS.find(t=>t.id===id);$('gindice').hidden=!!a;$('gtema').hidden=!a;if(a){tm=a;lidos[a.id]=1;guarda('caderno-golpes',lidos)}const n=TEMAS.indexOf(tm),px=TEMAS[(n+1)%TEMAS.length];
+$('tmenu').innerHTML=TEMAS.map(t=>`<li class="${lidos[t.id]?'lido':''}"><a href="#golpes-${t.id}"><b>${t.nome}</b><span>${t.frase}</span></a></li>`).join('');
+$('tema').innerHTML=`<p class="small"><a href="#golpes">Todos os golpes</a>, ${n+1} de ${TEMAS.length}</p><h2>${tm.nome}</h2><p class="cena">${tm.cena}</p><p>${tm.porque}</p><div class="two"><div><h3>Como perceber</h3><ul>${tm.sinais.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>O que fazer</h3><ul>${tm.fazer.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><p class="frase">${tm.frase}</p><div class="row"><button type="button" class="main" id="envia">Enviar para alguém</button><a class="btn" href="#golpes-${px.id}">Próximo: ${px.nome}</a><span id="enviou" role="status"></span></div>`}
+$('tema').onclick=async e=>{if(e.target.id!=='envia')return;const url=location.href.split('#')[0]+'#golpes-'+tm.id,text=`${tm.nome}\n\n${tm.fazer.map(x=>'• '+x).join('\n')}\n\n${tm.frase}`;
 try{if(navigator.share)await navigator.share({title:tm.nome,text,url});else{await navigator.clipboard.writeText(text+'\n'+url);$('enviou').textContent='Texto e link copiados. Cole na conversa.'}}catch(x){if(x.name!=='AbortError')$('enviou').textContent='Não foi possível copiar. Use o endereço da página.'}};
 
-/* comece aqui: tarefas e palavras */
+/* tarefas e palavras */
 let casa=le('caderno-casa')||{};
 function tarefas(){const n=CASA.filter(c=>casa[c[0]]).length,min=CASA.filter(c=>!casa[c[0]]).reduce((a,c)=>a+c[3],0);$('casap').textContent=n===CASA.length?'Tudo feito. Repita a lista na casa de quem você cuida.':`${n} de ${CASA.length} tarefas feitas. Faltam cerca de ${min} minutos.`}
-$('casa').innerHTML=CASA.map(c=>`<li><label><input type="checkbox" id="k-${c[0]}" ${casa[c[0]]?'checked':''}><span><b>${c[1]}</b>${c[2]}</span><i>${c[3]} min</i></label></li>`).join('');
-$('casa').onchange=e=>{const k=e.target.id.slice(2);if(e.target.checked)casa[k]=1;else delete casa[k];guarda('caderno-casa',casa);tarefas()};tarefas();
-$('palavras').innerHTML=PALAVRAS.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]} <span>${p[2]}</span></dd></div>`).join('');
+$('tarefas').innerHTML=CASA.map(c=>`<li><label><input type="checkbox" id="k-${c[0]}" ${casa[c[0]]?'checked':''}><span><b>${c[1]}</b>${c[2]}</span><i>${c[3]} min</i></label></li>`).join('');
+$('tarefas').onchange=e=>{const k=e.target.id.slice(2);if(e.target.checked)casa[k]=1;else delete casa[k];guarda('caderno-casa',casa);tarefas()};tarefas();
+$('termos').innerHTML=PALAVRAS.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]} <span>${p[2]}</span></dd></div>`).join('');
 
 /* ataques com IA: a ligação */
 let cen=CENARIOS[0],cena='inicio',anotas=[],retorno='',fimhora='',feitos=le('caderno-ia')||{},mom=0;
@@ -75,7 +88,7 @@ function cenario(id){const n=CENARIOS.find(c=>c.id===id);if(n&&n!==cen){cen=n;ce
 const prox=()=>{const c=CENARIOS[(CENARIOS.indexOf(cen)+1)%CENARIOS.length];return `<a class="btn" href="#ia-${c.id}">Próximo: ${c.nome}</a>`};
 function ligacao(){const f=cen.finais[cena],n=cen.cenas[cena];
 $('escolhas').innerHTML=CENARIOS.map(c=>`<a href="#ia-${c.id}" ${c===cen?'aria-current="true"':''}><span>${c.tema}</span><b>${c.nome}</b><i>${feitos[c.id]===undefined?'':feitos[c.id]?'Confirmou':'Pagou'}</i></a>`).join('');$('cenintro').textContent=cen.intro;
-$('ligacao').innerHTML=f?`<div class="msg"><p class="relogio">${fimhora}</p><h3 id="lfim" tabindex="-1">${f[0]}</h3><p>${f[1]}</p>${cena==='pagou'?'<a class="btn main" href="#comece-sos-pix">O que fazer depois do Pix</a>':`<p class="frase">${cen.frase}</p>`}</div>
+$('ligacao').innerHTML=f?`<div class="msg"><p class="relogio">${fimhora}</p><h3 id="lfim" tabindex="-1">${f[0]}</h3><p>${f[1]}</p>${cena==='pagou'?'<a class="btn main" href="#socorro-pix">O que fazer depois do Pix</a>':`<p class="frase">${cen.frase}</p>`}</div>
 <div class="jul"><h3>O que você tentou</h3>${anotas.length?`<ul class="provou">${anotas.map(a=>`<li class="${a[1]?'sim':''}"><b>${a[0]}</b><i>${a[1]?'Confirma':'Não confirma'}</i><span>${a[2]}</span></li>`).join('')}</ul>`:'<p>Nenhuma confirmação antes de pagar.</p>'}<p>${cen.nota}</p><div class="row"><a class="btn main" href="#ia-telas">Ver as três telas</a><button type="button" data-z="1">Recomeçar</button>${prox()}</div></div>`
 :`<div class="msg"><p class="relogio">${n.h}</p><div class="fone"><p><b>${n.c}</b><span>${n.de}</span></p>${retorno?`<p class="volta">${retorno}</p>`:''}<blockquote>${n.f}</blockquote></div></div>
 <div class="jul"><h3 id="lque" tabindex="-1">O que você faz?</h3><div class="ops">${n.o.map((o,i)=>`<button type="button" data-o="${i}">${o[0]}</button>`).join('')}</div></div>`}
@@ -101,10 +114,25 @@ $('reais').innerHTML=REAIS.map(r=>`<article><div><p class="quando">${r[0]}</p><p
 $('estudos').innerHTML=ESTUDOS.map(x=>`<div><p class="num">${x[0]}</p><p class="diz">${x[1]}</p><p class="small">${x[2]} ${links([x[3]])}</p></div>`).join('');
 
 /* listas */
-function listas(){const h=CASOS.map(c=>{const x=st[c.id],e=x.d?`Concluída, ${pts(c,x)} de ${c.perguntas.length}`:(x.p.length||Object.keys(x.a).length)?'Em andamento':`Nível ${c.nivel.toLowerCase()}, ${c.tempo}`;return `<a href="#simulacao-${c.id}"><pre aria-hidden="true">${esc(c.trecho)}</pre><div><h3>${c.nome}</h3><p>${c.chamada}</p></div><p class="small">${c.tema}<br>${e}</p></a>`}).join('');$('hsim').innerHTML=$('lsim').innerHTML=h;
-let k=0;$('htrilha').innerHTML=TRILHA.map(m=>`<div class="mod"><a href="#fundamentos-${m.id}"><h3>${m.nome}</h3><p>${m.desc}</p></a><div class="bits">${m.aulas.map((a,i)=>{const f=feitas[m.id+'-'+(i+1)];return `<a href="#fundamentos-${m.id}-${i+1}" class="${f?'feita':''}" title="${a[0]}" aria-label="Aula ${++k}: ${a[0]}${f?', feita':''}">${k}</a>`}).join('')}</div></div>`).join('');
-const n=AULAS.find(a=>!feitas[a.id]);if(Object.keys(feitas).length&&n){$('cta').textContent='Continuar a trilha';$('cta').href='#fundamentos-'+n.id}}
-$('hcon').innerHTML=CONSULTA.map(c=>`<a class="btn" href="#consulta-${c.id}">${c.nome}</a>`).join('');
+function listas(){const h=CASOS.map(c=>{const x=st[c.id],e=x.d?`Concluída, ${pts(c,x)} de ${c.perguntas.length}`:(x.p.length||Object.keys(x.a).length)?'Em andamento':`Nível ${c.nivel.toLowerCase()}, ${c.tempo}`;return `<a href="#simulacao-${c.id}"><pre aria-hidden="true">${esc(c.trecho)}</pre><div><h3>${c.nome}</h3><p>${c.chamada}</p></div><p class="small">${c.tema}<br>${e}</p></a>`}).join('');$('lsim').innerHTML=h;
+$('htrilha').innerHTML=TRILHA.map(m=>`<section class="mod"><h2>${m.nome}</h2><p>${m.desc}</p><ol>${m.aulas.map((a,i)=>`<li class="${feitas[m.id+'-'+(i+1)]?'lido':''}"><a href="#fundamentos-${m.id}-${i+1}">${a[0]}</a></li>`).join('')}</ol></section>`).join('');$('fprog').textContent=`${AULAS.filter(a=>feitas[a.id]).length} de ${AULAS.length} aulas concluídas neste navegador.`}
+
+/* caminhos: avanço, menu, páginas de caminho e próximo passo */
+const conta=(o,l)=>l.filter(x=>o(x)).length;
+const AVANCO={golpes:()=>[conta(t=>lidos[t.id],TEMAS),TEMAS.length,'golpes lidos'],ia:()=>[conta(c=>feitos[c.id]!==undefined,CENARIOS),CENARIOS.length,'casos decididos'],treino:()=>[Object.keys(vl).length+Object.keys(votos).length,LINKS.length+MENSAGENS.length,'respostas'],rastro:()=>[le('caderno-rastro')?1:0,1,'página vista'],casa:()=>[conta(c=>casa[c[0]],CASA),CASA.length,'tarefas feitas'],
+fundamentos:()=>[conta(a=>feitas[a.id],AULAS),AULAS.length,'aulas concluídas'],simulacoes:()=>[conta(c=>st[c.id].d,CASOS),CASOS.length,'relatórios fechados']};
+const passo=v=>{for(const c of CAMINHOS){const i=c.passos.findIndex(p=>p[0]===v);if(i>=0)return[c,i]}};
+const lista=(c,desc)=>`<ol class="rota">${c.passos.map((p,i)=>{const a=AVANCO[p[0]]&&AVANCO[p[0]]();return `<li><a href="#${p[0]}"><i class="anel" data-w="${a?a[0]/a[1]*100:0}">${i+1}</i><span><b>${p[1]}</b>${desc?p[2]:''}${a&&(desc||a[0])?`<em>${a[0]} de ${a[1]} ${a[2]}</em>`:desc?`<em>${p[0]==='tecnicas'?FICHAS.length+' técnicas':'Livre, sem ordem'}</em>`:''}</span></a></li>`}).join('')}</ol>`;
+// primeiro passo ainda incompleto
+const segue=c=>c.passos.find(p=>AVANCO[p[0]]&&AVANCO[p[0]]()[0]<AVANCO[p[0]]()[1])||c.passos[0];
+const mexeu=c=>c.passos.some(p=>AVANCO[p[0]]&&AVANCO[p[0]]()[0]);
+function caminhos(v){
+$('nav').innerHTML=`<a href="#inicio" data-c="inicio">Início</a><a href="#socorro" data-c="socorro" class="sos">Caí em um golpe</a>`+CAMINHOS.map(c=>`<div><a href="#${c.id}" data-c="${c.id}" class="grupo"><b>${c.nome}</b><span>${c.para}</span></a>${c.passos.map((p,i)=>`<a href="#${p[0]}" data-c="${p[0]}"><i>${i+1}</i>${p[1]}</a>`).join('')}</div>`).join('')+'<a href="#palavras" data-c="palavras">Palavras difíceis</a><a href="#sobre" data-c="sobre">Sobre e privacidade</a>';
+$('hcam').innerHTML=CAMINHOS.map(c=>`<section class="porta ${c.id}"><p class="small">${c.para}</p><h3>${c.id==='proteger'?'Quero me proteger':'Quero estudar a área'}</h3>${lista(c)}<a class="btn" href="#${segue(c)[0]}">${mexeu(c)?'Continuar':'Começar'}: ${segue(c)[1]}</a></section>`).join('');
+for(const c of CAMINHOS)$('v-'+c.id).firstChild.innerHTML=`<section class="topov"><div class="in"><p class="onde-estou">${c.para}</p><h1>${c.h}</h1><p>${c.t}</p></div></section><section class="band"><div class="in">${lista(c,1)}${c.id==='proteger'?'<p>Alguma palavra ficou estranha? <a href="#palavras">Veja o significado</a>.</p>':''}</div></section>`;
+const p=passo(v),x=$('v-'+v).querySelector('.onde-estou');if(p&&x)x.innerHTML=`<a href="#${p[0].id}">${p[0].nome}</a>, passo ${p[1]+1} de ${p[0].passos.length}`;
+const px=p?p[0].passos[p[1]+1]:null,ir=(h,t,d)=>`<div class="in"><a href="#${h}"><span>${d}</span><b>${t}</b></a></div>`;
+$('proximo').innerHTML=px?ir(px[0],px[1],`Próximo passo, ${p[1]+2} de ${p[0].passos.length}`):p?p[0].id==='proteger'?ir('estudar','Estudar a área','Você chegou ao fim deste caminho. Quer ir além?'):ir('simulacoes','Resolver uma simulação','Com a consulta aberta'):v==='socorro'?ir('proteger','Proteger-se','Depois do susto, evite o próximo'):v==='palavras'?ir('golpes','Conheça os golpes','Volte ao caminho'):''}
 
 /* caso */
 function tabs(){$('tabs').innerHTML=C.provas.map((p,i)=>`<button type="button" role="tab" id="t${i}" aria-controls="prova" aria-selected="${i===s.t}" tabindex="${i===s.t?0:-1}" data-i="${i}">${p.n}<i>${s.p.includes(i)?'Marcada':''}</i></button>`).join('');
@@ -145,37 +173,66 @@ $('cpix').onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.pix);
 /* busca geral */
 const semtag=t=>t.replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 let indice;
-const montar=()=>[...EMERGENCIAS.map(e=>['http','Emergência',e[1],e[3].join(' ')+e[4],'comece-sos-'+e[0]]),...TEMAS.map(t=>['http','Golpe',t.nome,[t.cena,t.porque,...t.sinais,...t.fazer].join(' '),'comece-'+t.id]),
-...CENARIOS.map(c=>['bad','Ataques com IA',c.nome,c.tema+' '+c.intro+' '+c.telas.map(x=>x.slice(3).join(' ')).join(' ')+' deepfake inteligência artificial golpe','ia-'+c.id]),['bad','Ataques com IA','Folha de combinado','palavra secreta família empresa imprimir confirmar pedido','ia-combinado'],...REAIS.map(x=>['bad','Caso real',x[1],x[2]+' deepfake inteligência artificial','ia-reais']),
+const montar=()=>[...EMERGENCIAS.map(e=>['http','Emergência',e[1],e[3].join(' ')+e[4],'socorro-'+e[0]]),...TEMAS.map(t=>['http','Golpe',t.nome,[t.cena,t.porque,...t.sinais,...t.fazer].join(' '),'golpes-'+t.id]),...PALAVRAS.map(p=>['http','Palavra',p[0],p[1]+' '+p[2],'palavras']),...DELEGACIAS.map(d=>['rst','Delegacia',d[1],'boletim de ocorrência delegacia virtual bo','socorro-delegacia-'+d[0].toLowerCase()]),['http','Proteger-se','Seu rastro na internet','ip localização gps vpn fuso privacidade rastreamento','rastro'],['http','Proteger-se','De quem é este link?','ler link url endereço site falso domínio','treino-links'],
+...CENARIOS.map(c=>['bad','Voz e vídeo falsos',c.nome,c.tema+' '+c.intro+' '+c.telas.map(x=>x.slice(3).join(' ')).join(' ')+' deepfake inteligência artificial golpe','ia-'+c.id]),['bad','Voz e vídeo falsos','Folha de combinado','palavra secreta família empresa imprimir confirmar pedido','ia-combinado'],...REAIS.map(x=>['bad','Caso real',x[1],x[2]+' deepfake inteligência artificial','ia-reais']),
 ...AULAS.map(a=>['tcp','Aula',a.x[0],a.x[1],'fundamentos-'+a.id]),...FICHAS.map((f,i)=>['icmp','Técnica',f[1],f.slice(3).join(' '),'tecnicas-f'+i]),...CASOS.map(c=>['rst','Simulação',c.nome,c.tema+' '+c.chamada,'simulacao-'+c.id]),
 ...CONSULTA.flatMap(c=>c.lin.map(l=>['udp',c.nome,l[0],l.slice(1).join(' '),'consulta-'+c.id+'~'+encodeURIComponent(l[0])]))].map(x=>{const t=plain(semtag(x[2]));return{c:x[0],k:x[1],n:semtag(x[2]),h:x[4],t,d:plain(x[1]+" "+semtag(x[3]))}});
-function buscar(){indice=indice||montar();const q=plain($('bq').value.trim());if(!q){$('br').innerHTML='';$('bn').textContent='Procura em emergências, aulas, técnicas, simulações e tabelas.';return}
+function buscar(){indice=indice||montar();const q=plain($('bq').value.trim());if(!q){$('br').innerHTML='';$('bn').textContent='Procura em emergências, golpes, aulas, técnicas, simulações e tabelas.';return}
 const w=q.split(/\s+/),r=indice.filter(x=>w.every(p=>(x.t+' '+x.d).includes(p))).map(x=>[x,x.t===q?0:x.t.startsWith(q)?1:x.t.includes(q)?2:3]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
 $('bn').textContent=r.length?`${r.length} ${r.length===1?'resultado':'resultados'}${r.length>30?', mostrando 30':''}`:'Nada encontrado. Tente uma palavra só.';
 $('br').innerHTML=r.slice(0,30).map(x=>`<a href="#${x.h}"><span class="r-${x.c}">${x.k}</span>${esc(x.n)}</a>`).join('')}
 const abrir=()=>{$('busca').showModal();$('bq').value='';buscar();$('bq').focus()};
-$('abrebusca').onclick=abrir;$('bq').oninput=buscar;
+document.querySelectorAll('.abrebusca').forEach(b=>b.onclick=abrir);$('bq').oninput=buscar;
 $('bq').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();$('busca').close()}if(e.key==='Enter'){e.preventDefault();$('br').querySelector('a')?.click()}};
 $('busca').onclick=e=>{if(e.target===$('busca')||e.target.closest('#br a'))$('busca').close()};
 addEventListener('keydown',e=>{if($('busca').open||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if((e.key==='/'&&!e.ctrlKey&&!e.metaKey)||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();abrir()}});
 
+/* seu rastro: o que o navegador entrega sozinho e, com um clique, a região do IP */
+const paisde=c=>{try{return new Intl.DisplayNames(['pt-BR'],{type:'region'}).of(c)}catch(e){return c}};
+const fuso=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})(),zona=OUTRONOME[fuso]||fuso,F=FUSOS[zona],cidade=CIDADES[zona]||zona.split('/').pop().replace(/_/g,' ');
+function pelofuso(){$('esquece').hidden=true;$('ip').hidden=false;$('ipnota').hidden=false;
+$('ondeh').textContent=F?'Este site já sabe mais ou menos onde você está':'Todo site tenta descobrir onde você está';
+$('onde').textContent=!F?'Desta vez o fuso horário do seu navegador não revelou a região. O seu IP ainda revela.':USADO[zona]?`Ninguém perguntou. O relógio do seu navegador usa o fuso de ${cidade}, o mesmo usado ${USADO[zona]}.`:`Ninguém perguntou. O relógio do seu navegador usa o fuso de ${cidade}, ${paisde(F[0])}.`;
+if(F)GLOBO.apontar(F[1],F[2],'Fuso de '+cidade);else GLOBO.apontar(null)}
+pelofuso();
+$('ip').onclick=async()=>{const b=$('ip');b.disabled=true;b.textContent='Consultando';
+try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000),r=await fetch('https://get.geojs.io/v1/ip/geo.json',{signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});clearTimeout(t);if(!r.ok)throw 0;const d=await r.json(),la=parseFloat(d.latitude),lo=parseFloat(d.longitude),tx=x=>typeof x==='string'?x.slice(0,80):'';
+if(!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180)throw 0;
+const pais=/^[A-Z]{2}$/.test(d.country_code)?paisde(d.country_code):tx(d.country),lugar=[tx(d.city),d.region!==d.city?tx(d.region):'',pais].filter(Boolean),km=parseInt(d.accuracy);
+$('ondeh').textContent=d.city?`Seu IP aponta para ${tx(d.city)}`:`Seu IP aponta para: ${pais}`;
+$('onde').textContent=`IP ${tx(d.ip)}, do provedor ${tx(d.organization_name)||'não informado'}. Local estimado: ${lugar.join(', ')}${km>0?`, com margem de ${km} km`:''}. Errou a cidade? É comum em internet móvel e com VPN. Qualquer site que você abre recebe esse mesmo IP.`;
+$('esquece').hidden=false;b.hidden=true;$('ipnota').hidden=true;GLOBO.apontar(la,lo,(tx(d.city)||pais)+', pelo IP')}
+catch(e){$('onde').textContent='Não foi possível consultar agora. Um bloqueador ou a sua rede pode ter impedido o contato com o GeoJS. O globo continua mostrando a região do fuso.'}
+b.disabled=false;b.textContent='Localizar pelo meu IP'};
+$('esquece').onclick=()=>{pelofuso();$('ip').focus()};
+{const u=navigator.userAgent,sis=/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iPhone ou iPad':/Windows/.test(u)?'Windows':/Mac OS/.test(u)?'macOS':/CrOS/.test(u)?'ChromeOS':/Linux/.test(u)?'Linux':'não identificado',nav=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung Internet':/Firefox|FxiOS/.test(u)?'Firefox':/Chrome|CriOS/.test(u)?'Chrome ou derivado':/Safari/.test(u)?'Safari':'não identificado';
+$('entregou').innerHTML=[['Fuso horário',fuso||'não informado','Indica o país e, no Brasil, a região.'],['Idioma',(navigator.languages||[navigator.language]).slice(0,3).join(', '),'Serve para traduzir a página e também para escrever o golpe na sua língua.'],['Sistema e navegador',sis+', '+nav,'Uma página falsa mostra “seu Windows está infectado” só para quem usa Windows.'],['Tela',`${screen.width} por ${screen.height}`,'Junto com os outros dados, ajuda a reconhecer o mesmo aparelho em sites diferentes.']].map(x=>`<div><dt>${x[0]}</dt><dd><code>${esc(String(x[1]))}</code>${x[2]}</dd></div>`).join('')}
+
 /* navegação */
 let ultima='';
-function rota(){const h=location.hash.slice(1)||'inicio';if(h==='conteudo'){$('conteudo').focus();return}const k=h.indexOf('-'),r=k>0?h.slice(k+1):'';let v=k>0?h.slice(0,k):h,alvo='',ficha=-1;if(!$('v-'+v))v='inicio';
-if(v==='simulacao')caso(r);if(v==='fundamentos')aula(r);
+// endereços antigos continuam valendo
+function antigo(h){if(h==='comece'||h==='comece-')return 'proteger';if(!h.startsWith('comece-'))return h;const r=h.slice(7);return r.startsWith('sos-')?'socorro-'+r.slice(4):{emergencia:'socorro',mensagens:'treino-mensagens',temas:'golpes',casa:'casa',palavras:'palavras'}[r]||'golpes-'+r}
+function rota(){let h=location.hash.slice(1)||'inicio';if(h==='conteudo'){$('conteudo').focus();return}if(antigo(h)!==h){h=antigo(h);history.replaceState(null,'','#'+h)}
+const k=h.indexOf('-'),r=k>0?h.slice(k+1):'';let v=k>0?h.slice(0,k):h,alvo='',ficha=-1;if(!$('v-'+v))v='inicio';
+if(v==='simulacao')caso(r);
+if(v==='fundamentos'){const l=AULAS.some(a=>a.id===r||a.m.id===r);$('findice').hidden=l;$('flicao').hidden=!l;listas();if(l)aula(r)}
 if(v==='tecnicas'){const f=/^f(\d+)$/.exec(r);$('q').value='';tipo='Todas';cap=f||!CAPS[r]?'':r;fichas();if(f&&FICHAS[f[1]])ficha=+f[1]}
 if(v==='consulta'){const [t,q='']=r.split('~');aba=t||aba;try{$('qc').value=decodeURIComponent(q)}catch(e){$('qc').value=''}tabela()}
-if(v==='inicio'||v==='simulacoes')listas();
-if(v==='comece'){const s2=/^sos-(.+)$/.exec(r);socorro(s2?s2[1]:sos);tema(r);treino();alvo=s2?(innerWidth<860?'sospasso':'c-emergencia'):TEMAS.some(t=>t.id===r)?'c-temas':$('c-'+r)?'c-'+r:''}
+if(v==='simulacoes')listas();
+if(v==='socorro'){const d=/^delegacia(?:-(..))?$/.exec(r);if(d){if(d[1]){$('uf').value=d[1].toUpperCase();$('uf').onchange({target:$('uf')})}alvo='s-delegacia';if(!sos)socorro('')}else{socorro(r);if(sos)alvo='sospasso'}}
+if(v==='golpes')tema(r);
+if(v==='treino'){lerlink();treino();if($('t-'+r))alvo='t-'+r}
 if(v==='ia'){if(CENARIOS.some(c=>c.id===r)){cenario(r);alvo='i-caso'}else if($('i-'+r))alvo='i-'+r}
-document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);document.body.dataset.v=v==='simulacao'?'simulacoes':v;
-const nome={inicio:'',comece:'Comece aqui',ia:'Ataques com IA',fundamentos:atual.x[0],tecnicas:'Técnicas',simulacoes:'Simulações',simulacao:C.nome,consulta:'Consulta',sobre:'Sobre'}[v];document.title=v==='comece'&&alvo==='c-temas'&&r!=='temas'?tm.nome+' | Caderno de Cibersegurança':nome?nome+' | Caderno de Cibersegurança':'Caderno de Cibersegurança';
-document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.c===document.body.dataset.v;if(on){a.setAttribute('aria-current','page');$('nav').scrollLeft=a.offsetLeft-$('nav').offsetLeft-60}else a.removeAttribute('aria-current')});
+if(v==='rastro')guarda('caderno-rastro',1);
+if(v==='inicio')$('vaga1').append($('globo'));if(v==='rastro')$('vaga2').append($('globo'));
+document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);const secao=v==='simulacao'?'simulacoes':v,dono=(passo(secao)||[{}])[0].id||secao;document.body.dataset.v=secao;document.body.dataset.p=dono;caminhos(v);
+const p=passo(v),nome=v==='inicio'?'':v==='golpes'&&!$('gtema').hidden?tm.nome:v==='fundamentos'&&!$('flicao').hidden?atual.x[0]:p?p[0].passos[p[1]][1]:{socorro:'Caí em um golpe',proteger:'Proteger-se',estudar:'Estudar',palavras:'Palavras',simulacao:C.nome,sobre:'Sobre'}[v];document.title=nome?nome+' | Caderno de Cibersegurança':'Caderno de Cibersegurança';
+document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.c===secao)a.setAttribute('aria-current','page')});document.querySelectorAll('.abas a').forEach(a=>{if(a.dataset.c===dono)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.querySelectorAll('aside').forEach(x=>{const a=x.querySelector('[aria-current]');if(a&&x.scrollWidth>x.clientWidth)x.scrollLeft=a.offsetLeft-x.offsetLeft-16});
-barras();
+aneis();
 const foco=ficha>=0?$('fichas').querySelectorAll('details')[ficha]:$(alvo);
 if(ficha>=0)foco.open=true;
-if(foco){const mesma=ultima===v&&(v==='comece'||v==='ia');foco.scrollIntoView({block:'start',behavior:mesma&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});if(mesma&&/^sos-/.test(r))$('sospasso').focus({preventScroll:true});if(mesma&&TEMAS.some(t=>t.id===r))$('tema').focus({preventScroll:true})}else scrollTo(0,0);ultima=v}
+if(foco){const mesma=ultima===v;foco.scrollIntoView({block:'start',behavior:mesma&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});if(mesma&&alvo==='sospasso')$('sospasso').focus({preventScroll:true})}else{scrollTo(0,0);if(ultima==='golpes'&&v==='golpes'&&!$('gtema').hidden)$('tema').focus({preventScroll:true})}ultima=v}
 addEventListener('hashchange',rota);
 for(const c of CASOS)st[c.id]=limpo(le(key(c.id)));
 {const f=le('caderno-trilha');if(f&&typeof f==='object')for(const a of AULAS)if(f[a.id])feitas[a.id]=1}
