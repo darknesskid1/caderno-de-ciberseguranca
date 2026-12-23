@@ -180,7 +180,8 @@ TRILHA.splice(1,0,{
 "Guia do Wireshark, em inglês",
 "https://www.wireshark.org/docs/wsug_html_chunked/"
 ]
-]
+],
+"nota": "Captura feita em laboratório próprio, com nomes fictícios. <a href=\"laboratorio/redes-aulas.pcap\" download>Baixe o arquivo</a> e siga no Wireshark."
 }
 ],
 [
@@ -358,7 +359,8 @@ TRILHA.splice(1,0,{
 "MITRE ATT&CK T1557.002, ARP Cache Poisoning",
 "https://attack.mitre.org/techniques/T1557/002/"
 ]
-]
+],
+"nota": "Captura feita em laboratório próprio, com nomes fictícios. <a href=\"laboratorio/redes-aulas.pcap\" download>Baixe o arquivo</a> e siga no Wireshark."
 }
 ],
 [
@@ -569,7 +571,8 @@ TRILHA.splice(1,0,{
 "MITRE ATT&CK T1046, Network Service Discovery",
 "https://attack.mitre.org/techniques/T1046/"
 ]
-]
+],
+"nota": "Captura feita em laboratório próprio, com nomes fictícios. <a href=\"laboratorio/redes-aulas.pcap\" download>Baixe o arquivo</a> e siga no Wireshark."
 }
 ],
 [
@@ -789,7 +792,8 @@ TRILHA.splice(1,0,{
 "RFC 9110, HTTP",
 "https://www.rfc-editor.org/rfc/rfc9110.html"
 ]
-]
+],
+"nota": "Captura feita em laboratório próprio, com nomes fictícios. <a href=\"laboratorio/redes-aulas.pcap\" download>Baixe o arquivo</a> e siga no Wireshark."
 }
 ],
 [
@@ -854,7 +858,11 @@ TRILHA.splice(1,0,{
 ],
 "cab": "Nº   tempo    MAC de > para  IP de > para"
 },
-"pcap": "laboratorio/redes-avaliacao.pcap",
+"arq": [
+"laboratorio/redes-avaliacao.pcap",
+"Baixar a captura (.pcap)",
+"Abra no Wireshark, ou use a lista abaixo."
+],
 "qs": [
 {
 "q": "Qual quadro muda o MAC associado ao IP do roteador?",
@@ -944,7 +952,8 @@ TRILHA.splice(1,0,{
 "c": 3
 }
 ],
-"modelo": "<p><b>Fato.</b> Aos 2,17 s, o computador 192.168.10.23 recebeu uma resposta ARP não solicitada que associou o IP do roteador ao MAC 02:1a:4b:00:00:28, usado por 192.168.10.40. Em seguida, usuário e senha de paula.alves foram enviados por HTTP, sem cifra, para esse MAC.</p><p><b>Interpretação.</b> Os indícios são compatíveis com ARP spoofing (T1557.002). O .40 pode ter lido a senha. O login por HTTP permitiu a exposição, e com HTTPS o desvio não teria revelado o conteúdo.</p><p><b>Lacuna.</b> A captura não mostra por que Paula abriu a página por HTTP, quem controla o .40, se a senha foi lida nem se foi usada depois.</p><p><b>Próximos passos.</b> Isolar o .40 e preservar o estado dele. Trocar a senha de Paula por outro computador e revisar os acessos da conta. Exigir HTTPS no ponto. Ativar a inspeção de ARP no switch. À parte, verificar o serviço da porta 8080.</p>"
+"modelo": "<p><b>Fato.</b> Aos 2,17 s, o computador 192.168.10.23 recebeu uma resposta ARP não solicitada que associou o IP do roteador ao MAC 02:1a:4b:00:00:28, usado por 192.168.10.40. Em seguida, usuário e senha de paula.alves foram enviados por HTTP, sem cifra, para esse MAC.</p><p><b>Interpretação.</b> Os indícios são compatíveis com ARP spoofing (T1557.002). O .40 pode ter lido a senha. O login por HTTP permitiu a exposição, e com HTTPS o desvio não teria revelado o conteúdo.</p><p><b>Lacuna.</b> A captura não mostra por que Paula abriu a página por HTTP, quem controla o .40, se a senha foi lida nem se foi usada depois.</p><p><b>Próximos passos.</b> Isolar o .40 e preservar o estado dele. Trocar a senha de Paula por outro computador e revisar os acessos da conta. Exigir HTTPS no ponto. Ativar a inspeção de ARP no switch. À parte, verificar o serviço da porta 8080.</p>",
+"nota": "Captura feita em laboratório próprio, com nomes fictícios. <a href=\"laboratorio/redes-aulas.pcap\" download>Baixe o arquivo</a> e siga no Wireshark."
 }
 ]
 ]
