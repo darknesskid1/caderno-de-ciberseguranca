@@ -21,6 +21,7 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `fundamentos.js` | Módulos e aulas curtas |
 | `redes.js` | Módulo Redes no formato aprofundado: mecanismo, exemplo resolvido, exercícios com retorno, fontes e avaliação |
 | `linux.js` | Módulo Linux, no mesmo formato |
+| `defesa.js` | Módulo Defesa e monitoramento, no mesmo formato. Usa os alertas de `laboratorio/regras.py` |
 | `modelos.js` | Módulo Segurança de IA, no mesmo formato |
 | `laboratorio/` | Material das aulas para baixar: capturas de rede, registros de servidor, respostas do teste de injeção de prompt e o programa `portao.py`. Tudo com dados fictícios |
 | `casos.js` | Simulações |
