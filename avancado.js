@@ -33,8 +33,8 @@ partes:[
 {id:"redemitm",nome:"ARP spoofing no laboratório",tempo:"",resumo:"O desvio clássico de rede local e por que o TLS o derrota."}
 ]},
 {id:"wifi",nome:"6. Redes sem fio",resumo:"Como o Wi-Fi é protegido e onde ele falha.",aulas:[
-{id:"wifimonitor",nome:"Modo monitor e captura do handshake",tempo:"",resumo:"O que a placa precisa fazer e o que é capturado.",pronta:0},
-{id:"wifihandshake",nome:"aircrack-ng em uma captura de laboratório",tempo:"",resumo:"Testar a senha de uma rede sua, a partir do arquivo.",pronta:0}
+{id:"wifimonitor",nome:"Modo monitor e captura do handshake",tempo:"",resumo:"O que a placa precisa fazer e o que é capturado."},
+{id:"wifihandshake",nome:"aircrack-ng em uma captura de laboratório",tempo:"",resumo:"Testar a senha de uma rede sua, a partir do arquivo."}
 ]},
 {id:"exp",nome:"7. Exploração",resumo:"Transformar uma falha conhecida em acesso, em alvo autorizado.",aulas:[
 {id:"expmsf",nome:"Metasploit: estrutura e um exploit no laboratório",tempo:"",resumo:"Módulos, opções e o que acontece de verdade.",pronta:0},
