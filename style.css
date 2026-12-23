@@ -269,7 +269,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding:24px 
 .aula-av pre.cmd i{color:var(--mute);font-style:normal}
 .aula-av pre.saida{background:#08090a;color:#c7cfd6;padding:16px 20px;border-left:3px solid var(--jato);font-size:13.8px}
 .aula-av pre.saida mark{background:none;color:var(--fosforo);font-weight:600}
-.aula-av pre.saida .r{color:var(--brasa)}
+.aula-av .r{color:var(--brasa);font-weight:600}
 .aula-av dl.params{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;margin:18px 0;align-items:baseline}
 .aula-av dl.params dt{font:600 14.5px var(--fm);color:var(--jato);white-space:nowrap}
 .aula-av dl.params dd{margin:0 0 .5em}

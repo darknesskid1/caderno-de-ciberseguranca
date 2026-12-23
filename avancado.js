@@ -24,9 +24,9 @@ partes:[
 {id:"webjuice",nome:"Juice Shop e o OWASP Top 10",tempo:"",resumo:"As dez falhas mais comuns, em um alvo moderno."}
 ]},
 {id:"senha",nome:"4. Senhas",resumo:"Como senhas são guardadas, quebradas e protegidas.",aulas:[
-{id:"senhahash",nome:"Hashes: identificar e quebrar com john e hashcat",tempo:"",resumo:"O que é um hash e por que uma senha fraca cai em segundos.",pronta:0},
-{id:"senhaservico",nome:"hydra contra os serviços do laboratório",tempo:"",resumo:"Teste de senha em serviço de rede, e os seus limites.",pronta:0},
-{id:"senhadefesa",nome:"A defesa: política de senha e segundo fator",tempo:"",resumo:"O que torna tudo isto inútil para o atacante.",pronta:0}
+{id:"senhahash",nome:"Hashes: identificar e quebrar com john e hashcat",tempo:"",resumo:"O que é um hash e por que uma senha fraca cai em segundos."},
+{id:"senhaservico",nome:"hydra contra os serviços do laboratório",tempo:"",resumo:"Teste de senha em serviço de rede, e os seus limites."},
+{id:"senhadefesa",nome:"A defesa: política de senha e segundo fator",tempo:"",resumo:"O que torna tudo isto inútil para o atacante."}
 ]},
 {id:"rede",nome:"5. Rede e tráfego",resumo:"Ver o que passa no fio e entender o que o protege.",aulas:[
 {id:"redecaptura",nome:"Capturar tráfego: tcpdump e tshark",tempo:"",resumo:"Gravar e ler pacotes pela linha de comando.",pronta:0},
