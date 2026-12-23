@@ -25,6 +25,7 @@ const FIXAS=[
 ['oficina','Oficina hacker: mexa para entender','Desmonte um golpe, ouça o apito de 2600 Hz, veja o que uma foto revela e procure bandeiras escondidas no site.','Oficina'],
 ['palavras','Palavras difíceis de segurança, explicadas','Phishing, spoofing, engenharia social e outros termos explicados em português simples.','Proteger-se'],
 ['sobre','Sobre o caderno e privacidade','Como o conteúdo é feito, o que este site guarda e quais são os limites do material.','O site'],
+['apoiadores','Apoiadores e regras de patrocínio','O que o apoio de empresas financia, a regra de independência do conteúdo e como conferir uma proposta de patrocínio.','O site'],
 ['doar','Doe para o Caderno de Cibersegurança','O Caderno é gratuito para todos, sem anúncio e sem mensalidade. Veja como doar por Pix e como conferir quem recebe.','O site']];
 
 // golpes e casos têm nome de cena no site; aqui vai o nome que as pessoas procuram
