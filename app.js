@@ -53,7 +53,7 @@ $('pacotes').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preve
 captura();
 
 // aulas com explicação completa em conteudo/aulas/<id>.md. As demais mostram o texto que está no arquivo do módulo
-const COMTEXTO=['seguranca','redes','linux','windows'].flatMap(m=>[1,2,3,4].map(n=>m+'-'+n));
+const COMTEXTO=['seguranca','redes','linux','windows','criptografia','defesa','ia'].flatMap(m=>[1,2,3,4].map(n=>m+'-'+n));
 /* aulas aprofundadas: evidência com passos, exercícios com retorno e avaliação */
 let pratica=le('caderno-pratica')||{},tenta={},passoEx=0,idEx='',prova={},fechada=false;
 const evid=(ev,de,ate)=>{if(ev.hex){const h=ev.hex.match(/../g);return `<div class="evid hexa">${h.map((x,i)=>`${i%16?'':`<i>${String(i).padStart(3,'0')}</i>`}<code class="${i>=de&&i<=ate?'on':''}">${x}</code>`).join('')}</div>`}
