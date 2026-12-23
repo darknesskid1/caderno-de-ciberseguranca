@@ -1,0 +1,35 @@
+﻿hora;evento;tipo;maquina;conta;tipo_login;origem;processo;pid;processo_pai;pid_pai;comando;servico;destino;porta
+12:16:27;4672;privilégios especiais;MORDORDC;MORDORDC$;;;;;;;;;;
+12:16:27;4624;login;MORDORDC;MORDORDC$;3;::1;;;;;;;;
+12:16:37;4688;processo criado;WORKSTATION6;WORKSTATION6$;;;C:\Program Files\Common Files\microsoft shared\ClickToRun\OfficeC2RClient.exe;0xfec;C:\Windows\System32\svchost.exe;0x4a0;"""C:\Program Files\Common Files\Microsoft Shared\ClickToRun\OfficeC2RClient.exe"" /frequentupdate SCHEDULEDTASK displaylevel=False";;;
+12:16:41;4672;privilégios especiais;MORDORDC;MORDORDC$;;;;;;;;;;
+12:16:41;4624;login;MORDORDC;MORDORDC$;3;fe80::9582:39e0:356b:ef4e;;;;;;;;
+12:16:41;4672;privilégios especiais;MORDORDC;MORDORDC$;;;;;;;;;;
+12:16:41;4624;login;MORDORDC;MORDORDC$;3;::1;;;;;;;;
+12:16:41;4672;privilégios especiais;MORDORDC;MORDORDC$;;;;;;;;;;
+12:16:41;4624;login;MORDORDC;MORDORDC$;3;172.18.38.5;;;;;;;;
+12:16:42;4672;privilégios especiais;MORDORDC;MORDORDC$;;;;;;;;;;
+12:16:42;4624;login;MORDORDC;MORDORDC$;3;fe80::9582:39e0:356b:ef4e;;;;;;;;
+12:16:42;5140;compartilhamento;MORDORDC;MORDORDC$;;fe80::9582:39e0:356b:ef4e;;;;;;;;
+12:16:56;4672;privilégios especiais;WORKSTATION6;pgustavo;;;;;;;;;;
+12:16:56;4624;login;WORKSTATION6;pgustavo;3;172.18.39.5;;;;;;;;
+12:16:56;4697;serviço instalado;WORKSTATION6;pgustavo;;;;;;;%COMSPEC% /C start /b C:\Windows\System32\WindowsPowershell\v1.0\powershell -noP -sta -w 1 -enc [cortado];Updater;;
+12:16:56;4688;processo criado;WORKSTATION6;WORKSTATION6$;;;C:\Windows\System32\cmd.exe;0x2344;C:\Windows\System32\services.exe;0x2c0;C:\windows\system32\cmd.exe /C start /b C:\Windows\System32\WindowsPowershell\v1.0\powershell -noP -sta -w 1 -enc [cortado];;;
+12:16:56;4688;processo criado;WORKSTATION6;WORKSTATION6$;;;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe;0x10d8;C:\Windows\System32\cmd.exe;0x2344;C:\Windows\System32\WindowsPowershell\v1.0\powershell  -noP -sta -w 1 -enc [cortado];;;
+12:16:56;4688;processo criado;WORKSTATION6;WORKSTATION6$;;;C:\Windows\System32\conhost.exe;0x10c8;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe;0x10d8;\??\C:\windows\system32\conhost.exe 0xffffffff -ForceV1;;;
+12:16:56;7045;serviço instalado;WORKSTATION6;pgustavo;;;;;;;%COMSPEC% /C start /b C:\Windows\System32\WindowsPowershell\v1.0\powershell -noP -sta -w 1 -enc [cortado];Updater;;
+12:16:57;3;conexão de rede (Sysmon);WORKSTATION6;NT AUTHORITY\NETWORK SERVICE;;;C:\Windows\System32\svchost.exe;;;;;;172.18.39.6;135
+12:16:57;3;conexão de rede (Sysmon);WORKSTATION6;NT AUTHORITY\SYSTEM;;;C:\Windows\System32\services.exe;;;;;;172.18.39.6;49726
+12:16:57;3;conexão de rede (Sysmon);WORKSTATION5;THESHIRE\pgustavo;;;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe;;;;;;172.18.39.6;135
+12:16:57;3;conexão de rede (Sysmon);WORKSTATION5;THESHIRE\pgustavo;;;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe;;;;;;172.18.39.6;49726
+12:16:57;3;conexão de rede (Sysmon);WORKSTATION5;NT AUTHORITY\SYSTEM;;;C:\Windows\System32\lsass.exe;;;;;;172.18.38.5;88
+12:17:00;3;conexão de rede (Sysmon);WORKSTATION6;NT AUTHORITY\LOCAL SERVICE;;;C:\Windows\System32\svchost.exe;;;;;;172.18.38.5;123
+12:17:02;3;conexão de rede (Sysmon);WORKSTATION6;NT AUTHORITY\SYSTEM;;;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe;;;;;;10.10.10.5;80
+12:17:02;4688;processo criado;WORKSTATION6;WORKSTATION6$;;;C:\Windows\System32\wbem\WmiPrvSE.exe;0x1f04;C:\Windows\System32\svchost.exe;0x3c0;C:\windows\system32\wbem\wmiprvse.exe -secured -Embedding;;;
+12:17:04;3;conexão de rede (Sysmon);WORKSTATION5;NT AUTHORITY\SYSTEM;;;C:\Program Files (x86)\Microsoft\Microsoft Search in Bing\MicrosoftSearchInBing.exe;;;;;;13.107.6.158;443
+12:17:14;4624;login;MORDORDC;SYSTEM;5;-;;;;;;;;
+12:17:14;4672;privilégios especiais;MORDORDC;SYSTEM;;;;;;;;;;
+12:17:14;4688;processo criado;MORDORDC;MORDORDC$;;;C:\Windows\System32\svchost.exe;0x4b0;C:\Windows\System32\services.exe;0x2b0;C:\windows\System32\svchost.exe -k netsvcs -p -s NetSetupSvc;;;
+12:17:18;4688;processo criado;WORKSTATION6;WORKSTATION6$;;;C:\Windows\System32\whoami.exe;0x270c;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe;0x10d8;"""C:\windows\system32\whoami.exe""";;;
+12:17:27;4672;privilégios especiais;MORDORDC;MORDORDC$;;;;;;;;;;
+12:17:27;4624;login;MORDORDC;MORDORDC$;3;::1;;;;;;;;

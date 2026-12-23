@@ -1,6 +1,6 @@
 // Módulo Linux, no mesmo formato de redes.js. Saídas reais de um servidor de laboratório isolado, gravadas em 23/12/2026.
 // O "invasor" das evidências é uma simulação inofensiva; a linha acrescentada em copia.sh é descrita, e não reproduzida.
-TRILHA.splice(TRILHA.findIndex(m=>m.id==='windows'),0,{
+TRILHA.splice(TRILHA.findIndex(m=>m.id==='criptografia'),0,{
 "id": "linux",
 "nome": "Linux",
 "nivel": "Básico",
