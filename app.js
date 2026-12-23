@@ -21,7 +21,7 @@ return `<${o?`ol${ini>1?` start="${ini}"`:''}`:'ul'}>${li.map(x=>`<li>${x}</li>`
 while(i<L.length){const l=L[i];let m;if(!l.trim()){i++;continue}
 if(m=l.match(/^(#{2,4})\s+(.*)$/)){const h=m[1].length+1;s.push(`<h${h}>${linha(m[2])}</h${h}>`);i++}
 else if(l.startsWith('```')){const b=[];i++;while(i<L.length&&!L[i].startsWith('```'))b.push(L[i++]);i++;s.push(`<pre class="conta" tabindex="0">${esc(b.join('\n'))}</pre>`)}
-else if(l[0]==='|'){const f=[];while(i<L.length&&L[i][0]==='|')f.push(L[i++].trim().replace(/^\||\|$/g,'').split('|').map(x=>linha(x.trim())));const temCab=f[1]&&f[1].every(x=>/^:?-+:?$/.test(x));s.push(`<div class="rola"><table>${temCab?`<thead><tr>${f[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead>`:''}<tbody>${f.slice(temCab?2:0).map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`)}
+else if(l[0]==='|'){const f=[];while(i<L.length&&L[i][0]==='|')f.push(L[i++].trim().replace(/^\||\|$/g,'').split('|').map(x=>linha(x.trim())));const temCab=f[1]&&f[1].every(x=>/^:?-+:?$/.test(x));s.push(`<div class="rola" tabindex="0" role="region" aria-label="Tabela, role para o lado se não couber"><table>${temCab?`<thead><tr>${f[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead>`:''}<tbody>${f.slice(temCab?2:0).map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`)}
 else if(l[0]==='>'){const b=[];while(i<L.length&&L[i][0]==='>')b.push(L[i++].replace(/^>\s?/,''));s.push(`<blockquote>${linha(b.join(' '))}</blockquote>`)}
 else if(it.test(l))s.push(lista(l.match(it)[1].length));
 else{const b=[];while(i<L.length&&L[i].trim()&&!/^(#{2,4}\s|```|\||>)/.test(L[i])&&!it.test(L[i]))b.push(L[i++]);if(!b.length)b.push(L[i++]);s.push(`<p>${linha(b.join(' '))}</p>`)}}
