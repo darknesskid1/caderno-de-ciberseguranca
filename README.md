@@ -23,7 +23,8 @@ Estático, sem etapa de build, cadastro ou cookie. A única consulta a terceiros
 | `manual.js` | Técnicas |
 | `consulta.js` | Tabelas |
 | `imagens/` | Ícones, cartão-postal da caça às bandeiras e capa para redes sociais |
-| `config.js` | Chave Pix, link de apoio e logo. Vazio = item oculto |
+| `config.js` | Chave Pix, nome de quem recebe e logo. Vazio = item oculto |
+| `doar.js`, `qr.js` | Página de doação e gerador de QR code (biblioteca de terceiros, licença MIT) |
 | `fontes/` | Letra de Painel (adaptada da Routed Gothic), Archivo, Atkinson Hyperlegible Next e Martian Mono, com as licenças |
 
 **Antes de cada envio, rode `./versao.sh`.** Ele marca o CSS e os scripts com a versão do conteúdo. Sem isso, quem já visitou o site pode ver por até 10 minutos a página nova com o visual antigo em cache.

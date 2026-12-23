@@ -45,4 +45,6 @@ b.onclick=()=>{aberto=aberto===i?-1:i;[...c.children].forEach((y,j)=>y.setAttrib
 const valor=(i,t)=>{dados[i][1]=t;const b=document.querySelectorAll('#conector button')[i];if(b)b.lastChild.textContent=t};
 new ResizeObserver(()=>hero()).observe(document.getElementById('globo'));
 let esp;addEventListener('resize',()=>{clearTimeout(esp);esp=setTimeout(()=>document.querySelectorAll('.view:not([hidden]) .topov').forEach(x=>topo(x,document.body.dataset.v)),200)});
+// a largura do título muda quando a letra termina de carregar
+document.fonts.ready.then(()=>document.querySelectorAll('.view:not([hidden]) .topov').forEach(x=>{x.querySelector('svg.trilhas')?.remove();topo(x,document.body.dataset.v)}));
 return{desenhar,topo,conector,valor}})();
