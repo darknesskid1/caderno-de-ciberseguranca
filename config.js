@@ -2,5 +2,6 @@
 const CONFIG = {
   pix: '',             // chave Pix aleatória
   linkApoio: '',       // página externa de apoio
-  marca: ''            // imagem da marca, por exemplo 'imagens/marca.svg'. Aparece no menu, no rodapé e na página Sobre
+  // Símbolo do menu, do rodapé, da página Sobre e do crachá: quadrados osso (W) e círculos dourados (J). [] = só o nome
+  marca: ['W...W.J', 'W.W.W.J', 'W.W.W.J', '.W.W..J', '......J', '..J...J', '...JJJ.']
 };
