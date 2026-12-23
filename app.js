@@ -132,10 +132,12 @@ ligacao();$(cen.finais[cena]?'lfim':'lque').focus({preventScroll:true});if($('li
 ligacao();
 
 /* ataques com IA: três telas */
-function telas(){$('telasnome').textContent=cen.nome;$('codigos').textContent=cen.attck;$('momentos').innerHTML=cen.telas.map((t,i)=>`<button type="button" class="r-${t[0]}" data-i="${i}" aria-pressed="${i===mom}"><span>${t[1]}</span><span>${t[2]}</span><span>${t[3]}</span></button>`).join('');
-const t=cen.telas[mom];$('tres').innerHTML=`<div class="tv"><h3>O que ${cen.quem} vê</h3><p>${t[4]}</p></div><div class="ta"><h3>O que o atacante faz</h3><p>${t[5]}</p><p class="quebra"><b>Onde quebra</b>${t[6]}</p></div><div class="td"><h3>O que a defesa faz</h3><p>${t[7]}</p></div>`}
-$('momentos').onclick=e=>{const b=e.target.closest('button');if(!b)return;mom=+b.dataset.i;telas();$('momentos').children[mom].focus({preventScroll:true})};
-$('momentos').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();mom=(mom+d+cen.telas.length)%cen.telas.length;telas();$('momentos').children[mom].focus()}};
+/* também usadas no fim das simulações */
+const tresTelas=(quem,v,at,q,d)=>`<div class="tv"><h3>O que ${quem} vê</h3><p>${v}</p></div><div class="ta"><h3>O que o atacante faz</h3><p>${at}</p><p class="quebra"><b>Onde quebra</b>${q}</p></div><div class="td"><h3>O que a defesa faz</h3><p>${d}</p></div>`;
+const escolheMomento=(lista,muda)=>{lista.onclick=e=>{const b=e.target.closest('button');if(b){muda(+b.dataset.i);lista.children[+b.dataset.i].focus({preventScroll:true})}};
+lista.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key],n=lista.children.length;if(d){e.preventDefault();const i=(+document.activeElement.dataset.i+d+n)%n;muda(i);lista.children[i].focus()}}};
+function telas(){$('telasnome').textContent=cen.nome;$('codigos').textContent=cen.attck;$('momentos').innerHTML=cen.telas.map((t,i)=>`<button type="button" class="r-${t[0]}" data-i="${i}" aria-pressed="${i===mom}"><span>${t[1]}</span><span>${t[2]}</span><span>${t[3]}</span></button>`).join('');$('tres').innerHTML=tresTelas(cen.quem,...cen.telas[mom].slice(4))}
+escolheMomento($('momentos'),i=>{mom=i;telas()});
 telas();
 
 /* ataques com IA: folha, casos e estudos */
@@ -177,7 +179,8 @@ $('prova').innerHTML=C.provas[s.t].h+`<div class="row"><button type="button" id=
 function quiz(){$('quiz').innerHTML=C.perguntas.map((q,i)=>`<fieldset ${s.d?'disabled':''}><legend>${q.q}</legend>${q.a.map((a,j)=>`<label class="${s.d?(j===q.c?'ok':s.a[i]===j?'no':''):''}"><input type="radio" id="r${i}${j}" name="q${i}" value="${j}" ${s.a[i]===j?'checked':''}><span>${a}</span></label>`).join('')}${s.d?`<p class="why"><b>${s.a[i]===q.c?'Certo.':'Não foi isso.'}</b> ${q.w}</p>`:''}</fieldset>`).join('');$('fechar').hidden=s.d;fim()}
 function fim(){const f=$('fim');f.hidden=!s.d;if(!s.d){f.innerHTML='';return}
 const n=pts(C,s),fal=C.provas.filter((p,i)=>p.k&&!s.p.includes(i)).map(p=>p.n);
-f.innerHTML=`<div class="nota">${n} de 4</div><h3>${['Releia as provas com calma: a resposta está no cruzamento delas.','Você achou um fio. Falta ligar os horários.','Metade do caminho. Compare as provas duas a duas.','Quase fechado. Veja abaixo o ponto que escapou.','Relatório fechado. Você ligou todas as pontas.'][n]}</h3><p>${fal.length?'Provas importantes que você não marcou: '+fal.join(', ')+'.':'Você marcou todas as provas decisivas.'} ${C.ruido}</p><h2>Linha do tempo</h2><ol>${C.linha.map(l=>`<li><b>${l[0]}</b><span>${l[1]}</span> <span class="small">${l[2]}</span></li>`).join('')}</ol><div class="two">${C.licoes.map(l=>`<div><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join('')}</div>`}
+f.innerHTML=`<div class="nota">${n} de 4</div><h3>${['Releia as provas com calma: a resposta está no cruzamento delas.','Você achou um fio. Falta ligar os horários.','Metade do caminho. Compare as provas duas a duas.','Quase fechado. Veja abaixo o ponto que escapou.','Relatório fechado. Você ligou todas as pontas.'][n]}</h3><p>${fal.length?'Provas importantes que você não marcou: '+fal.join(', ')+'.':'Você marcou todas as provas decisivas.'} ${C.ruido}</p><h2>Linha do tempo em três telas</h2><p>Escolha um momento e veja o que cada lado enxergava.</p><div class="captura"><div class="momentos" id="lmom" role="group" aria-label="Momentos do incidente"></div><div class="tres" id="ltres" aria-live="polite"></div></div><div class="two">${C.licoes.map(l=>`<div><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join('')}</div>`;momento(0);escolheMomento($('lmom'),momento)}
+function momento(i){$('lmom').innerHTML=C.linha.map((l,k)=>`<button type="button" data-i="${k}" aria-pressed="${k===i}"><span>${l[0]}</span><span>${l[1]}</span><span>${l[2]}</span></button>`).join('');$('ltres').innerHTML=tresTelas(C.quem,...C.linha[i].slice(3))}
 function caso(id){C=CASOS.find(c=>c.id===id)||CASOS[0];s=st[C.id];$('cnome').textContent=C.nome;$('cinfo').textContent=`${C.tema}. Nível ${C.nivel.toLowerCase()}, cerca de ${C.tempo}.`;$('cintro').textContent=C.intro;$('aviso').textContent='';tabs();quiz()}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){s.t=+b.dataset.i;save();tabs();$('t'+s.t).focus({preventScroll:true})}};
 $('tabs').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();s.t=(s.t+d+6)%6;save();tabs();$('t'+s.t).focus()}};
