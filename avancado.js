@@ -47,10 +47,10 @@ partes:[
 {id:"revbin",nome:"Engenharia reversa: strings e radare2",tempo:"",resumo:"Olhar dentro de um programa e por que segredo no cliente vaza."}
 ]},
 {id:"fim",nome:"9. Fechar o trabalho",resumo:"O que transforma um estudo em algo útil para quem defende.",aulas:[
-{id:"relatorio",nome:"O relatório: do achado ao conserto",tempo:"",resumo:"Escrever para que a falha seja corrigida, não só encontrada.",pronta:0}
+{id:"relatorio",nome:"O relatório: do achado ao conserto",tempo:"",resumo:"Escrever para que a falha seja corrigida, não só encontrada."}
 ]},
 {id:"mapa",nome:"Mapa das ferramentas",resumo:"Todas as ferramentas desta trilha, por função, com a aula de cada uma.",aulas:[
-{id:"ferramentas",nome:"Todas as ferramentas, por função",tempo:"",resumo:"Uma tabela para achar a ferramenta certa e a aula que a ensina.",pronta:0}
+{id:"ferramentas",nome:"Todas as ferramentas, por função",tempo:"",resumo:"Uma tabela para achar a ferramenta certa e a aula que a ensina."}
 ]}
 ],
 textos:{}};
