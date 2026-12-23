@@ -206,7 +206,6 @@ footer{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding:24px 
 .valores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.outro{display:block;font-weight:700;margin-bottom:6px}#doutro{font:18px var(--ft);min-height:50px;width:100%;max-width:220px;padding:10px 16px;border:2px solid var(--tinta);border-radius:var(--curvab);background:#fff;color:var(--tinta)}#doutro::placeholder{color:#6b6d62}#derro{min-height:28px;margin:6px 0;color:#8f2b05;font-weight:700}
 .pagar summary{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0;color:var(--jato);text-decoration:underline;text-underline-offset:4px}.pagar code{display:block;color:var(--tinta);user-select:all}
 .confere{padding-left:1.3em}.confere li::marker{color:var(--fosforo);font-weight:700}.banco{align-self:center;background:var(--sup2);border-radius:var(--curva);padding:clamp(20px,3vw,34px)}.banco>p{color:var(--mute)}.banco dl{margin:0;display:grid;gap:18px}.banco dt{font:16px var(--ft);color:var(--mute)}.banco dd{font:400 clamp(24px,2.6vw,34px)/1.15 var(--fd);overflow-wrap:anywhere}#dnome{color:var(--fosforo)}
-.avisopro{background:var(--azul)}.avisopro h2{color:var(--ambar)}
 .doartopo{display:none}[data-v=socorro] .pedido{display:none!important}
 @media(max-width:860px){.doartopo{display:flex;align-items:center;min-height:48px;padding:0 14px;margin-left:auto;color:var(--fosforo);font-weight:700}.doartopo+.abrebusca{margin-left:0}[data-v=socorro] .abrebusca{margin-left:auto}.pagar{grid-template-columns:minmax(0,1fr)}.pagar figure{max-width:300px}}
 
